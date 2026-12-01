@@ -11,6 +11,7 @@
 #   ./run_all.sh smoke     everything above on a small subset with a mock LLM (separate artifacts_smoke/)
 #   ./run_all.sh status    LLM tokens / cost so far
 #
+# SKIP_RQ5=1 ./run_all.sh llm             skips the RQ5 verifier swap (gpt-oss-120b); P7 then omits the RQ5 rows.
 # DATASETS=devign ./run_all.sh local      restricts the datasets (default: all four). Datasets can be run one by one;
 #                                         P7 / summaries always merge every dataset that is already finished.
 # Note: the prompt dev loop (dev/freeze) uses the PrimeVul dev set and must be done once before any `llm` run.
@@ -53,7 +54,9 @@ phase_llm() {
   if [[ -z "$api_ds" ]] && has_primevul; then api_ds=primevul; fi
   if [[ -n "$api_ds" ]]; then
     run p4 v2.scripts.run_p4_llm ablations --datasets "$api_ds" "${extra[@]}"
-    run p4 v2.scripts.run_p4_llm rq5 --datasets "$api_ds" "${extra[@]}"
+    if [[ -z "${SKIP_RQ5:-}" ]]; then         # SKIP_RQ5=1: no gpt-oss-120b verifier swap (RQ5 rows are then absent)
+      run p4 v2.scripts.run_p4_llm rq5 --datasets "$api_ds" "${extra[@]}"
+    fi
     run p4 v2.scripts.run_p4_llm uncertainty --datasets "$api_ds" "${extra[@]}"
   fi
   run p4 v2.scripts.run_p4_llm status

@@ -4,6 +4,103 @@ Cài đặt đầy đủ của [VulGuard_v2_implementation_plan.md](VulGuard_v2_
 máy local (Quadro P2000 4 GB, 12 nhân, 30 GB RAM). Chỉ tầng LLM gọi API OpenRouter (`openai/gpt-oss-20b`,
 provider `coreweave/fp4`). Không cần Kaggle.
 
+## 0. Hướng nghiên cứu (cập nhật 2026-12-01)
+
+Phần này tóm tắt kết quả Devign/ReVeal và định hướng sau các pilot ngày 2026-11-27 đến 2026-11-30. Phân tích chi tiết
+và tài liệu tham khảo nằm trong [reports/Cải thiện tầng LLM VulGuard.md](reports/Cải%20thiện%20tầng%20LLM%20VulGuard.md)
+và [research_notes/](research_notes/).
+
+### 0.1 Kết quả Devign/ReVeal so với v1 (bài báo gốc)
+
+Cấu hình chính của v2: router `learned_guard`, ngân sách 20%, α = 1%, θ chọn trên B (`f1B`), trung bình 5 rep. Số v1
+lấy từ `../VulGuardVN-v1/outputs/{devign,reveal}_results_summary.json`.
+
+| Chỉ số | Devign v1 | Devign v2 | ReVeal v1 | ReVeal v2 |
+|---|---|---|---|---|
+| F1 | 0.672 | 0.670 [0.668, 0.672] | **0.521** | 0.430 [0.421, 0.439] |
+| Precision / Recall | 0.521 / 0.946 | 0.544 / 0.871 | 0.545 / 0.500 | 0.352 / 0.555 |
+| Specificity | 0.249 | **0.389** | – | 0.886 |
+| MCC | 0.267 (tính từ confusion matrix) | **0.292** | – | 0.363 |
+| ROC-AUC / PR-AUC | 0.699 / 0.648 | **0.731 / 0.717** | 0.829 / 0.423 | 0.817 / **0.463** |
+| Hàm gửi LLM | 348 (12.8%) | **0** | 1,976 (87%) | **~6 (0.15%)** |
+
+**Mặt tốt**
+- Prefilter mạnh hơn: Devign tăng AUC +0.03 và PR-AUC +0.07; ReVeal tăng PR-AUC +0.04.
+- Trên Devign, F1 giữ nguyên nhưng kết quả cân bằng hơn hẳn: FP giảm từ 1,098 xuống khoảng 900.
+- Chi phí LLM gần như bằng 0.
+- Calibration tốt: ECE khoảng 0.02–0.03.
+- Cổng bỏ qua conformal giữ đúng cam kết: α = 1% cho tỉ lệ bỏ sót thực tế 1.2% trên Devign và 0.53% trên ReVeal.
+- Router guard đảm bảo v2 không tệ hơn prefilter.
+- Dữ liệu đã dedup, rò rỉ giữa các split bằng 0. Kết quả có 5 rep kèm khoảng tin cậy và kiểm định ý nghĩa.
+
+**Mặt chưa cải thiện**
+- F1 trên ReVeal thấp hơn v1 khoảng 0.09. Không so trực tiếp được, vì hai lý do:
+  - Số v1 chỉ chép từ log tổng hợp, không ghi cách chọn ngưỡng. Cặp F1 0.52 với PR-AUC 0.42 trong số v1 là điểm đáng ngờ.
+  - Test split khác nhau: v2 đã dedup và bỏ các hash có nhãn mâu thuẫn.
+- F1 trên Devign không tăng.
+- So với B7 (UniXcoder fine-tune), v2 hơn không có ý nghĩa thống kê: p = 0.59 trên Devign, p = 0.26 trên ReVeal.
+- Cổng bỏ qua chỉ loại được khoảng 9% số hàm ở α = 1%.
+- Tầng LLM không đóng góp gì (xem 0.2).
+
+### 0.2 Kết luận: tầng LLM không thêm tín hiệu trên Devign/ReVeal
+
+Các kết quả cho thấy tầng LLM không giúp được gì:
+- **LLM trên 100% hàm (B2) tệ hơn prefilter:** F1 0.58 so với 0.67 trên Devign, 0.22 so với 0.43 trên ReVeal.
+- **Router học được gần như không khai thác được gì:** chỉ thu về 0–2% mức lợi của oracle, trong khi oracle cho F1
+  0.755 trên Devign và 0.608 trên ReVeal. Guard vì vậy chốt ngân sách B = 0, và v2 thực chất chỉ còn là prefilter (= B1).
+
+Mọi pilot rẻ để tìm tín hiệu đều không qua tiêu chí đặt trước:
+
+| Pilot (A-pool, 300/500 hàm gần θ) | Script | Kết quả | Chi phí |
+|---|---|---|---|
+| gpt-oss-120b thay 20b | `run_pilot_120b.py` | Fusion gain +0.001 (Devign), +0.028 (ReVeal), CI chứa 0. Đúng trên hàm prefilter sai: 0.36 / 0.28 | 0.32 USD |
+| Knowledge RAG thay demo code | script không có trong repo; kết quả ở `results/kbrag_summary.md` | Fusion gain ≤ +0.05, CI chứa 0. Pass 2 vẫn nói "vulnerable" khoảng 95% | 0.14 USD |
+| Self-consistency K=5, T=0.7 | `run_pilot_selfcons.py` | AUC của vote fraction 0.50–0.55. Gain trên ReVeal đến từ cờ "Joern lỗi", không đến từ LLM | 0.38 USD |
+| View Qwen2.5-Coder-0.5B frozen (hướng 2) | `run_qwen_view.py`, `features/qwen.py` | Test AUC +0.001 (CI chứa 0), F1 không đổi | ~2.2 h GPU |
+
+Nguyên nhân là cấu trúc của bài toán, không phải prompt hay kích thước mô hình:
+1. Đầu vào chỉ gồm một hàm thiếu guard nằm ở caller/callee, nên LLM mặc định nói "vulnerable".
+2. Nhãn Devign/ReVeal đo "hàm bị commit sửa", không đo lỗ hổng thật.
+3. Lỗi của LLM trùng với lỗi của prefilter: trên các hàm prefilter sai, LLM chỉ đúng khoảng 0.3–0.4, thấp hơn mức 0.5.
+
+B6 (oracle router) không chứng minh được tính bổ sung: oracle của một đồng xu ngẫu nhiên còn cao hơn (0.766 / 0.673).
+
+### 0.3 Hướng mới
+
+**Câu chuyện paper đổi lại.** Không còn là "LLM bù lỗi cho prefilter". Đóng góp mới gồm hai phần:
+- **Cascade có cam kết:** prefilter đa view đã hiệu chỉnh, cổng bỏ qua conformal có bảo đảm tỉ lệ bỏ sót, và router
+  guard không bao giờ tệ hơn prefilter. Chi phí gần như bằng 0.
+- **Tầng LLM như một kết quả âm có kiểm soát:** báo cáo kèm bộ chẩn đoán cho kiến trúc prefilter + LLM verifier.
+  Chưa có bài nào công bố bộ chẩn đoán này.
+
+Các bước theo thứ tự chi phí tăng dần. Mỗi bước có go/no-go riêng:
+
+1. **Chốt so sánh với v1 (không tốn API).**
+   - Kiểm tra lại số ReVeal của v1, cố tính lại từ dự đoán gốc nếu còn. Nếu không, ghi rõ trong paper rằng số này
+     không so trực tiếp được.
+   - Mọi so sánh v2 với B1 phải cho B1 cùng ngân sách tinh chỉnh ngưỡng.
+2. **Chẩn đoán cho paper (từ log sẵn có, gần như miễn phí).**
+   - Đặt B6 cạnh oracle của Bernoulli(0.5) và Bernoulli(acc_LLM).
+   - Báo P(LLM đúng | prefilter sai), Q-statistic và double-fault.
+   - Đo AUC của điểm LLM trong từng decile p_hat.
+   - Báo tỉ lệ nói "vulnerable" so với base rate, và số lần lật TN→FP so với FP→TN trên ReVeal.
+   - Thay B6 bằng upper bound không dùng nhãn test: GBM cross-fitted trên p_hat cộng feature LLM, và đường
+     routing-rate so với router ngẫu nhiên.
+3. **PrimeVul paired làm benchmark chính.**
+   - Chạy `./run_primevul.sh all`. Records, CPG và feature đã có; còn train, llm và offline.
+   - Metric chính: P-C/P-V/P-B/P-R và VD-S. Devign/ReVeal giữ làm benchmark lịch sử.
+   - Go nếu tầng LLM tăng P-C so với prefilter và giảm P-B, đồng thời P-V không tăng tương ứng.
+   - Big-Vul chạy sau để có thêm một dataset lớn.
+4. **Chỉ làm khi bước 3 có tín hiệu.**
+   - Thêm ngữ cảnh interprocedural đã lọc (caller/callee/global từ CPG mức repo).
+   - Huấn luyện verifier nhỏ kiểu R2Vul trên dữ liệu paired: QLoRA SFT trên trace của gpt-oss-20b, rồi ORPO.
+     Điểm = log-likelihood margin. Không đưa nhãn hay CVE vào prompt teacher.
+   - GPU P2000 4 GB không đủ cho việc này, cần Kaggle hoặc GPU khác.
+
+**Không làm lại trên Devign/ReVeal:** đổi model LLM (120b), tăng reasoning effort, demo code hoặc knowledge RAG,
+self-consistency, view embedding frozen. Cờ "Joern lỗi" không dùng được làm feature, vì Joern không chạy trên train
+và cờ này cho gain 0 trên test.
+
 ## 1. Cài đặt (đã làm sẵn trên máy này)
 
 ```bash
@@ -190,7 +287,15 @@ GPU P2000 là Pascal: fp16 chậm gấp ~3 lần fp32 (đã đo), nên mọi th�
     5 view rơi 0.725 → 0.719. Kiểm tra (trọng số fit trên B): A 0.732 → 0.740, test 0.719 → 0.730. Cách cũ = ablation
     **A14** (`main-r1`, `experiments.yaml: ablations.joint_reps`). A1 "bỏ finetune" = mạng cơ sở của rep 1 (không stack).
 
-## 6. Trạng thái (2026-11-22)
+## 6. Trạng thái (cập nhật 2026-12-01)
+
+- **Devign, ReVeal:** xong P0 → P7 với 5 rep. Kết quả nằm trong `v2/artifacts/results/tables.md` và các file
+  `*_summary.md` của các pilot. Xem mục 0.
+- **PrimeVul:** mới có records, CPG và feature, chưa train prefilter và chưa chạy LLM. **Big-Vul:** chưa chạy.
+- Các ghi chú dưới đây là lịch sử, giữ nguyên để tham khảo.
+- `SKIP_RQ5=1 ./run_all.sh llm` bỏ bước đổi verifier sang gpt-oss-120b (RQ5).
+
+Lịch sử (2026-11-22):
 
 - `./run_all.sh smoke` và `./run_<dataset>.sh <phase> --smoke` (tập con nhỏ, LLM mock) chạy hết P0 → P7 + độ bền.
 - Xem trạng thái thật bất cứ lúc nào: `./run_<dataset>.sh check` (hoặc `python -m v2.scripts.run_status`).
