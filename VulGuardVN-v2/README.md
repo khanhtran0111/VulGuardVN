@@ -10,35 +10,32 @@ Phần này tóm tắt kết quả Devign/ReVeal và định hướng sau các p
 và tài liệu tham khảo nằm trong [reports/Cải thiện tầng LLM VulGuard.md](reports/Cải%20thiện%20tầng%20LLM%20VulGuard.md)
 và [research_notes/](research_notes/).
 
-### 0.1 Kết quả Devign/ReVeal so với v1 (bài báo gốc)
+### 0.1 Kết quả Devign/ReVeal
 
-Cấu hình chính của v2: router `learned_guard`, ngân sách 20%, α = 1%, θ chọn trên B (`f1B`), trung bình 5 rep. Số v1
-lấy từ `../VulGuardVN-v1/outputs/{devign,reveal}_results_summary.json`.
+Cấu hình chính: router `learned_guard`, ngân sách 20%, α = 1%, θ chọn trên B (`f1B`), trung bình 5 rep. Nguồn:
+`v2/artifacts/results/tables.md` và `v2/artifacts/{ds}/prefilter/prefilter_metrics.json`.
 
-| Chỉ số | Devign v1 | Devign v2 | ReVeal v1 | ReVeal v2 |
-|---|---|---|---|---|
-| F1 | 0.672 | 0.670 [0.668, 0.672] | **0.521** | 0.430 [0.421, 0.439] |
-| Precision / Recall | 0.521 / 0.946 | 0.544 / 0.871 | 0.545 / 0.500 | 0.352 / 0.555 |
-| Specificity | 0.249 | **0.389** | – | 0.886 |
-| MCC | 0.267 (tính từ confusion matrix) | **0.292** | – | 0.363 |
-| ROC-AUC / PR-AUC | 0.699 / 0.648 | **0.731 / 0.717** | 0.829 / 0.423 | 0.817 / **0.463** |
-| Hàm gửi LLM | 348 (12.8%) | **0** | 1,976 (87%) | **~6 (0.15%)** |
+| Chỉ số | Devign | ReVeal |
+|---|---|---|
+| F1 | 0.670 [0.668, 0.672] | 0.430 [0.421, 0.439] |
+| Precision / Recall | 0.544 / 0.871 | 0.352 / 0.555 |
+| Specificity | 0.389 | 0.886 |
+| MCC | 0.292 | 0.363 |
+| ROC-AUC / PR-AUC (prefilter) | 0.731 / 0.717 | 0.817 / 0.463 |
+| ECE (prefilter, beta) | 0.028 | 0.021 |
+| Hàm gửi LLM | 0 | ~6 (0.15%) |
 
 **Mặt tốt**
-- Prefilter mạnh hơn: Devign tăng AUC +0.03 và PR-AUC +0.07; ReVeal tăng PR-AUC +0.04.
-- Trên Devign, F1 giữ nguyên nhưng kết quả cân bằng hơn hẳn: FP giảm từ 1,098 xuống khoảng 900.
-- Chi phí LLM gần như bằng 0.
 - Calibration tốt: ECE khoảng 0.02–0.03.
 - Cổng bỏ qua conformal giữ đúng cam kết: α = 1% cho tỉ lệ bỏ sót thực tế 1.2% trên Devign và 0.53% trên ReVeal.
-- Router guard đảm bảo v2 không tệ hơn prefilter.
+- Router guard đảm bảo v2 không tệ hơn prefilter. Chi phí LLM gần như bằng 0.
+- Hơn có ý nghĩa thống kê (p < 0.001) so với: định tuyến ngẫu nhiên (B5), LLM trên 100% hàm (B2), zero-shot gpt-oss-20b
+  (B3), gắn "lỗi" cho tất cả (B0).
 - Dữ liệu đã dedup, rò rỉ giữa các split bằng 0. Kết quả có 5 rep kèm khoảng tin cậy và kiểm định ý nghĩa.
 
 **Mặt chưa cải thiện**
-- F1 trên ReVeal thấp hơn v1 khoảng 0.09. Không so trực tiếp được, vì hai lý do:
-  - Số v1 chỉ chép từ log tổng hợp, không ghi cách chọn ngưỡng. Cặp F1 0.52 với PR-AUC 0.42 trong số v1 là điểm đáng ngờ.
-  - Test split khác nhau: v2 đã dedup và bỏ các hash có nhãn mâu thuẫn.
-- F1 trên Devign không tăng.
-- So với B7 (UniXcoder fine-tune), v2 hơn không có ý nghĩa thống kê: p = 0.59 trên Devign, p = 0.26 trên ReVeal.
+- So với B7 (UniXcoder fine-tune), v2 hơn không có ý nghĩa thống kê: F1 +0.002 trên Devign (p = 0.59), +0.023 trên
+  ReVeal (p = 0.26).
 - Cổng bỏ qua chỉ loại được khoảng 9% số hàm ở α = 1%.
 - Tầng LLM không đóng góp gì (xem 0.2).
 
@@ -75,23 +72,20 @@ B6 (oracle router) không chứng minh được tính bổ sung: oracle của m�
 
 Các bước theo thứ tự chi phí tăng dần. Mỗi bước có go/no-go riêng:
 
-1. **Chốt so sánh với v1 (không tốn API).**
-   - Kiểm tra lại số ReVeal của v1, cố tính lại từ dự đoán gốc nếu còn. Nếu không, ghi rõ trong paper rằng số này
-     không so trực tiếp được.
-   - Mọi so sánh v2 với B1 phải cho B1 cùng ngân sách tinh chỉnh ngưỡng.
-2. **Chẩn đoán cho paper (từ log sẵn có, gần như miễn phí).**
+1. **Chẩn đoán cho paper (từ log sẵn có, gần như miễn phí).**
    - Đặt B6 cạnh oracle của Bernoulli(0.5) và Bernoulli(acc_LLM).
    - Báo P(LLM đúng | prefilter sai), Q-statistic và double-fault.
    - Đo AUC của điểm LLM trong từng decile p_hat.
    - Báo tỉ lệ nói "vulnerable" so với base rate, và số lần lật TN→FP so với FP→TN trên ReVeal.
    - Thay B6 bằng upper bound không dùng nhãn test: GBM cross-fitted trên p_hat cộng feature LLM, và đường
      routing-rate so với router ngẫu nhiên.
-3. **PrimeVul paired làm benchmark chính.**
+   - Mọi so sánh v2 với B1 phải cho B1 cùng ngân sách tinh chỉnh ngưỡng.
+2. **PrimeVul paired làm benchmark chính.**
    - Chạy `./run_primevul.sh all`. Records, CPG và feature đã có; còn train, llm và offline.
    - Metric chính: P-C/P-V/P-B/P-R và VD-S. Devign/ReVeal giữ làm benchmark lịch sử.
    - Go nếu tầng LLM tăng P-C so với prefilter và giảm P-B, đồng thời P-V không tăng tương ứng.
    - Big-Vul chạy sau để có thêm một dataset lớn.
-4. **Chỉ làm khi bước 3 có tín hiệu.**
+3. **Chỉ làm khi bước 2 có tín hiệu.**
    - Thêm ngữ cảnh interprocedural đã lọc (caller/callee/global từ CPG mức repo).
    - Huấn luyện verifier nhỏ kiểu R2Vul trên dữ liệu paired: QLoRA SFT trên trace của gpt-oss-20b, rồi ORPO.
      Điểm = log-likelihood margin. Không đưa nhãn hay CVE vào prompt teacher.
@@ -302,10 +296,3 @@ Lịch sử (2026-11-22):
 - 2026-11-23: artifacts xoá sạch lần nữa (sau khi thêm view `finetune` và đổi `reasoning: medium`); Devign đang chạy
   lại full trong tmux session `devign`. Dataset nào chạy thì dataset đó được xây.
 - `dev` tự xây đúng phần nó cần (records PrimeVul + Joern cho 300 hàm dev set), nên có thể bắt đầu bằng bất kỳ dataset nào.
-
-## 7. Việc cần bạn làm
-
-1. Điền `OPENROUTER_API_KEY` vào `.env`, đặt trần 100 USD, rồi `python -m v2.scripts.run_p4_llm probe`.
-2. Vòng prompt: `./run_all.sh dev` → đọc `v2/artifacts/primevul/llm/dev_report.json`, sửa `v2/llm/prompts/*.j2` nếu
-   cần, chạy lại (chỉ các lời gọi mới tốn tiền) → `./run_all.sh freeze`. Sau khi đóng băng, sửa prompt sẽ bị chặn ở A-pool/test.
-3. P5 bước 4: đánh dấu 30 trường hợp trong `v2/artifacts/{ds}/llm/manual_review_30.md`.
