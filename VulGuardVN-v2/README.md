@@ -4,9 +4,10 @@ Cài đặt đầy đủ của [VulGuard_v2_implementation_plan.md](VulGuard_v2_
 máy local (Quadro P2000 4 GB, 12 nhân, 30 GB RAM). Chỉ tầng LLM gọi API OpenRouter (`openai/gpt-oss-20b`,
 provider `coreweave/fp4`). Không cần Kaggle.
 
-## 0. Hướng nghiên cứu (cập nhật 2026-12-01)
+## 0. Hướng nghiên cứu (cập nhật 2026-12-02)
 
-Phần này tóm tắt kết quả Devign/ReVeal và định hướng sau các pilot ngày 2026-11-27 đến 2026-11-30. Phân tích chi tiết
+Phần này tóm tắt kết quả Devign, ReVeal và PrimeVul, cùng định hướng sau các pilot ngày 2026-11-27 đến 2026-11-30.
+Phân tích chi tiết
 và tài liệu tham khảo nằm trong [reports/Cải thiện tầng LLM VulGuard.md](reports/Cải%20thiện%20tầng%20LLM%20VulGuard.md)
 và [research_notes/](research_notes/).
 
@@ -37,9 +38,57 @@ Cấu hình chính: router `learned_guard`, ngân sách 20%, α = 1%, θ chọn 
 - So với B7 (UniXcoder fine-tune), v2 hơn không có ý nghĩa thống kê: F1 +0.002 trên Devign (p = 0.59), +0.023 trên
   ReVeal (p = 0.26).
 - Cổng bỏ qua chỉ loại được khoảng 9% số hàm ở α = 1%.
-- Tầng LLM không đóng góp gì (xem 0.2).
+- Tầng LLM không đóng góp gì (xem 0.3).
 
-### 0.2 Kết luận: tầng LLM không thêm tín hiệu trên Devign/ReVeal
+### 0.2 Kết quả PrimeVul (2026-12-02)
+
+Tập test có 24,768 hàm, 2.2% có lỗi, gồm 427 cặp hàm lỗi/bản đã vá; split theo thời gian. Cấu hình chính giống mục
+0.1, trung bình 5 rep. Chi phí API của PrimeVul khoảng 6.3 USD.
+
+| Phương pháp | F1 | MCC | Recall | Precision |
+|---|---|---|---|---|
+| B1 chỉ prefilter | **0.214** [0.204, 0.224] | **0.196** | 0.222 | 0.207 |
+| **v2 (router + guard)** | 0.205 [0.193, 0.217] | 0.187 | 0.218 | 0.194 |
+| B7 UniXcoder fine-tune | 0.160 | 0.156 | 0.120 | 0.239 |
+| B4 uncertainty cascade | 0.145 | 0.155 | 0.425 | 0.088 |
+| B5 định tuyến ngẫu nhiên | 0.097 | 0.088 | 0.301 | 0.058 |
+| B3 zero-shot gpt-oss-20b | 0.058 | 0.038 | 0.383 | 0.031 |
+| B2 LLM trên 100% hàm | 0.051 | 0.029 | 0.540 | 0.027 |
+| B0 gắn "lỗi" cho tất cả | 0.043 | 0 | 1.0 | 0.022 |
+
+Prefilter: ROC-AUC 0.862, PR-AUC 0.161, ECE 0.003, VD-S 0.90 (ở FPR ≤ 0.5% bỏ sót 90% số hàm lỗi).
+
+**Mặt tốt**
+- Prefilter hơn B7 có ý nghĩa thống kê: F1 +0.053, khoảng tin cậy không chứa 0. Trên Devign/ReVeal khoảng cách này
+  không có ý nghĩa.
+- Cổng bỏ qua conformal giữ đúng cam kết trên split theo thời gian:
+
+  | α | Tỉ lệ bỏ sót thực tế | Tỉ lệ hàm được bỏ qua |
+  |---|---|---|
+  | 0.5% | 0.00% | 4.1% |
+  | 1% | 0.33% | 15.5% |
+  | 2% | 0.63% | 20.0% |
+  | 5% | 3.43% | 39.2% |
+
+- Độ bền ở α = 1%: đổi tên biến cho tỉ lệ bỏ sót 0.88%, chèn dead code cho 0.22%, cả hai vẫn dưới 1%. Prefilter nhạy
+  với tên biến hơn nhiều so với dead code: điểm lệch trung bình 0.57 so với 0.17.
+
+**Mặt chưa cải thiện**
+- v2 thấp hơn prefilter một chút (−0.009 F1). Guard vẫn cho gửi khoảng 1% số hàm sang LLM, và phần này làm giảm điểm.
+- Tầng LLM không phân biệt được hàm lỗi với bản đã vá. Kết quả trên 427 cặp:
+
+  | Quyết định | P-C | P-V | P-B | P-R | P-C − P-R |
+  |---|---|---|---|---|---|
+  | Prefilter | 0.004 | 0.212 | 0.769 | 0.016 | −0.012 |
+  | Tầng LLM của v2 | 0.132 | 0.409 | 0.341 | 0.117 | +0.015 |
+  | Không kiểm chứng CPG (A10) | 0.159 | 0.536 | 0.192 | 0.112 | +0.047 |
+  | Zero-shot (B3) | 0.148 | 0.239 | 0.508 | 0.105 | +0.043 |
+
+  P-C: đúng cả hai bản. P-V: gắn "lỗi" cho cả hai. P-B: gắn "sạch" cho cả hai. P-R: đảo ngược. Một bộ đoán ngẫu nhiên
+  cho P-C − P-R = 0. Tầng LLM kéo P-B từ 0.77 xuống 0.34, nhưng phần lớn số cặp đó chuyển sang P-V (+0.20) và P-R
+  (+0.10), chỉ một phần nhỏ sang P-C (+0.13). Kiểm chứng CPG làm giảm P-C, và cả hai biến thể v2 đều không hơn zero-shot.
+
+### 0.3 Kết luận: tầng LLM không thêm tín hiệu
 
 Các kết quả cho thấy tầng LLM không giúp được gì:
 - **LLM trên 100% hàm (B2) tệ hơn prefilter:** F1 0.58 so với 0.67 trên Devign, 0.22 so với 0.43 trên ReVeal.
@@ -62,7 +111,9 @@ Nguyên nhân là cấu trúc của bài toán, không phải prompt hay kích t
 
 B6 (oracle router) không chứng minh được tính bổ sung: oracle của một đồng xu ngẫu nhiên còn cao hơn (0.766 / 0.673).
 
-### 0.3 Hướng mới
+PrimeVul paired xác nhận kết luận này ngay trên benchmark mà tài liệu kỳ vọng LLM có lợi thế nhất (xem 0.2).
+
+### 0.4 Hướng mới
 
 **Câu chuyện paper đổi lại.** Không còn là "LLM bù lỗi cho prefilter". Đóng góp mới gồm hai phần:
 - **Cascade có cam kết:** prefilter đa view đã hiệu chỉnh, cổng bỏ qua conformal có bảo đảm tỉ lệ bỏ sót, và router
@@ -80,12 +131,13 @@ Các bước theo thứ tự chi phí tăng dần. Mỗi bước có go/no-go ri
    - Thay B6 bằng upper bound không dùng nhãn test: GBM cross-fitted trên p_hat cộng feature LLM, và đường
      routing-rate so với router ngẫu nhiên.
    - Mọi so sánh v2 với B1 phải cho B1 cùng ngân sách tinh chỉnh ngưỡng.
-2. **PrimeVul paired làm benchmark chính.**
-   - Chạy `./run_primevul.sh all`. Records, CPG và feature đã có; còn train, llm và offline.
+2. **PrimeVul paired làm benchmark chính. Đã chạy xong ngày 2026-12-02, kết quả là no-go.**
    - Metric chính: P-C/P-V/P-B/P-R và VD-S. Devign/ReVeal giữ làm benchmark lịch sử.
-   - Go nếu tầng LLM tăng P-C so với prefilter và giảm P-B, đồng thời P-V không tăng tương ứng.
+   - Tiêu chí go: tầng LLM tăng P-C so với prefilter và giảm P-B, đồng thời P-V không tăng tương ứng.
+   - Kết quả: P-C tăng 0.13 và P-B giảm 0.43, nhưng P-V tăng 0.20, nhiều hơn mức tăng của P-C. P-C − P-R chỉ +0.015,
+     và tầng LLM không hơn zero-shot (xem 0.2).
    - Big-Vul chạy sau để có thêm một dataset lớn.
-3. **Chỉ làm khi bước 2 có tín hiệu.**
+3. **Chỉ làm khi bước 2 có tín hiệu. Hiện chưa có căn cứ để làm.**
    - Thêm ngữ cảnh interprocedural đã lọc (caller/callee/global từ CPG mức repo).
    - Huấn luyện verifier nhỏ kiểu R2Vul trên dữ liệu paired: QLoRA SFT trên trace của gpt-oss-20b, rồi ORPO.
      Điểm = log-likelihood margin. Không đưa nhãn hay CVE vào prompt teacher.
@@ -281,11 +333,14 @@ GPU P2000 là Pascal: fp16 chậm gấp ~3 lần fp32 (đã đo), nên mọi th�
     5 view rơi 0.725 → 0.719. Kiểm tra (trọng số fit trên B): A 0.732 → 0.740, test 0.719 → 0.730. Cách cũ = ablation
     **A14** (`main-r1`, `experiments.yaml: ablations.joint_reps`). A1 "bỏ finetune" = mạng cơ sở của rep 1 (không stack).
 
-## 6. Trạng thái (cập nhật 2026-12-01)
+## 6. Trạng thái (cập nhật 2026-12-02)
 
 - **Devign, ReVeal:** xong P0 → P7 với 5 rep. Kết quả nằm trong `v2/artifacts/results/tables.md` và các file
   `*_summary.md` của các pilot. Xem mục 0.
-- **PrimeVul:** mới có records, CPG và feature, chưa train prefilter và chưa chạy LLM. **Big-Vul:** chưa chạy.
+- **PrimeVul:** xong P0 → P7 với 5 rep, gồm A7/A8, kiểm tra độ bất định và thí nghiệm độ bền
+  (`results/rq5_robustness*.{csv,json}`). Bỏ RQ5 (`SKIP_RQ5=1`). Xem mục 0.2.
+- **Big-Vul:** chưa chạy.
+- Tổng chi phí API của cả dự án đến 2026-12-02: 8.07 USD.
 - Các ghi chú dưới đây là lịch sử, giữ nguyên để tham khảo.
 - `SKIP_RQ5=1 ./run_all.sh llm` bỏ bước đổi verifier sang gpt-oss-120b (RQ5).
 
