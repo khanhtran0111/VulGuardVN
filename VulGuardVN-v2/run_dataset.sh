@@ -9,12 +9,13 @@
 #                        resumable per epoch; also writes baseline B7)                       (free)
 #             train      P3 prefilter for --reps, then scores + calibrators                (free)
 #             ablations  P3 retrains A1 (leave-one-view-out) and A3 (no pair loss)         (free)
-#             estimate   P4 preflight + cost estimate only, no API call                    (free)
-#             llm        P4: A-pool -> test (+ zero-shot B3); PrimeVul also A7/A8, RQ5, uncertainty   (API)
+#             estimate   P4 preflight + time estimate only, no LLM call                    (free)
+#             llm        P4: A-pool -> test (+ zero-shot B3); PrimeVul also A7/A8, RQ5, uncertainty
+#                        (local LLM server, started automatically; GPU hours)
 #             offline    P5 verify + P6 decision layer for this dataset, P7 over all finished datasets (free)
 #             b7         only the fine-tuning step of prep (view `finetune` + baseline B7)         (free)
 #             all        prep -> train -> llm -> offline
-#             dev        prompt loop on the PrimeVul dev set (~0.3 USD; builds PrimeVul records + dev-set Joern only)
+#             dev        prompt loop on the PrimeVul dev set (local LLM, ~5 h; builds PrimeVul records + dev-set Joern only)
 #             freeze     freeze the prompt hashes (D6) - once, after `dev`, before the first `llm`;
 #                        `freeze --if-ok` freezes only if dev_report says ok_to_freeze (else stops a chain)
 #
@@ -24,7 +25,8 @@
 #             then `offline` again - P6/P7 always use every rep that is trained and scored.
 #   --mock    offline mock LLM (separate cache), for testing.   --smoke  use the small smoke artifacts.
 #
-# Before the first `llm` phase of any dataset: `dev` then `freeze` (any wrapper, e.g. ./run_devign.sh dev)
+# Before the first `llm` phase of any dataset (and after switching LLM): `dev` then `freeze --if-ok`
+# (any wrapper, e.g. ./run_devign.sh dev). The LLM server keeps the GPU busy: ./run_all.sh server stop before `prep`/`b7`.
 set -euo pipefail
 cd "$(dirname "$0")"
 PY=.venv/bin/python
@@ -75,12 +77,20 @@ phase_train() {
   run v2.scripts.run_p3_prefilter --datasets "$DATASET" --stage score "${QUICK_FLAG[@]}"
 }
 
+llm_server() {   # local LLM server (llama.cpp); nothing to do with the mock LLM
+  [[ ${#MOCK_FLAG[@]} -gt 0 ]] && return 0
+  run v2.scripts.run_llm_server "$@"
+}
+
 phase_llm() {
+  llm_server start
   run v2.scripts.run_p4_llm run --datasets "$DATASET" --subset a_pool "${MOCK_FLAG[@]}" "${UNFROZEN_FLAG[@]}"
   run v2.scripts.run_p4_llm run --datasets "$DATASET" --subset test "${MOCK_FLAG[@]}" "${UNFROZEN_FLAG[@]}"
-  if [[ "$DATASET" == "primevul" ]]; then          # API subset experiments of §7.4 / RQ5 / P4 step 7
+  if [[ "$DATASET" == "primevul" ]]; then          # LLM-subset experiments of §7.4 / RQ5 / P4 step 7
     run v2.scripts.run_p4_llm ablations --datasets primevul "${MOCK_FLAG[@]}" "${UNFROZEN_FLAG[@]}"
+    llm_server restart --model rq5                 # verifier swap: one model at a time on the 4 GB card
     run v2.scripts.run_p4_llm rq5 --datasets primevul "${MOCK_FLAG[@]}" "${UNFROZEN_FLAG[@]}"
+    llm_server restart
     run v2.scripts.run_p4_llm uncertainty --datasets primevul "${MOCK_FLAG[@]}" "${UNFROZEN_FLAG[@]}"
   fi
   run v2.scripts.run_p4_llm status
@@ -110,6 +120,7 @@ case "$PHASE" in
   all)       phase_prep; phase_train; phase_llm; phase_offline ;;
   dev)       run v2.scripts.run_p1_data --datasets primevul "${SMOKE_FLAG[@]}"
              run v2.scripts.run_p2_cpg --datasets primevul --subset dev
+             llm_server start
              run v2.scripts.run_p4_llm dev "${MOCK_FLAG[@]}" ;;
   freeze)    run v2.scripts.run_p4_llm freeze "${IFOK_FLAG[@]}" "${MOCK_FLAG[@]}" ;;
   *) echo "unknown phase: $PHASE"; usage 1 ;;

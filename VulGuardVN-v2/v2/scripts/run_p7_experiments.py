@@ -164,8 +164,9 @@ def run_baselines(ev: DatasetEval) -> tuple[pd.DataFrame, dict]:
                                          "routed": np.zeros(len(test), bool)}
         z = test[["id"]].merge(ev.zeroshot, on="id", how="left")
         if z["d_zeroshot"].notna().any():
-            variants["B3 zero-shot gpt-oss-20b"] = {"pred": z["d_zeroshot"].fillna(0).astype(int).to_numpy(),
-                                                    "skip": np.zeros(len(test), bool), "routed": z["d_zeroshot"].notna().to_numpy()}
+            variants[f"B3 zero-shot {load_config('llm')['model']}"] = {"pred": z["d_zeroshot"].fillna(0).astype(int).to_numpy(),
+                                                                "skip": np.zeros(len(test), bool),
+                                                                "routed": z["d_zeroshot"].notna().to_numpy()}
         b7 = dataset_dir(ev.dataset, "baselines") / "b7_unixcoder_ft.parquet"
         if b7.exists():
             bp = test[["id"]].merge(pd.read_parquet(b7)[["id", "pred"]], on="id", how="left")
@@ -332,7 +333,7 @@ def rq3_transfer(datasets: list[str]) -> pd.DataFrame:
 
 
 def rq4_rq5(ev: DatasetEval) -> pd.DataFrame:
-    """LLM layer alone on the API subset: main vs A7 (no Pass 1), A8 (single demo), RQ5 (gpt-oss-120b),
+    """LLM layer alone on the LLM subset: main vs A7 (no Pass 1), A8 (single demo), RQ5 (llm.yaml rq5_model),
     A9 (neutral only), A10 (no CPG verification), zero-shot."""
     theta = ev.theta("1", ev.main_op)
     scores = load_scores(ev.dataset)
@@ -371,7 +372,7 @@ def rq4_rq5(ev: DatasetEval) -> pd.DataFrame:
             frame = records.loc[ids].assign(pred=pred)
             m = frame[frame["in_main"]]
             rows.append({"dataset": ev.dataset, "variant": {"main": "v2 LLM layer", "a7": "A7 no Pass 1", "a8": "A8 single demo",
-                                                            "rq5": "RQ5 verifier gpt-oss-120b"}[variant] + label,
+                                                            "rq5": f"RQ5 verifier {load_config('llm')['rq5_model']}"}[variant] + label,
                          "n": len(ids), **binary_metrics(m["label"], m["pred"]), **pair_metrics(frame.reset_index())})
     z = ev.decisions[(ev.decisions["variant"] == "zeroshot") & ev.decisions["id"].isin(subset_ids)]
     if len(z):

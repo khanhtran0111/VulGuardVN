@@ -52,10 +52,10 @@ def load_config(name: str) -> dict[str, Any]:
     with path.open("r", encoding="utf-8") as handle:
         cfg = yaml.safe_load(handle) or {}
     if name == "llm":
-        # experiment overrides (logged in run_log.jsonl through the config hash), e.g. a reasoning-effort study run
+        # experiment overrides (logged in run_log.jsonl through the config hash), e.g. a thinking-on study run
         # in a separate VG2_ARTIFACTS root so it never mixes with the main results
-        if os.getenv("VG2_LLM_REASONING"):
-            cfg["reasoning"] = {**(cfg.get("reasoning") or {}), "effort": os.environ["VG2_LLM_REASONING"]}
+        if os.getenv("VG2_LLM_THINKING"):
+            cfg["thinking"] = os.environ["VG2_LLM_THINKING"].strip().lower() in {"1", "true", "yes", "on"}
         if os.getenv("VG2_LLM_CONCURRENCY"):
             cfg["concurrency"] = int(os.environ["VG2_LLM_CONCURRENCY"])
     return cfg

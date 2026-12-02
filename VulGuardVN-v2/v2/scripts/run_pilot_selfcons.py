@@ -1,4 +1,7 @@
-"""Pilot: does a self-consistency vote give the gpt-oss-20b LLM layer a signal beyond the prefilter? (2026-11-28)
+"""Pilot: does a self-consistency vote give the LLM layer a signal beyond the prefilter? (2026-11-28)
+
+Run on 2026-11-28 with gpt-oss-20b on OpenRouter: no-go (README §0.3). Since 2026-12-02 it uses the local main model
+(llm.yaml `model`, Qwen3.5-4B Q4_K_M on llama-server); the budget is GPU time (--max-hours), not USD.
 
 Last cheap test of the LLM layer on Devign / ReVeal (research report tier 1a). The 120b and knowledge-RAG pilots showed
 Pass 2 says "vulnerable" for 90-96% of the functions with a Pass-1 hypothesis, so a single greedy verdict is nearly
@@ -42,30 +45,34 @@ def sample_stages(k: int) -> dict:
     return {mode: f"sc{k}_{mode}" for mode in MODES}
 
 
-def estimate_usd(dataset: str, ids: list[str], k_samples: int) -> dict:
-    """Cached greedy Pass-2 cost on the same functions x the samples not run yet (x1.2 margin: sampled answers can be
-    longer)."""
+def estimate_hours(dataset: str, ids: list[str], k_samples: int) -> dict:
+    """Wall time of the samples not run yet: the cached greedy Pass-2 latency on the same functions (main model) x 1.2
+    (sampled answers can be longer), divided by the server slots; llm.yaml seconds_per_function if nothing is cached."""
     from ..llm.runner import load_index
 
+    cfg = load_config("llm")
     index = load_index(dataset)
-    part = index[index["id"].isin(set(ids))]
-    p2 = float(part[part["stage"].isin(["pass2_neutral", "pass2_refute"])]["cost_usd"].fillna(0).sum())
+    part = index[index["id"].isin(set(ids)) & (index["model"] == cfg["model"])]
+    p2 = part[part["stage"].isin(["pass2_neutral", "pass2_refute"])]
+    per_sample = (float(p2["latency_s"].fillna(0).sum()) if len(p2)
+                  else len(ids) * float(cfg.get("seconds_per_function", 52)) * 0.5 * int(cfg.get("concurrency", 4)))
     todo = [k for k in range(1, k_samples + 1) if not (part["stage"] == f"sc{k}_neutral").any()]
-    return {"functions": len(ids), "usd_greedy_pass2": round(p2, 4), "samples_todo": todo,
-            "estimated_usd": round(1.2 * p2 * len(todo), 4)}
+    hours = 1.2 * per_sample * len(todo) / int(cfg.get("concurrency", 4)) / 3600
+    return {"functions": len(ids), "greedy_pass2_cached": int(len(p2)), "samples_todo": todo,
+            "estimated_hours": round(hours, 2)}
 
 
 def run_samples(dataset: str, ids: list[str], k_samples: int, temperature: float) -> float:
     from ..llm.runner import LLMLayer
 
-    layer = LLMLayer(dataset)                                   # main model / provider (gpt-oss-20b)
+    layer = LLMLayer(dataset)                                   # main model (llm.yaml `model`)
     p1 = layer.pass1(ids)                                       # frozen Pass 1: cache hits
     seed = int(layer.cfg["seed"])
     for k in range(1, k_samples + 1):
         out = layer.pass2(ids, p1, prefix=f"sc{k}", extra_params={"temperature": temperature, "seed": seed + k})
-        log.info("[%s] sample %d/%d: %s | session spend %.4f USD", dataset, k, k_samples,
-                 {s: len(v) for s, v in out.items()}, layer.client.spent_session)
-    return layer.client.spent_session
+        log.info("[%s] sample %d/%d: %s | LLM time this session %.2f h", dataset, k, k_samples,
+                 {s: len(v) for s, v in out.items()}, layer.client.session_seconds / 3600)
+    return layer.client.session_seconds / 3600
 
 
 def decisions(dataset: str, ids: list[str], k_samples: int) -> pd.DataFrame:
@@ -96,7 +103,7 @@ def decisions(dataset: str, ids: list[str], k_samples: int) -> pd.DataFrame:
                 verdict = (parsed or {}).get("verdict")
                 rows.append({"id": record_id, "sample": k, **out, "n_hyp": n_hyp,
                              "raw_vuln": float(verdict == "vulnerable") if verdict else np.nan,
-                             "usd": float(p2_row.cost_usd or 0.0) if p2_row is not None else 0.0})
+                             "llm_s": float(p2_row.latency_s or 0.0) if p2_row is not None else 0.0})
     return pd.DataFrame(rows)
 
 
@@ -184,7 +191,7 @@ def report(dataset: str, sel: dict, args) -> dict:
     samples = dec[dec["sample"] > 0]
     result = {"dataset": dataset, "k": args.k, "temperature": args.temperature, "n_functions": len(ids),
               "selection": {k: v for k, v in sel.items() if k not in {"ids", "router", "ops"}},
-              "usd_samples": float(samples["usd"].sum()),
+              "model": load_config("llm")["model"], "llm_hours_samples": float(samples["llm_s"].sum()) / 3600,
               "summary_mean_over_reps": summary,
               "verdict": {"S1_vote_auc_alone_gt_0.55": bool(s1), f"S2_fusion_gain_ge_{args.min_auc_gain}_ci_low_gt_0": bool(s2),
                           "S3_votes_beat_greedy_ci_low_gt_0": bool(s3), "PASS": bool(s1 and s2)},
@@ -195,7 +202,7 @@ def report(dataset: str, sel: dict, args) -> dict:
 
 def markdown(results: list[dict]) -> str:
     r0 = results[0]
-    lines = [f"# Pilot self-consistency (gpt-oss-20b, K={r0['k']}, T={r0['temperature']}, A-pool functions nearest theta)", "",
+    lines = [f"# Pilot self-consistency ({r0['model']}, K={r0['k']}, T={r0['temperature']}, A-pool functions nearest theta)", "",
              "Mean over prefilter reps. vote = fraction of 'vulnerable' among the K Pass-2 samples in the cascade's mode "
              "(raw LLM verdict / CPG-verified). Fusion = repeated 5-fold CV logistic regression on logit p_hat + features.", "",
              "| dataset | n | PF wrong | AUC p_hat | AUC vote raw | AUC vote CPG | mean vote | unanimous | majority acc PF wrong | "
@@ -208,10 +215,10 @@ def markdown(results: list[dict]) -> str:
                      f"{s['vote_raw_unanimous']:.2f} | {s['majority_acc_where_prefilter_wrong']:.3f} | "
                      f"{s['auc_fusion_greedy_cv']:.3f} | {s['auc_fusion_votes_cv']:.3f} | {s['gain_votes']:+.3f} "
                      f"[{g[0]:+.3f}, {g[1]:+.3f}] | {s['votes_minus_greedy']:+.3f} [{h[0]:+.3f}, {h[1]:+.3f}] |")
-    lines += ["", "| dataset | S1 | S2 | S3 | PASS | spend (USD) |", "|---|---|---|---|---|---|"]
+    lines += ["", "| dataset | S1 | S2 | S3 | PASS | LLM time (h, summed latency) |", "|---|---|---|---|---|---|"]
     for r in results:
         v = list(r["verdict"].values())
-        lines.append(f"| {r['dataset']} | {v[0]} | {v[1]} | {v[2]} | **{v[3]}** | {r['usd_samples']:.4f} |")
+        lines.append(f"| {r['dataset']} | {v[0]} | {v[1]} | {v[2]} | **{v[3]}** | {r['llm_hours_samples']:.2f} |")
     return "\n".join(lines) + "\n"
 
 
@@ -222,7 +229,7 @@ def main() -> None:
     parser.add_argument("--rep", default="1", help="prefilter rep used to pick the functions nearest theta")
     parser.add_argument("--k", type=int, default=5, help="Pass-2 samples per function and mode")
     parser.add_argument("--temperature", type=float, default=0.7)
-    parser.add_argument("--max-usd", type=float, default=1.0)
+    parser.add_argument("--max-hours", type=float, default=8.0, help="refuse to start if the estimate exceeds this")
     parser.add_argument("--min-auc-gain", type=float, default=0.02)
     parser.add_argument("--cv-repeats", type=int, default=10)
     parser.add_argument("--bootstrap", type=int, default=2000)
@@ -232,7 +239,8 @@ def main() -> None:
     log_run_header("run_pilot_selfcons", args, ["llm", "decision", "experiments"])
     from ..llm.runner import check_frozen
 
-    check_frozen(["pass1", "pass2_neutral", "pass2_refute"])
+    if not (args.dry_run or args.report_only):
+        check_frozen(["pass1", "pass2_neutral", "pass2_refute"])     # frozen prompts, for the configured model
     op = str(load_config("experiments")["main"]["operating_point"])
     datasets = parse_datasets(args.datasets)
     selections, estimates = {}, {}
@@ -241,16 +249,16 @@ def main() -> None:
         selections[dataset] = sel
         dump_json(dataset_dir(dataset, "pilot") / "selfcons_ids.json",
                   {"ids": sel["ids"], **{k: v for k, v in sel.items() if k not in {"ids", "router", "ops"}}})
-        estimates[dataset] = estimate_usd(dataset, sel["ids"], args.k)
+        estimates[dataset] = estimate_hours(dataset, sel["ids"], args.k)
         log.info("[%s] %d functions nearest theta=%.3f, %d positives | %s", dataset, len(sel["ids"]), sel["theta"],
                  sel["positives"], estimates[dataset])
-    total = sum(e["estimated_usd"] for e in estimates.values())
-    log.info("estimated new spend: %.3f USD (max-usd %.2f)", total, args.max_usd)
+    total = sum(e["estimated_hours"] for e in estimates.values())
+    log.info("estimated LLM time: %.2f h (max-hours %.1f)", total, args.max_hours)
     if args.dry_run:
         return
     if not args.report_only:
-        if total > args.max_usd:
-            raise SystemExit(f"estimated {total:.3f} USD > --max-usd {args.max_usd}")
+        if total > args.max_hours:
+            raise SystemExit(f"estimated {total:.2f} h > --max-hours {args.max_hours}")
         for dataset in datasets:
             run_samples(dataset, selections[dataset]["ids"], args.k, args.temperature)
     results = [report(d, selections[d], args) for d in datasets]

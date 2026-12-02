@@ -17,6 +17,7 @@ Scope note:
   - Every number comes from a source fetched or searched in this session.
   - "(search snippet)" marks a source read only through a search-result summary, not opened in full.
   - Cost estimates for gpt-oss-20b are my calculations from listed prices, not published measurements.
+- **Update 2026-12-02:** the project dropped the paid API. Every LLM role in this note now runs on **Qwen3.5-4B Q4_K_M on a local llama.cpp server** (Quadro P2000 4 GB). Costs are P2000 GPU hours, measured where stated (Q6); the gpt-oss-20b price figures are kept only as the superseded plan.
 
 ## Q1. Does training, pre-training or intermediate training on larger corpora raise Devign/ReVeal scores? What do transfer and data-scaling studies show, and what leakage risks arise when corpora are merged?
 
@@ -441,17 +442,17 @@ C-language F1:
 - Distilled CodeBERT students disagree with their teachers on 32–38% of metamorphic test cases for vulnerability prediction. — [arXiv 2511.05476](https://arxiv.org/pdf/2511.05476) (search snippet)
 
 ### Inferences
-- **Which roles suit gpt-oss-20b.** The model cannot detect vulnerabilities on Devign/ReVeal (v2 pilots). It can still serve in roles that do not need detection skill:
+- **Which roles suit the project's LLM (Qwen3.5-4B Q4_K_M, local, since 2026-12-02).** The v2 pilots showed gpt-oss-20b cannot detect vulnerabilities on Devign/ReVeal, and there is no reason to expect a 4B model to do better. The LLM can still serve in roles that do not need detection skill:
   - neutral, label-blind descriptions of code behavior (SCALE, VulnLens);
   - rationales conditioned on a known label (R2Vul).
 
   R2Vul shows this works: its 32B teacher scored only 56.20 F1 on its own, yet the distilled students reached about 77.
 - **Cheapest experiment that fits v2: a fifth, "described" view.**
-  - Generate a label-blind gpt-oss-20b description (VulnLens's seven perspectives) for every function in train, validation and test.
+  - Generate a label-blind description with the local Qwen3.5-4B (VulnLens's seven perspectives) for every function in train, validation and test.
   - Fine-tune UniXcoder on code plus description, cross-fitted like the existing UniXcoder view, and stack it.
   - Expected gain, heavily discounted: +0 to +0.05 F1 / +0 to +0.03 AUC on ReVeal.
   - Why discount: SCALE's baselines come from random, non-de-duplicated splits. Its UniXcoder ReVeal F1 is 56.04, against v2's leakage-free 0.430, so part of the gain may not survive. Devign gains are capped by label noise.
-  - Cost: about $0.1–0.9 per 1,000 functions (Q6). This is a feature generator called at inference, not a verifier.
+  - Cost: $0, but about 8.2 s of P2000 time per function (Q6), i.e. ~112 h for Devign + ReVeal. This is a feature generator called at inference, not a verifier.
 - **Encoder students can't do "distilling step-by-step" directly**, because they cannot generate text. Options for an encoder:
   - an auxiliary CWE head trained on LLM-assigned CWEs;
   - a loss that regresses to the LLM description embedding.
@@ -568,11 +569,12 @@ Selected results (Table V):
 ## Q6. Per-lever summary: expected size of gain, datasets where shown, compute and API cost, pitfalls
 
 ### Takeaway
-Every LLM-based data step fits inside the ~$90 budget with gpt-oss-20b: about $0.1–0.9 per 1,000 functions per pass, so even Devign + ReVeal + PrimeVul subsets cost $10–60. The binding constraints are elsewhere:
+Since 2026-12-02 every LLM-based data step runs on the local Qwen3.5-4B Q4_K_M, so money no longer binds (the superseded gpt-oss-20b plan was $0.1–0.9 per 1,000 functions per pass). The binding constraints are:
 - **Signal.** Published gains are mostly on random, non-de-duplicated splits or cross-dataset setups.
+- **P2000 GPU time for the LLM.** About 8.2 s per function for a ~150-token label-blind description (measured), so ~2.3 h per 1,000 functions, ~62 h for all of Devign and ~21 days for the full PrimeVul. The LLM server fills the 4 GB card, so description runs cannot share it with UniXcoder or prefilter training.
 - **Kaggle GPU time.** v2's 5-repeat cross-fitted protocol makes every retrain of the UniXcoder view expensive.
 
-The levers with the best evidence-to-cost ratio are zero-API:
+The levers with the best evidence-to-cost ratio need no LLM at all:
 - class weights or oversampling with threshold checks;
 - pair-aware PrimeVul training;
 - identifier abstraction for robustness;
@@ -581,7 +583,7 @@ The levers with the best evidence-to-cost ratio are zero-API:
 The best-evidenced LLM-offline lever is a label-blind "described code" view (SCALE/VulnLens). LLM-generated vulnerable samples and LLM relabeling have the weakest expected payoff on Devign/ReVeal.
 
 ### Cited Findings
-- gpt-oss-20b prices on OpenRouter (standard variant, per 1M tokens):
+- gpt-oss-20b prices on OpenRouter (standard variant, per 1M tokens; superseded plan, kept for reference):
   - Input: $0.017 (Darkbloom) to $0.182 (Prime Intellect).
   - Output: $0.085 (Darkbloom) to $0.36 (Groq).
   - Amazon Bedrock: $0.07 input / $0.15 output.
@@ -608,7 +610,12 @@ The best-evidenced LLM-offline lever is a label-blind "described code" view (SCA
 | BigVul vulnerable-labeled | 10,900 functions | [VulValidate](https://arxiv.org/html/2610.05103) |
 
 ### Inferences
-**Cost model (my assumptions, not measured).**
+**Local cost model (measured 2026-12-02 on the P2000; replaces the API model below).**
+- Server: llama.cpp, Qwen3.5-4B Q4_K_M, 4 slots, thinking off. Prompt reading runs at about 130 tokens/s per slot and generation at about 3.4 tokens/s per slot (~15–18 tokens/s in aggregate).
+- Label-blind description (~150 output tokens): 8.2 s per function at 4 slots, measured on 16 Devign functions. Qwen3.5-2B took 5.3 s and Qwen3-Coder-30B-A3B 26.3 s on the same functions.
+- Long outputs dominate: a 500–1,500-token rationale costs roughly 0.5–1.5 min per function, so the 8,708 PrimeVul pair functions need on the order of 70–220 h, and BigVul's 10,900 positives with diff context about as much. Subsample or shorten outputs before planning such runs.
+
+**API cost model (superseded 2026-12-02; my assumptions, not measured).**
 - Per call: input 1,000–2,000 tokens (code, instructions, and a diff for relabeling); output 500–1,500 tokens, including gpt-oss reasoning, assumed to be billed as output.
 - Per 1,000 functions:
   - Cheap routing ($0.03 in / $0.14 out): about **$0.10–0.27**.
@@ -630,21 +637,21 @@ The best-evidenced LLM-offline lever is a label-blind "described code" view (SCA
 
 **Lever table** (the expected-gain figures are my estimates from the cited evidence):
 
-| # | Lever | Best evidence (dataset: effect) | Expected effect on v2 | API cost | Compute | Main pitfalls |
+| # | Lever | Best evidence (dataset: effect) | Expected effect on v2 | LLM cost (local Qwen3.5-4B) | Compute | Main pitfalls |
 |---|---|---|---|---|---|---|
 | 1 | Class weights / per-epoch ROS on fine-tuned views; check threshold tuning | PrimeVul UniXcoder F1 21.43 → 26.28; LineVul ReVeal F1 0.299 → 0.472, AUC 0.775 → 0.811; DiverseVul CodeT5-S 45.10 → 48.28 | ReVeal +0 to +0.03 AUC; PrimeVul +0.01 to +0.05 F1; Devign ≈0 | $0 | 1 retrain cycle per view | Gains vs a 0.5 threshold may already be captured; VD-S and P-C flat; temporal threshold shift; ROS memorization |
 | 2 | Pair-aware PrimeVul training (patched siblings as hard negatives, CA-CLR-style; slice around changed lines) | PrimeVul CA-CLR F1 21.43 → 24.46, P-C 1.60 → 2.30; slicing +4% on average (RevisitVD) | PrimeVul +0.01 to +0.03 F1; ≈0 on Devign/ReVeal (no pairs) | $0 | Moderate | 27% of pairs identical after 512-token truncation; tiny pairwise gains |
 | 3 | Identifier abstraction or renaming augmentation in token/skeleton views | Risse: 66–69% of the same-transform drop recovered; RevisitVD: abstraction ≈ −1% balanced accuracy; CausalVul +6–7% (Devign/BigVul) | In-distribution AUC −0.01 to +0.01; large cut in the 0.57 renaming shift; possible PrimeVul gain | $0 | Cheap (CNN views) | No robustness to unseen transforms; Devign names may be a test-consistent cue |
 | 4 | Cross-view noise down-weighting (VulDeNoise / cleanlab on OOF scores) | VulDeNoise +5–10% F1 on BigVul (snippet); NLL marginal for PTMs; VulValidate negative on unchanged test instances | −0.01 to +0.01 AUC on noisy tests; possible PrimeVul gain | $0 | Uses existing OOF scores | Drops hard true positives; noisy tests reward the noisy labeling process |
-| 5 | Label-blind LLM descriptions as a 5th stacked view (SCALE/VulnLens) | SCALE: UniXcoder ReVeal 56.04 → 63.59, Devign 59.96 → 65.11; VulnLens +7.3 F1 (PrimeVul-derived) | +0 to +0.05 F1 / +0 to +0.03 AUC on ReVeal (discounted for leakage-free splits) | $0.1–0.9 per 1k functions; Devign + ReVeal ≈ $5–45 | One more cross-fitted UniXcoder view | Needs the LLM at inference; descriptions must not mention vulnerabilities; unreplicated |
+| 5 | Label-blind LLM descriptions as a 5th stacked view (SCALE/VulnLens) | SCALE: UniXcoder ReVeal 56.04 → 63.59, Devign 59.96 → 65.11; VulnLens +7.3 F1 (PrimeVul-derived) | +0 to +0.05 F1 / +0 to +0.03 AUC on ReVeal (discounted for leakage-free splits) | $0; ~2.3 P2000-hours per 1k functions; Devign + ReVeal ≈ 112 h | One more cross-fitted UniXcoder view | Needs the LLM at inference; descriptions must not mention vulnerabilities; unreplicated |
 | 6 | Intermediate training on PrimeVul/DiverseVul (+CleanVul), then fine-tune | DiverseVul +2.4 F1 average (mixed test); VulStyle +2.5 to +4.1 F1 (confounded); BigVul → Devign F1 0.5–1.9 | Devign/ReVeal +0 to +0.03 AUC; high null risk | $0 | ~5–9 T4-hours per DiverseVul epoch + fine-tunes | Leakage: 688/373 exact Devign overlaps with 41–51% label conflict; same-commit siblings; FFmpeg/QEMU/Chromium overlap |
-| 7 | Label-conditioned rationale distillation into a LoRA-tuned 0.5–1.5B decoder (R2Vul) | +1.5 to +3.3 F1 over classification head (NVD C data); SFT on rationales worse than classification head | Unknown on Devign/ReVeal; maybe +0.01 to +0.03 F1 on PrimeVul as a new view | $2–16 (PrimeVul pairs) | Hours on Kaggle 16 GB with LoRA | Rationalizing noisy labels; preference-training complexity; v2's frozen 0.5B view already failed |
-| 8 | LLM-generated vulnerable samples (VulScribeR-style) | Cross-dataset ReVeal test +3 to +8 F1 vs no augmentation; PrimeVul ≈ ROS; LineVul +0 on PrimeVul | ≈0 on PrimeVul; ≤ +0.02 F1 on ReVeal | $1–20 for 5–15k samples | Retrain every view | 10–28% not truly vulnerable; LLM-style shortcut; retrieval-store leakage |
-| 9 | Commit-context LLM relabeling of training positives (CleanVul-style) | CleanVul (earlier note); mono "+15%" (unspecified) | ≈0 on noisy Devign/ReVeal tests; useful mainly to clean corpora before lever 6 | $1–10 (BigVul positives) | Retrain | Function-only gpt-oss-20b judgments carry no signal; needs diff + message + CVE |
+| 7 | Label-conditioned rationale distillation into a LoRA-tuned 0.5–1.5B decoder (R2Vul) | +1.5 to +3.3 F1 over classification head (NVD C data); SFT on rationales worse than classification head | Unknown on Devign/ReVeal; maybe +0.01 to +0.03 F1 on PrimeVul as a new view | $0; ~70–220 P2000-hours for the PrimeVul pair functions (long rationales) | Hours on Kaggle 16 GB with LoRA | Rationalizing noisy labels; preference-training complexity; v2's frozen 0.5B view already failed |
+| 8 | LLM-generated vulnerable samples (VulScribeR-style) | Cross-dataset ReVeal test +3 to +8 F1 vs no augmentation; PrimeVul ≈ ROS; LineVul +0 on PrimeVul | ≈0 on PrimeVul; ≤ +0.02 F1 on ReVeal | $0; days of P2000 time for 5–15k generations | Retrain every view | 10–28% not truly vulnerable; LLM-style shortcut; retrieval-store leakage |
+| 9 | Commit-context LLM relabeling of training positives (CleanVul-style) | CleanVul (earlier note); mono "+15%" (unspecified) | ≈0 on noisy Devign/ReVeal tests; useful mainly to clean corpora before lever 6 | $0; ~0.5–1.5 min per function with diff context | Retrain | Function-only gpt-oss-20b judgments carry no signal; needs diff + message + CVE |
 | 10 | Executable-evidence relabeling (VulValidate) | BigVul 43.39% of vulnerable labels corrected | Not affordable | ≈$1.67 per function | — | Out of budget |
 
 ### Gaps
-- No source reports tokens per function for Devign/ReVeal under gpt-oss-20b, so the per-1,000-function costs rest on my assumptions. A 200-function pilot would settle them.
-- OpenRouter prices differ by provider and over time. The live page shows a wider range than the search snippets.
+- No source reports tokens per function for Devign/ReVeal under gpt-oss-20b, so the per-1,000-function costs rest on my assumptions. Superseded: the local description cost was measured (8.2 s per function), but rationale-length outputs have not been timed locally yet.
+- OpenRouter prices differ by provider and over time (relevant only to the superseded API plan).
 - The Kaggle throughput estimates are not from a cited benchmark.
 - No source compares several of these levers head-to-head on the same leakage-free Devign/ReVeal splits. The expected-gain column is extrapolated from heterogeneous studies and should be treated as a prior, not a prediction.

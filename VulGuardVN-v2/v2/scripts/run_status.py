@@ -11,6 +11,7 @@ import os
 import pandas as pd
 
 from ..config import artifacts_dir, load_config, parse_datasets
+from ..llm.client import LLMServerError, check_server
 from ..llm.prompts import current_hashes
 
 OK, PART, MISS = "OK  ", "PART", "--  "
@@ -102,7 +103,15 @@ def dataset_status(dataset: str, mock: bool) -> tuple[list[str], str | None]:
 
     index_path = root / "llm" / ("index.mock.parquet" if mock else "index.parquet")
     if index_path.exists():
-        index = pd.read_parquet(index_path, columns=["id", "stage", "status", "cost_usd"])
+        index = pd.read_parquet(index_path, columns=["id", "stage", "status", "cost_usd", "model", "latency_s"])
+        want = ("mock/" if mock else "") + load_config("llm")["model"]
+        models = sorted(index.loc[index["stage"] == "pass1", "model"].dropna().unique())
+        if models and models != [want]:
+            lines.append(f"  {MISS} LLM index holds {models}, configured model is {want}: archive it before the new run "
+                         f"(.venv/bin/python -m v2.scripts.run_p4_llm archive --datasets {dataset})")
+            if next_step is None:
+                next_step = f".venv/bin/python -m v2.scripts.run_p4_llm archive --datasets {dataset}"
+        index = index[index["model"] == want]
         for subset in ("a_pool", "test"):
             ids = set(records.loc[records["subset"] == subset, "id"])
             p1 = index[(index["stage"] == "pass1") & index["id"].isin(ids)]
@@ -111,7 +120,7 @@ def dataset_status(dataset: str, mock: bool) -> tuple[list[str], str | None]:
             lines.append(f"  {_mark(len(p1) >= len(ids), len(p1) > 0)} P4 LLM {subset}: Pass 1 {len(p1):,}/{len(ids):,}{extra}, "
                          f"invalid {(p1['status'] != 'ok').mean() if len(p1) else 0:.1%}")
         other = sorted(s for s in index["stage"].unique() if s.startswith(("a7", "a8", "rq5", "repeat")))
-        lines.append(f"       API ablations: {other or 'none'}; spend {index['cost_usd'].sum():.3f} USD")
+        lines.append(f"       LLM-subset runs: {other or 'none'}; LLM time {index['latency_s'].fillna(0).sum() / 3600:.1f} h")
         llm_done = all(len(index[(index['stage'] == 'pass1') & index['id'].isin(set(records.loc[records['subset'] == s, 'id']))])
                        >= (records['subset'] == s).sum() for s in ("a_pool", "test"))
     else:
@@ -146,11 +155,17 @@ def main() -> None:
     cfg = load_config("llm")
     frozen = cfg.get("prompt_hashes") or {}
     current = current_hashes()
-    key = bool(os.getenv(cfg.get("api_key_env", "OPENROUTER_API_KEY"), "").strip())
     print(f"artifacts: {artifacts_dir()}{'  (mock LLM)' if mock else ''}")
-    print(f"API key set: {'yes' if key else 'NO - fill OPENROUTER_API_KEY in .env and save'} | provider {cfg['provider']['order']}")
+    try:
+        check_server(cfg, cfg["model"])
+        server = "up"
+    except LLMServerError:
+        server = "DOWN - .venv/bin/python -m v2.scripts.run_llm_server start"
+    print(f"LLM: {cfg['model']} (local llama.cpp, {cfg['base_url']}) | server {server}")
     state = "frozen" if all(frozen.get(s) == h for s, h in current.items()) else \
         ("changed after freezing!" if any(frozen.values()) else "not frozen (run dev loop, then freeze)")
+    if state == "frozen" and cfg.get("frozen_with_model") not in (None, cfg["model"]):
+        state = f"frozen with {cfg['frozen_with_model']} - re-run the dev loop with {cfg['model']}, then freeze"
     print(f"prompts: {state}")
     dev = artifacts_dir() / load_config("datasets")["dev_set"]["dataset"] / "llm" / ("dev_report.mock.json" if mock else "dev_report.json")
     if dev.exists():

@@ -1,4 +1,4 @@
-"""P0 - environment check: Python/torch/GPU, Joern + Java, UniXcoder, datasets, API key (never printed).
+"""P0 - environment check: Python/torch/GPU, Joern + Java, UniXcoder, datasets, local LLM (GGUF, llama-server, server up).
 
     python -m v2.scripts.run_p0_check
 Writes artifacts/environment.json (versions for the reproducibility checklist, plan §11).
@@ -8,9 +8,10 @@ from __future__ import annotations
 import os
 import platform
 import subprocess
+from pathlib import Path
 
 from ..common import dump_json
-from ..config import PROJECT_DIR, artifacts_dir, get_logger, load_config, resolve_project_path
+from ..config import artifacts_dir, get_logger, load_config, resolve_project_path
 from ..cpg.joern import joern_env, joern_version
 
 log = get_logger("p0")
@@ -46,16 +47,30 @@ def main() -> None:
         paths = list((cfg.get("files") or {}).values()) + ([cfg["file"]] if "file" in cfg else []) + list((cfg.get("paired_files") or {}).values())
         files[name] = all((root / p).exists() for p in paths)
     info["datasets_present"] = files
+    from ..llm.client import LLMServerError, check_server, model_file
+
     llm = load_config("llm")
-    key = os.getenv(llm.get("api_key_env", "OPENROUTER_API_KEY"), "")
-    info["openrouter_key_set"] = bool(key.strip())
-    info["llm_provider"] = llm["provider"]
+    info["llm_model"] = llm["model"]
+    info["llm_gguf_present"] = model_file(llm, llm["model"]).exists()
+    info["llm_server_binary"] = os.path.expanduser(os.getenv("LLAMA_SERVER") or llm["server"]["binary"])
+    info["llm_server_binary_ok"] = Path(info["llm_server_binary"]).exists()
+    try:
+        check_server(llm, llm["model"])
+        info["llm_server_up"] = True
+    except LLMServerError as exc:
+        info["llm_server_up"] = False
+        info["llm_server_note"] = str(exc)
     info["prompt_hashes_frozen"] = all(llm.get("prompt_hashes", {}).values())
+    info["prompts_frozen_with_model"] = llm.get("frozen_with_model")
     dump_json(artifacts_dir() / "environment.json", info)
     for key_name, value in info.items():
         log.info("%-22s %s", key_name, value)
-    if not info["openrouter_key_set"]:
-        log.info("-> fill OPENROUTER_API_KEY in %s before P4 (P0 step 2)", PROJECT_DIR / ".env")
+    if not info["llm_gguf_present"]:
+        spec = llm["models"][llm["model"]]
+        log.info("-> download the model before P4: hf download %s %s --local-dir %s", spec.get("repo"),
+                 Path(spec["file"]).name, Path(spec["file"]).parent)
+    if not info["llm_server_up"]:
+        log.info("-> start the local LLM server before P4: .venv/bin/python -m v2.scripts.run_llm_server start")
 
 
 if __name__ == "__main__":

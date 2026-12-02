@@ -1,32 +1,49 @@
 # LLM layer (plan D2, §6.4). Frozen prompt hashes are written by `run_p4_llm.py freeze`.
-model: openai/gpt-oss-20b
-base_url: https://openrouter.ai/api/v1
-api_key_env: OPENROUTER_API_KEY
-provider: {order: [coreweave/fp4], allow_fallbacks: false, require_parameters: true}
-reasoning: {effort: low}         # D2. medium tried 2026-11-23 (dev: 0.12 vs 0.14, 3x cost, 5.6% truncated) and 2026-11-24 on Devign test (v2 F1 0.659 vs 0.658, LLM-layer bal.acc 0.530 vs 0.526, 4.1x cost; v2/artifacts_medium)
+# Since 2026-12-02 the layer runs on a LOCAL llama.cpp server (no paid API, no key):
+#   .venv/bin/python -m v2.scripts.run_llm_server start          # main model below, then run_p4_llm ... as before
+# The client checks that the server serves `model` (alias + GGUF file) before the first call. The cache key holds the
+# model alias, the GGUF file and the KV-cache type, so answers of different models never mix in llm_cache.jsonl.
+# History: every LLM result up to 2026-12-02 (README §0) came from openai/gpt-oss-20b on OpenRouter (provider
+# coreweave/fp4, reasoning effort low, 0.03 / 0.13 USD per M tokens; 8.07 USD in total) and the RQ5 / pilot swap to
+# openai/gpt-oss-120b (crusoe/bf16). Their cache entries keep their own keys in artifacts/*/llm/llm_cache.jsonl.
+model: qwen3.5-4b-q4_k_m       # Qwen3.5-4B Q4_K_M (llama-server --alias). Chosen 2026-12-02 over Qwen3.5-2B and
+                               # Qwen3-Coder-30B-A3B on 16 Devign functions (README §7)
+models:                        # alias -> GGUF (models/ is gitignored): hf download <repo> <file name> --local-dir <dir>
+  qwen3.5-4b-q4_k_m: {file: models/qwen3.5-4b-gguf/Qwen3.5-4B-Q4_K_M.gguf, repo: unsloth/Qwen3.5-4B-GGUF}
+  qwen3.5-2b-q4_k_m: {file: models/qwen3.5-2b-gguf/Qwen3.5-2B-Q4_K_M.gguf, repo: unsloth/Qwen3.5-2B-GGUF}
+base_url: http://127.0.0.1:8091/v1
+thinking: false                # chat_template_kwargs.enable_thinking (Qwen3.5 thinks by default: slower, long answers)
 temperature: 0
 seed: 42
-max_tokens: 16384              # output cap (only used tokens are billed); low effort answers are ~300-600 tokens
-response_format: json_schema   # strict JSON schema (constrained decoding) for the main model
-invalid_retries: 2             # 2026-11-27: invalid JSON / finish=length -> ask again with seed+1, +2 (new calls only; cache keys unchanged)
-concurrency: 12
-timeout_s: 180
-max_retries: 6
-spend_cap_usd: 95.0            # hard stop for the whole cache (OpenRouter cap is 100 USD)
+max_tokens: 2048               # output cap; without thinking a JSON answer is ~50-300 tokens
+response_format: json_schema   # llama.cpp compiles the schema into a grammar (constrained decoding)
+invalid_retries: 2             # invalid JSON / finish=length -> ask again with seed+1, +2 (cache keys unchanged)
+concurrency: 4                 # = server.slots: more parallel requests only queue in the server
+timeout_s: 900                 # per request: prompt reading runs at ~130 tok/s per slot on the P2000
+max_retries: 3
+seconds_per_function: 52       # wall time of Pass 1 + 2 x Pass 2 per function at 4 slots, for preflight estimates.
+                               # Measured 2026-12-02 on 12 Devign A-pool functions: Pass 1 311 s + Pass 2 309 s,
+                               # zero-shot +7 s per function; 100% valid JSON. A dev-set run replaces it.
 prompt_hashes: {pass1: d144fce8337cdb65, pass2_neutral: 3524c214d50c8a93, pass2_refute: 3506d008bbfd671a, zeroshot: 0b234000d8b1465a}
-price_snapshot: {date: 2026-11-22, input_per_m: 0.03, output_per_m: 0.13}
+frozen_with_model: openai/gpt-oss-20b   # D6: the freeze decision (dev loop, v2 > zero-shot) holds for this model only;
+                                        # after a model switch run `dev` again, then `freeze --if-ok`
 
-# Model for RQ5 (verifier swap). Price is read from the response usage when available.
-rq5_model: openai/gpt-oss-120b
-# Provider for 120b (2026-11-27 pilot + probes on the 97 Pass-1 prompts that failed):
-#   unpinned routing -> google-vertex drops the final '}' (client now closes it) and coreweave fails outright.
-#   coreweave/fp4 120b never returns reasoning tokens (0/197 calls; its 20b endpoint does, 22990/22990): the analysis
-#   channel is not split off, so the model "thinks" inside the answer -> strict json_schema: whitespace loop until
-#   max_tokens (31/97 still invalid after 2 retries); json_object: writes {"analysis": ...} (82/97 invalid).
-#   crusoe/bf16: 97/97 valid at the first attempt (1455/1455 in the pilot), ~2.7 s per call.
-rq5_provider: {order: [crusoe/bf16], allow_fallbacks: false, require_parameters: true}
-rq5_max_tokens: 4096           # valid 120b answers use <= ~900 tokens; caps the cost of a runaway answer before a retry
-rq5_response_format: json_schema   # json_object = no schema grammar, validated client-side (prompts spell out the JSON)
+server:                        # read by v2.scripts.run_llm_server (Quadro P2000 4 GB, Pascal sm_61)
+  binary: ~/.local/bin/llama-server   # wrapper of the custom llama.cpp b10590 CUDA 12.4 sm_61 build; env LLAMA_SERVER overrides
+  slots: 4                     # -np 4: 4 slots ~2x the throughput of 1 slot; 8 slots gave nothing more (2026-12-02)
+  ctx_size: 16384              # -kvu (one KV buffer shared by the slots): one prompt may use up to 16k tokens; a
+                               # longer one gets HTTP 400 and falls back to the prefilter (longest v2 prompt seen:
+                               # ~17.6k tokens, PrimeVul; Devign/ReVeal q99 ~6k)
+  cache_type: f16              # q8_0 KV fits 32k context but is 2x slower here (flash attention, required for a
+                               # quantized V cache, is not supported on Pascal and falls back to the CPU)
+  ubatch: 256                  # -ub 512 at 16k loads (3.99 GB) but runs out of VRAM mid-run; 256 -> 3.70 GB
+  n_gpu_layers: 99
+
+# Model for RQ5 (verifier swap). Local swap = Qwen3.5-2B Q4_K_M: the 4 GB card holds one model at a time, so
+# `run_p4_llm rq5` needs `run_llm_server restart --model qwen3.5-2b-q4_k_m` first (./run_all.sh llm does it).
+rq5_model: qwen3.5-2b-q4_k_m
+rq5_max_tokens: 2048
+rq5_response_format: json_schema
 
 prompt:
   max_code_lines: 400           # longer functions are shown as windows around sinks / suspicious lines

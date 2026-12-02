@@ -1,12 +1,17 @@
 # VulGuard v2 — pipeline chạy local
 
 Cài đặt đầy đủ của [VulGuard_v2_implementation_plan.md](VulGuard_v2_implementation_plan.md), chạy hoàn toàn trên
-máy local (Quadro P2000 4 GB, 12 nhân, 30 GB RAM). Chỉ tầng LLM gọi API OpenRouter (`openai/gpt-oss-20b`,
-provider `coreweave/fp4`). Không cần Kaggle.
+máy local (Quadro P2000 4 GB, 12 nhân, 30 GB RAM). Không cần Kaggle, không cần API trả phí.
+
+**Model LLM (từ 2026-12-02): Qwen3.5-4B Q4_K_M chạy local** trên llama.cpp server (`llama-server`, API dạng OpenAI),
+xem mục 7. Trước ngày này tầng LLM gọi API OpenRouter (`openai/gpt-oss-20b`, provider `coreweave/fp4`), nên mọi số liệu
+LLM trong mục 0 là của gpt-oss-20b và chưa được chạy lại với Qwen3.5-4B.
 
 ## 0. Hướng nghiên cứu (cập nhật 2026-12-02)
 
 Phần này tóm tắt kết quả Devign, ReVeal và PrimeVul, cùng định hướng sau các pilot ngày 2026-11-27 đến 2026-11-30.
+Mọi kết quả LLM ở đây đo với gpt-oss-20b qua OpenRouter (pilot 120b dùng gpt-oss-120b). Từ 2026-12-02, mọi bước LLM
+về sau dùng Qwen3.5-4B Q4_K_M local (mục 7).
 Phân tích chi tiết
 và tài liệu tham khảo nằm trong [reports/Cải thiện tầng LLM VulGuard.md](reports/Cải%20thiện%20tầng%20LLM%20VulGuard.md)
 và [research_notes/](research_notes/).
@@ -139,8 +144,9 @@ Các bước theo thứ tự chi phí tăng dần. Mỗi bước có go/no-go ri
    - Big-Vul chạy sau để có thêm một dataset lớn.
 3. **Chỉ làm khi bước 2 có tín hiệu. Hiện chưa có căn cứ để làm.**
    - Thêm ngữ cảnh interprocedural đã lọc (caller/callee/global từ CPG mức repo).
-   - Huấn luyện verifier nhỏ kiểu R2Vul trên dữ liệu paired: QLoRA SFT trên trace của gpt-oss-20b, rồi ORPO.
-     Điểm = log-likelihood margin. Không đưa nhãn hay CVE vào prompt teacher.
+   - Huấn luyện verifier nhỏ kiểu R2Vul trên dữ liệu paired: QLoRA SFT trên trace do Qwen3.5-4B Q4_K_M local sinh
+     (thay gpt-oss-20b qua API), rồi ORPO. Điểm = log-likelihood margin. Không đưa nhãn hay CVE vào prompt teacher.
+     Teacher 4B yếu hơn nhiều so với teacher 32B của R2Vul, nên lọc trace theo tính nhất quán là bắt buộc.
    - GPU P2000 4 GB không đủ cho việc này, cần Kaggle hoặc GPU khác.
 
 **Không làm lại trên Devign/ReVeal:** đổi model LLM (120b), tăng reasoning effort, demo code hoặc knowledge RAG,
@@ -163,21 +169,33 @@ uv pip install --python .venv/bin/python -r requirements.txt
 | Joern v4.0.674 | `tools/joern-cli/` | chốt version, checksum sha512 đã kiểm |
 | UniXcoder `microsoft/unixcoder-base-nine` | `models/unixcoder-base-nine/` | |
 | Dữ liệu | `../data/{primevul,bigvul,devign,reveal}` | |
-| API key | `.env` → `OPENROUTER_API_KEY=` | **bạn tự điền**; nhớ đặt trần 100 USD trên OpenRouter |
+| llama.cpp `llama-server` (bản tự build b10590, CUDA 12.4, sm_61) | `~/.local/bin/llama-server` (wrapper) | bản build chính thức không còn hỗ trợ Pascal; đổi đường dẫn ở `llm.yaml: server.binary` hoặc biến `LLAMA_SERVER` |
+| LLM chính: Qwen3.5-4B Q4_K_M (2.74 GB) | `models/qwen3.5-4b-gguf/` | `unsloth/Qwen3.5-4B-GGUF`; dùng GGUF từ Hugging Face, không dùng blob của Ollama (build này không đọc được) |
+| LLM cho RQ5: Qwen3.5-2B Q4_K_M (1.28 GB) | `models/qwen3.5-2b-gguf/` | `unsloth/Qwen3.5-2B-GGUF` |
+| API key | không cần | từ 2026-12-02 không còn gọi OpenRouter; `OPENROUTER_API_KEY` trong `.env` không còn được đọc |
 
-Kiểm tra môi trường: `.venv/bin/python -m v2.scripts.run_p0_check`.
+Tải model (nếu thiếu):
+
+```bash
+hf download unsloth/Qwen3.5-4B-GGUF Qwen3.5-4B-Q4_K_M.gguf --local-dir models/qwen3.5-4b-gguf
+hf download unsloth/Qwen3.5-2B-GGUF Qwen3.5-2B-Q4_K_M.gguf --local-dir models/qwen3.5-2b-gguf
+```
+
+Kiểm tra môi trường: `.venv/bin/python -m v2.scripts.run_p0_check` (kiểm tra cả GGUF, `llama-server` và server LLM).
 
 ## 2. Chạy
 
 ```bash
-./run_all.sh local     # P0-P3: dữ liệu, Joern, feature, 25 model prefilter/dataset, ablation A1/A3   (không tốn API)
-./run_all.sh dev       # P4 bước 4: vòng phát triển prompt trên dev set 300 hàm (~1-2 USD) -> dev_report.json
-./run_all.sh freeze    # P4 bước 5: đóng băng hash prompt (D6). Chỉ chạy khi dev_report.decision_point_step4.ok_to_freeze
-./run_all.sh llm       # P4: A-pool -> test (+ zero-shot B3), A7/A8, RQ5 (gpt-oss-120b), kiểm tra độ bất định
-./run_all.sh offline   # P5 kiểm chứng CPG, P6 tầng quyết định, P7 thí nghiệm + độ bền                (không tốn API)
-./run_all.sh b7        # (tùy chọn) baseline B7: fine-tune UniXcoder trên GPU local
-./run_all.sh status    # token / USD đã dùng
-./run_all.sh smoke     # toàn bộ pipeline trên tập con nhỏ với LLM mock (artifacts_smoke/, không tốn API)
+./run_all.sh local     # P0-P3: dữ liệu, Joern, feature, 25 model prefilter/dataset, ablation A1/A3   (không gọi LLM)
+./run_all.sh server    # start | stop | restart | status server LLM local (Qwen3.5-4B Q4_K_M, mục 7)
+./run_all.sh archive   # một lần trước khi chạy model LLM mới: snapshot index/decisions/results của model cũ
+./run_all.sh dev       # P4 bước 4: vòng phát triển prompt trên dev set 300 hàm (LLM local, ~5 giờ) -> dev_report.json
+./run_all.sh freeze    # P4 bước 5: đóng băng hash prompt (D6), chỉ khi dev_report.decision_point_step4.ok_to_freeze
+./run_all.sh llm       # P4: A-pool -> test (+ zero-shot B3), A7/A8, RQ5 (Qwen3.5-2B), kiểm tra độ bất định
+./run_all.sh offline   # P5 kiểm chứng CPG, P6 tầng quyết định, P7 thí nghiệm + độ bền                (không gọi LLM)
+./run_all.sh b7        # (tùy chọn) baseline B7: fine-tune UniXcoder trên GPU local (dừng server LLM trước)
+./run_all.sh status    # số lời gọi / token / giờ LLM đã dùng
+./run_all.sh smoke     # toàn bộ pipeline trên tập con nhỏ với LLM mock (artifacts_smoke/, không gọi LLM)
 ```
 
 ### Chạy từng dataset, từng seed
@@ -185,17 +203,17 @@ Kiểm tra môi trường: `.venv/bin/python -m v2.scripts.run_p0_check`.
 `./run_<dataset>.sh <phase> [--reps ...]` (= `./run_dataset.sh <dataset> <phase> ...`), dataset ∈
 `primevul | bigvul | devign | reveal`:
 
-| Phase | Làm gì | API |
+| Phase | Làm gì | LLM |
 |---|---|---|
 | `check` | trạng thái từng bước + lệnh nên chạy tiếp | không |
 | `prep` | P1 dữ liệu, P2 Joern, P3 feature (UniXcoder lâu, resume được) | không |
 | `train --reps 1,2` | train prefilter cho các rep chọn, rồi chấm điểm + calibrate | không |
 | `ablations` | retrain A1 (bỏ từng view) và A3 (bỏ loss theo cặp) | không |
-| `estimate` | kiểm tra điều kiện + ước tính USD, không gọi API | không |
-| `llm` | P4 A-pool → test (+ zero-shot); với PrimeVul thêm A7/A8, RQ5, độ bất định | **có** |
+| `estimate` | kiểm tra điều kiện + ước tính giờ GPU, không gọi LLM | không |
+| `llm` | P4 A-pool → test (+ zero-shot); với PrimeVul thêm A7/A8, RQ5, độ bất định | **có** (local, tự bật server) |
 | `offline` | P5 + P6 cho dataset này, P7 gộp mọi dataset đã xong | không |
 | `b7 --seed 42` | baseline B7 (fine-tune UniXcoder trên GPU local) | không |
-| `all` | prep → train → llm → offline | **có** |
+| `all` | prep → train → llm → offline | **có** (local) |
 
 **Seed = rep.** Rep `r` dùng ensemble seed `{10r, …, 10r+4}`, đồng thời là seed của router (LightGBM, mẫu con 80%
 của A) và của baseline định tuyến ngẫu nhiên (§7.5). Các rep độc lập, resume được, chạy theo thứ tự bất kỳ:
@@ -207,10 +225,29 @@ của A) và của baseline định tuyến ngẫu nhiên (§7.5). Các rep đ�
 ./run_devign.sh offline               # P6/P7 luôn dùng mọi rep đã train + chấm điểm
 ```
 
-Tầng LLM không phụ thuộc seed (D5), nên chỉ chạy **một lần** cho mỗi dataset. Thêm rep sau đó không tốn API.
-Trước lần `llm` đầu tiên của bất kỳ dataset nào: `./run_all.sh dev` (dev set PrimeVul) → `./run_all.sh freeze`.
-`llm` luôn tự kiểm tra trước khi gọi API (Joern đủ, feature store có, prompt đã đóng băng, API key, ước tính USD
-so với trần chi tiêu) và dừng nếu thiếu.
+Tầng LLM không phụ thuộc seed (D5), nên chỉ chạy **một lần** cho mỗi dataset. Thêm rep sau đó không gọi lại LLM.
+Trước lần `llm` đầu tiên của bất kỳ dataset nào, và sau mỗi lần đổi model LLM: `./run_all.sh dev` (dev set PrimeVul)
+→ `./run_all.sh freeze`. `llm` luôn tự kiểm tra trước khi gọi LLM (Joern đủ, feature store có, prompt đã đóng băng
+với đúng model đang cấu hình, server đang phục vụ đúng model, index không lẫn câu trả lời của model khác) rồi in ước
+tính số giờ, và dừng nếu thiếu điều kiện.
+
+### Chuyển tầng LLM sang Qwen3.5-4B (làm một lần)
+
+Index LLM hiện có (`v2/artifacts/{ds}/llm/index.parquet`) là câu trả lời của gpt-oss-20b, và mọi kết quả ở mục 0 dựng
+từ đó. Script không cho ghi câu trả lời của model khác chồng lên cùng stage. Thứ tự chạy:
+
+```bash
+./run_all.sh archive                 # chép index, decisions, decision/, pilot/, results/ sang
+                                     # v2/artifacts_snapshots/<ngày>_gpt-oss-20b/, rồi xoá index + decisions đang dùng
+                                     # (llm_cache.jsonl giữ nguyên: khóa cache có tên model, không lẫn)
+./run_all.sh dev                     # vòng dev trên 300 hàm với Qwen3.5-4B (tự bật server)
+./run_all.sh freeze                  # chỉ đóng băng nếu v2 > zero-shot trên dev set (D6), ghi frozen_with_model
+DATASETS=devign ./run_all.sh llm     # rồi offline như cũ
+./run_all.sh server stop             # trả GPU cho UniXcoder / prefilter
+```
+
+Server LLM chiếm gần hết 4 GB VRAM, nên không chạy song song với UniXcoder fine-tune hay train prefilter.
+Thời gian ước tính nằm ở mục 7.
 
 A7/A8, RQ5, kiểm tra độ bất định và thí nghiệm độ bền chỉ chạy cho PrimeVul. `results/`, `prefilter_metrics.csv`,
 `p6_summary.json` luôn gộp mọi dataset đã chạy; phép chuyển giao router giữa dataset (RQ3) chỉ có khi ≥ 2 dataset xong P6.
@@ -234,12 +271,12 @@ v2/
   features/    heuristic graph + 24 numeric, token/skeleton ids, UniXcoder feature store
   cpg/         extract.sc (Joern script) + runner theo lô
   prefilter/   model 4 view (PyTorch), loss theo cặp, ensemble, calibrator có trọng số
-  llm/         client OpenRouter + cache, prompts/*.j2, schemas/*.json, retrieval, runner
+  llm/         client llama.cpp local (API dạng OpenAI) + cache, prompts/*.j2, schemas/*.json, retrieval, runner
   verify/      cpg_decide.py (V1-V3, bảng quyết định 6.5)
   decision/    conformal, bayes, router (LightGBM), cost_model, budget, frame
   eval/        metrics (VD-S, pair metrics, F1, MCC...), simulate, stats
   experiments/ transforms.py (đổi tên biến, chèn dead code)
-  scripts/     run_p0_check ... run_p7_experiments, run_p7_robustness, run_b7_unixcoder_ft
+  scripts/     run_p0_check ... run_p7_experiments, run_p7_robustness, run_b7_unixcoder_ft, run_llm_server
   localizer.py
   artifacts/   (gitignore) records, features, cpg_cache, prefilter, llm (llm_cache.jsonl), decision, predictions, results
 ```
@@ -258,6 +295,8 @@ Output chính: `v2/artifacts/data_card.md`, `{ds}/cpg_cache/stats.json`, `prefil
 | Heuristic feature | < 1 phút / 30k hàm (10 tiến trình) | vài giờ |
 | Prefilter 1 model | Devign 19.5k hàm train: 7.4 s/epoch, 12 epoch ≈ 1.5 phút, ~1 GB GPU | |
 | Prefilter 25 model (ngoại suy) | PrimeVul/Big-Vul ≈ 12 phút/model → ~5 giờ; Devign/ReVeal ≈ 40 phút | 1 đêm/dataset |
+| Tầng LLM, Qwen3.5-4B local (4 slot) | 52 giây/hàm (Pass 1 + 2 × Pass 2), 59 giây nếu thêm zero-shot (mục 7) | ~2 lời gọi/giây qua API |
+| View mô tả label-blind, Qwen3.5-4B local | 8.2 giây/hàm (~150 token ra) | |
 
 GPU P2000 là Pascal: fp16 chậm gấp ~3 lần fp32 (đã đo), nên mọi thứ chạy fp32.
 
@@ -340,9 +379,10 @@ GPU P2000 là Pascal: fp16 chậm gấp ~3 lần fp32 (đã đo), nên mọi th�
 - **PrimeVul:** xong P0 → P7 với 5 rep, gồm A7/A8, kiểm tra độ bất định và thí nghiệm độ bền
   (`results/rq5_robustness*.{csv,json}`). Bỏ RQ5 (`SKIP_RQ5=1`). Xem mục 0.2.
 - **Big-Vul:** chưa chạy.
-- Tổng chi phí API của cả dự án đến 2026-12-02: 8.07 USD.
+- Tổng chi phí API của cả dự án đến 2026-12-02: 8.07 USD. Từ 2026-12-02 tầng LLM chuyển sang Qwen3.5-4B Q4_K_M
+  local (mục 7), không còn chi phí API. Đã xoá Qwen3-Coder-30B-A3B khỏi `models/` (chậm gấp 3 lần, xem mục 7).
 - Các ghi chú dưới đây là lịch sử, giữ nguyên để tham khảo.
-- `SKIP_RQ5=1 ./run_all.sh llm` bỏ bước đổi verifier sang gpt-oss-120b (RQ5).
+- `SKIP_RQ5=1 ./run_all.sh llm` bỏ bước đổi verifier sang Qwen3.5-2B (RQ5; trước 2026-12-02 là gpt-oss-120b).
 
 Lịch sử (2026-11-22):
 
@@ -351,3 +391,83 @@ Lịch sử (2026-11-22):
 - 2026-11-23: artifacts xoá sạch lần nữa (sau khi thêm view `finetune` và đổi `reasoning: medium`); Devign đang chạy
   lại full trong tmux session `devign`. Dataset nào chạy thì dataset đó được xây.
 - `dev` tự xây đúng phần nó cần (records PrimeVul + Joern cho 300 hàm dev set), nên có thể bắt đầu bằng bất kỳ dataset nào.
+
+## 7. LLM local: Qwen3.5-4B Q4_K_M (từ 2026-12-02)
+
+Từ 2026-12-02 dự án không dùng API OpenRouter nữa vì chi phí. Mọi bước LLM (tầng verifier v2, các pilot, và view mô tả
+label-blind ở bước 5 của [lộ trình mới](reports/Hướng%20đi%20mới%20VulGuard%20vượt%20v1.md)) chạy trên GPU P2000 qua
+llama.cpp server. Kết quả LLM ở mục 0 là của gpt-oss-20b và chưa được chạy lại.
+
+### 7.1 Chọn model
+
+So sánh ngày 2026-12-02 trên cùng 16 hàm test Devign, prompt mô tả năm mục, 4 slot. "Tên bịa" là số định danh trong
+backtick không có trong code, trên tổng số định danh trong backtick.
+
+| Model | Giây/hàm | Token ra TB | VRAM | Tên bịa |
+|---|---|---|---|---|
+| Qwen3.5-2B Q4_K_M | 5.3 | 250 | 1.65 GB | 1/104 |
+| **Qwen3.5-4B Q4_K_M (chọn)** | 8.2 | 150 | 3.58 GB | 1/38 |
+| Qwen3-Coder-30B-A3B IQ4_XS | 26.3 | 230 | 2.68 GB + CPU | 0/119 |
+
+- Qwen3-Coder-30B-A3B phải đẩy expert sang CPU (`--n-cpu-moe 48`), GPU chỉ dùng 44%, nên chậm gấp ba 4B. Đã xoá khỏi
+  `models/` (16.4 GB).
+- Không model nào nhận ra lỗi cắt ngắn `uint8_t` trong devign_01782 (`rgb16tobgr15`). Với prompt mô tả chung chung,
+  model lớn hơn không nhìn sâu hơn; thiết kế prompt quan trọng hơn kích thước.
+- Không vừa 4 GB: Qwen3.5-9B, Gemma 4 E4B (4.98 GB), Foundation-Sec-8B (4.0–4.9 GB).
+- Không dùng model đã tune cho lỗ hổng (VulnLLM-R, OpenVul) làm bộ mô tả: có rủi ro đã thấy dữ liệu benchmark, và chúng
+  được huấn luyện để đưa phán quyết.
+- Qwen3.5-2B Q4_K_M được giữ làm verifier thay thế cho RQ5.
+
+### 7.2 Server
+
+```bash
+.venv/bin/python -m v2.scripts.run_llm_server start      # = ./run_all.sh server start; log ở v2/artifacts/logs/llm_server.log
+.venv/bin/python -m v2.scripts.run_llm_server status
+.venv/bin/python -m v2.scripts.run_llm_server restart --model qwen3.5-2b-q4_k_m    # RQ5
+.venv/bin/python -m v2.scripts.run_llm_server stop
+```
+
+Lệnh thực tế: `llama-server -m models/qwen3.5-4b-gguf/Qwen3.5-4B-Q4_K_M.gguf --alias qwen3.5-4b-q4_k_m -ngl 99 -np 4
+-kvu -c 16384 -ub 256 -ctk f16 -ctv f16 -fa auto --host 127.0.0.1 --port 8091`. Mọi tham số nằm ở `llm.yaml: server`.
+
+| Lựa chọn | Lý do (đo 2026-12-02) |
+|---|---|
+| 4 slot (`-np 4`) | gấp khoảng 2 lần 1 slot; 8 slot không nhanh hơn |
+| context 16k chia chung (`-kvu`) | một prompt dùng được tới 16k token; prompt v2 dài nhất từng gặp khoảng 17.6k (PrimeVul), Devign/ReVeal q99 khoảng 6k. Prompt dài hơn bị HTTP 400 và rơi về prefilter |
+| KV f16, `-ub 256` | 3.70 GB VRAM. `-ub 512` tải được (3.99 GB) nhưng hết VRAM khi chạy. KV q8_0 vừa 32k context nhưng chậm gấp đôi, vì Pascal không có flash attention và phần này rơi xuống CPU |
+| thinking tắt | `chat_template_kwargs.enable_thinking=false`; bật lại bằng `VG2_LLM_THINKING=1` cho thí nghiệm riêng |
+| JSON schema | llama.cpp dịch schema thành grammar, output luôn đúng cú pháp |
+
+- Dùng bản llama.cpp tự build cho sm_61 (`~/.local/bin/llama-server`) và GGUF từ Hugging Face. Bản build này không đọc
+  được blob `qwen35` của Ollama. Ollama 0.32.14 cũng không chạy song song được kiến trúc này (2B: 10.4 giây/hàm so với
+  4.8 giây ở llama-server 4 slot).
+- Server chiếm gần hết 4 GB VRAM: không chạy cùng lúc với UniXcoder fine-tune (cần 2.4–2.8 GB) hay train prefilter.
+  Card chỉ chứa một model tại một thời điểm, nên RQ5 phải restart server (`./run_all.sh llm` tự làm).
+- Client kiểm tra `/props` và `/v1/models` trước lời gọi đầu tiên: server phải phục vụ đúng alias và đúng file GGUF.
+  Khóa cache gồm alias, file GGUF và loại KV cache, nên câu trả lời của các model không bao giờ lẫn nhau.
+- `temperature=0` và `seed=42` như trước. llama.cpp gộp các slot vào chung một batch, nên kết quả không được bảo đảm
+  giống nhau từng bit giữa các lần chạy, dù hai lần đo cùng 12 prompt cho cùng số token.
+- `cost_usd` của mọi lời gọi local bằng 0. Cost model ở P6 vì vậy coi mọi hàm có cùng chi phí, và router xếp hàm chỉ
+  theo Û. Ngân sách B vốn tính theo tỷ lệ hàm nên không đổi. Thời gian LLM nằm ở cột `latency_s`.
+
+### 7.3 Thông lượng và thời gian ước tính
+
+Đo trên prompt v2 thật (Devign A-pool), 4 slot: đọc prompt khoảng 130 token/giây mỗi slot, sinh khoảng 3.4 token/giây
+mỗi slot (15–18 token/giây cộng dồn). Tầng LLM đầy đủ (Pass 1 + Pass 2 trung lập + bác bỏ) mất **52 giây mỗi hàm**,
+cộng zero-shot là 59 giây (`llm.yaml: seconds_per_function`). Phép đo trên 12 hàm A-pool Devign: Pass 1 hết 311 giây
+(prompt trung bình 2,500 token, ra 177 token), Pass 2 hết 309 giây cho 10 hàm có giả thuyết (ra 45–49 token), zero-shot
+84 giây; JSON hợp lệ 100% ở cả bốn stage. 12 hàm quá ít để nói gì về độ lệch "vulnerable" của model.
+
+| Việc | Số hàm | Thời gian ước tính |
+|---|---|---|
+| View mô tả label-blind: cổng A | 2,000 | ~4.6 giờ |
+| View mô tả: Devign + ReVeal | 49,241 | ~112 giờ |
+| View mô tả: PrimeVul đầy đủ | 223,540 | ~21 ngày, nên lấy mẫu con |
+| Tầng verifier v2: vòng dev (có zero-shot) | 300 | ~5 giờ |
+| Tầng verifier: Devign A-pool + test | 1,355 + 2,710 | ~64 giờ |
+| Tầng verifier: ReVeal A-pool + test | 1,129 + 2,268 | ~54 giờ |
+| Tầng verifier: PrimeVul A-pool + test | 3,000 + 24,768 | ~19 ngày |
+| A7 + A8, RQ5 (Qwen3.5-2B), độ bất định trên tập con PrimeVul | 2,870 | ~42 + 14 + 7 giờ |
+
+Tầng verifier đã là kết quả âm với gpt-oss-20b (mục 0.3), nên chạy lại nó với Qwen3.5-4B chỉ có ý nghĩa như một phép
+kiểm tra "kết luận có đổi khi đổi model không". Thứ tự ưu tiên cho GPU là view mô tả (bước 5 của lộ trình).

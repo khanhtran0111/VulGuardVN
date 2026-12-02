@@ -2,12 +2,14 @@
 
 For a set of function ids:  Pass 1 -> retrieval (strongest hypothesis) -> Pass 2 neutral AND refute
 (+ zero-shot on test). Every call goes through the hash cache; `llm/index.parquet` records, per (id, stage),
-the cache key, parsed output, hypothesis used, demos and token/cost usage (input to P5-P7).
+the cache key, model, parsed output, hypothesis used, demos, tokens and latency (input to P5-P7). One stage never
+mixes two models (check_model_switch).
 """
 from __future__ import annotations
 
 import asyncio
 import json
+import os
 
 import numpy as np
 import pandas as pd
@@ -39,9 +41,34 @@ def load_index(dataset: str) -> pd.DataFrame:
     return pd.read_parquet(path) if path.exists() else pd.DataFrame(columns=INDEX_COLUMNS)
 
 
+class ModelSwitchError(RuntimeError):
+    pass
+
+
+def check_model_switch(dataset: str, stages: list[str], model: str) -> None:
+    """Refuse to mix models inside one stage of llm/index.parquet: P5-P7 read the index per stage, so overwriting part
+    of the gpt-oss-20b rows with rows of another model would silently mix two LLM layers in every result."""
+    from .client import mock_mode
+
+    if mock_mode() or os.getenv("VG2_LLM_ALLOW_MODEL_SWITCH") == "1":
+        return
+    index = load_index(dataset)
+    if index.empty:
+        return
+    other = index[index["stage"].isin(set(stages)) & index["model"].notna() & (index["model"] != model)]
+    if len(other):
+        raise ModelSwitchError(
+            f"[{dataset}] llm/index.parquet holds {len(other)} rows of stages {sorted(other['stage'].unique())} from "
+            f"{sorted(other['model'].unique())}, not {model}. Archive them first: "
+            f".venv/bin/python -m v2.scripts.run_p4_llm archive --datasets {dataset}  "
+            f"(or VG2_LLM_ALLOW_MODEL_SWITCH=1 to overwrite on purpose)")
+
+
 def save_index_rows(dataset: str, rows: list[dict], replace: tuple[list[str], list[str]] | None = None) -> None:
     """Upsert rows keyed by (id, stage). `replace=(ids, stages)` first drops every existing row of those ids/stages,
     so a re-run leaves no stale row behind (e.g. Pass 2 of a function whose new Pass 1 has no hypothesis)."""
+    for model in {r.get("model") for r in rows} - {None}:
+        check_model_switch(dataset, sorted({r["stage"] for r in rows if r.get("model") == model}), model)
     old = load_index(dataset)
     if replace is not None:
         ids, stages = replace
@@ -70,24 +97,28 @@ class FrozenPromptError(RuntimeError):
 
 
 def check_frozen(stages: list[str]) -> None:
-    frozen = load_config("llm").get("prompt_hashes") or {}
+    cfg = load_config("llm")
+    frozen = cfg.get("prompt_hashes") or {}
     current = current_hashes()
     bad = [s for s in stages if s in current and frozen.get(s) != current[s]]
     if bad:
         raise FrozenPromptError(
             f"prompts not frozen or changed since freezing: {bad}. Run `run_p4_llm freeze` after the dev-set loop (D6).")
+    if stages and cfg.get("frozen_with_model") and cfg["frozen_with_model"] != cfg["model"]:
+        raise FrozenPromptError(
+            f"prompts were frozen with {cfg['frozen_with_model']}, the layer now runs {cfg['model']}: re-run the dev-set "
+            f"loop with the new model (`./run_all.sh dev`), then `./run_all.sh freeze` (D6).")
 
 
 class LLMLayer:
-    def __init__(self, dataset: str, model: str | None = None, provider: dict | None = None,
-                 max_tokens: int | None = None, response_format: str | None = None) -> None:
+    def __init__(self, dataset: str, model: str | None = None, max_tokens: int | None = None,
+                 response_format: str | None = None) -> None:
         self.dataset = dataset
         self.cfg = load_config("llm")
         self.sink_apis = set(load_config("cpg")["sink_apis"])
         self.records = load_records(dataset, ["id", "code", "label", "subset", "split", "dev_set", "pair_id", "pair_role",
                                               "code_hash", "cwe", "in_main"]).set_index("id", drop=False)
-        self.client = LLMClient(dataset, self.cfg, model=model, provider=provider, max_tokens=max_tokens,
-                                response_format=response_format)
+        self.client = LLMClient(dataset, self.cfg, model=model, max_tokens=max_tokens, response_format=response_format)
         self._facts: dict[str, dict] = {}
         self._contexts: dict[str, dict] = {}
         self._retriever: Retriever | None = None
@@ -115,7 +146,7 @@ class LLMLayer:
     def _run(self, jobs: list[dict]) -> list[dict]:
         if not jobs:
             return []
-        return asyncio.run(run_requests(self.client, jobs, int(self.cfg.get("concurrency", 12))))
+        return asyncio.run(run_requests(self.client, jobs, int(self.cfg.get("concurrency", 4))))
 
     # ---------------------------------------------------------------- stages
     def pass1(self, ids: list[str], stage: str = "pass1", extra_params: dict | None = None) -> dict[str, dict]:
@@ -222,8 +253,9 @@ class LLMLayer:
         log.info("[%s] Pass 2 done: %s", self.dataset, {k: len(v) for k, v in p2.items()})
         if with_zeroshot:
             self.zeroshot(ids)
-        return {"pass1": len(p1), **{k: len(v) for k, v in p2.items()}, "spend_session_usd": self.client.spent_session}
+        return {"pass1": len(p1), **{k: len(v) for k, v in p2.items()},
+                "llm_hours_session": round(self.client.session_seconds / 3600, 3)}
 
     def pass1_results(self, ids: list[str], stage: str = "pass1") -> dict[str, dict]:
-        """Pass-1 outputs from the cache (re-issued requests are cache hits, no API cost)."""
+        """Pass-1 outputs from the cache (re-issued requests are cache hits: no server call)."""
         return self.pass1(ids, stage)

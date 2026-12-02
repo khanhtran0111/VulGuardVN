@@ -1,16 +1,18 @@
 """Pilot: does gpt-oss-120b carry signal the prefilter lacks, where the router would send functions?
 
-Go / no-go check before paying for a full 120b run (see the B6 / fusion analysis of 2026-11-27: with gpt-oss-20b
-the LLM layer adds no information beyond p_hat on Devign / ReVeal - fusion AUC = prefilter AUC, the LLM is right on
-only ~30% of the functions the prefilter gets wrong).
+HISTORICAL. Run on 2026-11-27 with openai/gpt-oss-120b (OpenRouter, crusoe/bf16) against the cached gpt-oss-20b
+layer: no-go (README §0.3; results/pilot120_summary.md, also in the gpt-oss snapshot under v2/artifacts_snapshots/).
+Since 2026-12-02 the project has no API backend (local llama.cpp server only, and a 120b model does not fit the
+4 GB card), so this script no longer calls a model: it only rebuilds the report from the pilot120_* rows of the live
+LLM index (--report-only), which exist until `run_p4_llm archive`. Its selection / CV / bootstrap helpers are shared
+with run_pilot_selfcons.
 
-    python -m v2.scripts.run_pilot_120b --datasets devign,reveal --dry-run     # selection + cost estimate, no API
-    python -m v2.scripts.run_pilot_120b --datasets devign,reveal               # call the API, then report
-    python -m v2.scripts.run_pilot_120b --datasets devign,reveal --report-only # recompute the report from the cache
+    python -m v2.scripts.run_pilot_120b --datasets devign,reveal --dry-run     # selection only
+    python -m v2.scripts.run_pilot_120b --datasets devign,reveal --report-only # recompute the report from the index
 
 Selection (never touches test): A-pool, in_main, with a cached gpt-oss-20b decision, the N functions with p_hat
 closest to theta (main operating point, selection rep) - the band a budgeted router would route.
-LLM chain: the full v2 LLM layer with the rq5 model (llm.yaml rq5_model / rq5_provider), same frozen prompts,
+LLM chain (2026-11-27): the full v2 LLM layer with gpt-oss-120b, same frozen prompts,
 reasoning effort and CPG verification as the main run: Pass 1 -> Pass 2 neutral + refute. Stages are written as
 pilot120_pass1 / pilot120_neutral / pilot120_refute, so the main pipeline (P5-P7) never reads them.
 
@@ -27,7 +29,6 @@ import argparse
 import json
 import warnings
 
-import httpx
 import numpy as np
 import pandas as pd
 from sklearn.linear_model import LogisticRegression
@@ -43,7 +44,7 @@ P1_STAGE = f"{PREFIX}_pass1"
 P2_STAGES = {"neutral": f"{PREFIX}_neutral", "refute": f"{PREFIX}_refute"}
 STAGES = [P1_STAGE, *P2_STAGES.values()]
 DEFAULT_N = {"reveal": 500}          # ReVeal: ~10% positives -> few prefilter errors near theta, so a larger sample
-FALLBACK_PRICE_FACTOR = 5.0          # 120b / 20b price ratio if the OpenRouter price list cannot be read
+PILOT_MODEL = "openai/gpt-oss-120b"  # the model behind the pilot120_* rows (OpenRouter, 2026-11-27)
 
 
 # ---------------------------------------------------------------- selection
@@ -72,58 +73,7 @@ def selection(dataset: str, op: str, rep: str, n: int) -> dict:
             "positives": int(chosen["label"].sum()), "router": router, "ops": ops}
 
 
-# ---------------------------------------------------------------- cost
-def price_120b(model: str) -> tuple[dict | None, str]:
-    """Public OpenRouter price list (no key, no project data sent). Returns per-token prices."""
-    try:
-        reply = httpx.get("https://openrouter.ai/api/v1/models", timeout=20)
-        for item in reply.json().get("data", []):
-            if item.get("id") == model:
-                p = item.get("pricing") or {}
-                return {"input": float(p.get("prompt", 0)), "output": float(p.get("completion", 0))}, "openrouter /models"
-    except Exception as exc:  # noqa: BLE001
-        log.info("price lookup failed (%s) - using %sx the 20b price", str(exc)[:120], FALLBACK_PRICE_FACTOR)
-    return None, f"assumed {FALLBACK_PRICE_FACTOR}x the gpt-oss-20b price"
-
-
-def estimate_usd(dataset: str, ids: list[str], model: str) -> dict:
-    """Token usage of the cached 20b chain on the same functions x the 120b price (output tokens doubled as a margin:
-    the larger model tends to write longer answers)."""
-    from ..llm.runner import load_index
-
-    index = load_index(dataset)
-    part = index[index["id"].isin(set(ids)) & index["stage"].isin(["pass1", "pass2_neutral", "pass2_refute"])]
-    tokens_in, tokens_out = float(part["prompt_tokens"].sum()), float(part["completion_tokens"].sum())
-    usd_20b = float(part["cost_usd"].fillna(0).sum())
-    price, source = price_120b(model)
-    if price:
-        usd = tokens_in * price["input"] + 2 * tokens_out * price["output"]
-    else:
-        usd = usd_20b * FALLBACK_PRICE_FACTOR * 1.5
-    return {"functions": len(ids), "tokens_in_20b": int(tokens_in), "tokens_out_20b": int(tokens_out),
-            "usd_20b_same_functions": round(usd_20b, 4), "estimated_usd_120b": round(usd, 4), "price_source": source,
-            "price_per_m": {k: v * 1e6 for k, v in price.items()} if price else None}
-
-
-# ---------------------------------------------------------------- 120b calls + CPG decisions
-def run_120b(dataset: str, ids: list[str]) -> dict:
-    from ..llm.runner import LLMLayer
-
-    cfg = load_config("llm")
-    layer = LLMLayer(dataset, model=cfg["rq5_model"], provider=dict(cfg["rq5_provider"]),
-                     max_tokens=cfg.get("rq5_max_tokens"),
-                     response_format=cfg.get("rq5_response_format"))
-    log.info("[%s] %s Pass 1 on %d functions", dataset, cfg["rq5_model"], len(ids))
-    p1 = layer.pass1(ids, stage=P1_STAGE)
-    n_hyp = sum(1 for e in p1.values() if (e.get("parsed") or {}).get("hypotheses"))
-    log.info("[%s] Pass 1 done: %d with hypotheses, %d invalid", dataset, n_hyp,
-             sum(1 for e in p1.values() if e.get("parsed") is None))
-    p2 = layer.pass2(ids, p1, prefix=PREFIX)
-    log.info("[%s] Pass 2 done: %s | session spend %.4f USD", dataset, {k: len(v) for k, v in p2.items()},
-             layer.client.spent_session)
-    return {"pass1_with_hyp": n_hyp, "spend_session_usd": layer.client.spent_session}
-
-
+# ---------------------------------------------------------------- CPG decisions of the cached 120b outputs
 def decisions_120b(dataset: str, ids: list[str]) -> pd.DataFrame:
     """CPG verification (P5 decide) of the cached pilot120 outputs, both modes, + the verbalised confidence."""
     from ..cpg.joern import load_facts
@@ -142,7 +92,7 @@ def decisions_120b(dataset: str, ids: list[str]) -> pd.DataFrame:
         p1_row = entry.get((record_id, P1_STAGE))
         p1 = {"parsed": loads_or_none(p1_row.parsed)} if p1_row is not None else None
         n_hyp = len(((p1 or {}).get("parsed") or {}).get("hypotheses") or []) if p1 and p1["parsed"] is not None else np.nan
-        usd = float(p1_row.cost_usd or 0.0) if p1_row is not None else 0.0
+        usd = float(p1_row.cost_usd or 0.0) if p1_row is not None else 0.0          # OpenRouter cost of the pilot
         for mode in ("neutral", "refute"):
             p2_row = entry.get((record_id, P2_STAGES[mode]))
             parsed = loads_or_none(p2_row.parsed) if p2_row is not None else None
@@ -305,7 +255,7 @@ def report(dataset: str, sel: dict, args) -> dict:
     c2 = s["auc_gain"] >= args.min_auc_gain and s["auc_gain_ci95_low"] > 0
     verdict = {"C1_acc_where_prefilter_wrong_gt_0.5": bool(c1),
                f"C2_auc_gain_ge_{args.min_auc_gain}_and_ci_low_gt_0": bool(c2), "PASS": bool(c1 and c2)}
-    result = {"dataset": dataset, "model": load_config("llm")["rq5_model"], "selection": {k: v for k, v in sel.items()
+    result = {"dataset": dataset, "model": PILOT_MODEL, "selection": {k: v for k, v in sel.items()
               if k not in {"ids", "router", "ops"}}, "n_functions": len(ids),
               "pass2_called_functions": int((called != "no_hypothesis").sum()), "functions_all_fallback": missing,
               "usd_120b": _pilot_spend(dataset, ids), "summary_mean_over_reps": summary, "verdict": verdict,
@@ -349,40 +299,30 @@ def main() -> None:
     parser.add_argument("--datasets", default="devign,reveal")
     parser.add_argument("--n", type=int, default=None, help="functions per dataset (default 300; ReVeal 500)")
     parser.add_argument("--rep", default="1", help="prefilter rep used to pick the functions nearest theta")
-    parser.add_argument("--max-usd", type=float, default=3.0, help="refuse to call the API if the estimate exceeds this")
     parser.add_argument("--min-auc-gain", type=float, default=0.02)
     parser.add_argument("--cv-repeats", type=int, default=10)
     parser.add_argument("--bootstrap", type=int, default=2000)
-    parser.add_argument("--dry-run", action="store_true", help="selection + cost estimate only, no API call")
-    parser.add_argument("--report-only", action="store_true", help="no API call, rebuild the report from the cache")
+    parser.add_argument("--dry-run", action="store_true", help="selection only")
+    parser.add_argument("--report-only", action="store_true", help="rebuild the report from the cached pilot120 rows")
     args = parser.parse_args()
+    if not (args.dry_run or args.report_only):
+        raise SystemExit("historical pilot (gpt-oss-120b on OpenRouter, 2026-11-27): new model calls are disabled since "
+                         "the switch to the local LLM server - use --report-only or --dry-run")
     log_run_header("run_pilot_120b", args, ["llm", "decision", "experiments"])
-    from ..llm.runner import check_frozen
-
-    check_frozen(["pass1", "pass2_neutral", "pass2_refute"])       # same frozen prompts as the main 20b run
-    cfg = load_config("llm")
     op = str(load_config("experiments")["main"]["operating_point"])
     datasets = parse_datasets(args.datasets)
-    selections, estimates = {}, {}
+    selections = {}
     for dataset in datasets:
         n = args.n or DEFAULT_N.get(dataset, 300)
         sel = selection(dataset, op, args.rep, n)
         selections[dataset] = sel
         dump_json(dataset_dir(dataset, "pilot") / "pilot120_ids.json",
                   {"ids": sel["ids"], **{k: v for k, v in sel.items() if k not in {"ids", "router", "ops"}}})
-        estimates[dataset] = estimate_usd(dataset, sel["ids"], cfg["rq5_model"])
         log.info("[%s] selected %d / %d A-pool functions nearest theta=%.3f (rep %s, op %s), p_hat in [%.3f, %.3f], "
-                 "%d positives | cost: %s", dataset, len(sel["ids"]), sel["n_pool"], sel["theta"], args.rep, op,
-                 *sel["p_hat_range"], sel["positives"], estimates[dataset])
-    total = sum(e["estimated_usd_120b"] for e in estimates.values())
-    log.info("estimated total for %s: %.3f USD (max-usd %.2f)", cfg["rq5_model"], total, args.max_usd)
+                 "%d positives", dataset, len(sel["ids"]), sel["n_pool"], sel["theta"], args.rep, op,
+                 *sel["p_hat_range"], sel["positives"])
     if args.dry_run:
         return
-    if not args.report_only:
-        if total > args.max_usd:
-            raise SystemExit(f"estimated {total:.3f} USD > --max-usd {args.max_usd} - raise it explicitly to continue")
-        for dataset in datasets:
-            run_120b(dataset, selections[dataset]["ids"])
     results = [report(d, selections[d], args) for d in datasets]
     text = markdown(results)
     path = artifacts_dir() / "results" / "pilot120_summary.md"
