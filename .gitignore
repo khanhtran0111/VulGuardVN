@@ -115,3 +115,7 @@ VulGuardVN-v2/models/
 VulGuardVN-v2/v2/artifacts_smoke/
 VulGuardVN-v2/v2/artifacts_*/
 VulGuardVN-v2/VulGuard_v2_implementation_plan.md
+
+# Internal research notes and reports (not published)
+VulGuardVN-v2/reports/
+VulGuardVN-v2/research_notes/
