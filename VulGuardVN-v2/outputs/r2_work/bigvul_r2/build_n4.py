@@ -6,11 +6,11 @@ cells = []
 md = lambda s: cells.append({"cell_type": "markdown", "metadata": {}, "source": s.splitlines(keepends=True)})
 code = lambda s: cells.append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": s.splitlines(keepends=True)})
 
-md("""# Big-Vul R2 · gộp khoảng trắng (cx) và đảo nhãn donor (cx_dao), UniXcoder (GPU T4 x2)
+md("""# Big-Vul R2 · whitespace-collapsed (cx) and donor label flip (cx_dao), UniXcoder (GPU T4 x2)
 
-Input: **ba** dataset `vg-r2`, `vg-bigvul-gpu` và `vg-bigvul-r2`. Settings: **GPU T4 x2**, **Internet On**, rồi **Save & Run All (Commit)**.
+Input: **three** datasets `vg-r2`, `vg-bigvul-gpu` and `vg-bigvul-r2`. Settings: **GPU T4 x2**, **Internet On**, then **Save & Run All (Commit)**.
 
-Đợt 1: cx (nhánh có donor trên GPU 0, nhánh đối chứng trên GPU 1). Đợt 2: cx_dao. Sau đó lập báo cáo. Dự trù khoảng 2 giờ.
+Round 1: cx (exposed arm on GPU 0, control arm on GPU 1). Round 2: cx_dao. Then the report. Expect about 2 hours.
 """)
 code('''from pathlib import Path
 import hashlib, json, os, subprocess, sys, time, shutil
@@ -20,13 +20,13 @@ OUT = Path("/kaggle/working/bv_r2")
 def one(paths, what):
     paths = sorted({Path(p).resolve() for p in paths})
     if len(paths) != 1:
-        raise ValueError(f"Tìm được {len(paths)} {what}: {paths[:6]}. Chỉ gắn vg-r2, vg-bigvul-gpu, vg-bigvul-r2.")
+        raise ValueError(f"Found {len(paths)} {what}: {paths[:6]}. Attach only vg-r2, vg-bigvul-gpu, vg-bigvul-r2.")
     return paths[0]
 
 def sha(p):
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 
-KIT = one([p.parent.parent for p in INPUT.rglob("bigvul/score_cpu.py")], "bộ mã R2")
+KIT = one([p.parent.parent for p in INPUT.rglob("bigvul/score_cpu.py")], "R2 kit")
 DESIGN = one([p for p in INPUT.rglob("design.json") if p.parent.name == "bv_plan"], "design.json")
 RECORDS = one(INPUT.rglob("records.csv"), "records.csv")
 RUNNER = one(INPUT.rglob("score_gpu_bigvul_r2.py"), "score_gpu_bigvul_r2.py")
@@ -37,8 +37,8 @@ checks = {"design": (sha(DESIGN), LOCK["design_sha256"]), "records": (sha(RECORD
           **{rel: (sha(KIT / rel), h) for rel, h in LOCK["kit_files_sha256"].items()}}
 bad = {k: v for k, v in checks.items() if v[0] != v[1]}
 if bad:
-    raise ValueError(f"Khác bản khóa: {bad}")
-print("Khớp bản khóa:", list(checks))
+    raise ValueError(f"Differs from the lock: {bad}")
+print("Matches the lock:", list(checks))
 ''')
 code('''subprocess.run([sys.executable, "-m", "pip", "install", "-q", "huggingface_hub"], check=False)
 from huggingface_hub import snapshot_download
@@ -65,23 +65,23 @@ def run_pair(variant):
     start = time.time()
     while procs and any(p.poll() is None for p, _ in procs.values()):
         time.sleep(300)
-        print(variant, f"{(time.time()-start)/60:.0f} phút:", {a: open(OUT / f"{variant}_{a}.log").read().strip().splitlines()[-1:] for a in procs})
+        print(variant, f"{(time.time()-start)/60:.0f} min:", {a: open(OUT / f"{variant}_{a}.log").read().strip().splitlines()[-1:] for a in procs})
     for arm, (p, log) in procs.items():
         log.close()
         if p.returncode != 0:
             print(open(OUT / f"{variant}_{arm}.log").read()[-3000:])
-            raise RuntimeError(f"{variant}/{arm} lỗi")
+            raise RuntimeError(f"{variant}/{arm} failed")
     print(variant, "xong.")
 ''')
-md("## Đợt 1: cx")
+md("## Round 1: cx")
 code('run_pair("cx")\n')
-md("## Đợt 2: cx_dao")
+md("## Round 2: cx_dao")
 code('run_pair("cx_dao")\n')
-md("## Báo cáo")
+md("## Report")
 code('''subprocess.run([sys.executable, str(RUNNER), "report", *common, "--raw-scores", str(RAW),
                 "--expected-raw-sha256", LOCK["raw_scores_sha256"]], check=True)
 shutil.make_archive("/kaggle/working/ket_qua_bigvul_r2", "zip", OUT)
-print("Tải về: /kaggle/working/ket_qua_bigvul_r2.zip")
+print("Download: /kaggle/working/ket_qua_bigvul_r2.zip")
 ''')
 nb = {"cells": cells, "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                                    "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}

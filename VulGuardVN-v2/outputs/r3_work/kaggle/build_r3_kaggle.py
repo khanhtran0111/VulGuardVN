@@ -27,20 +27,20 @@ DATA_SHA = {
 }
 
 # ---------------- dataset zip ----------------
-note = f"""# vg-r3 · bộ mã R3 của thầy và hai bản khóa
+note = f"""# vg-r3 · the supervisor's R3 kit and the two locks
 
-- `R3/`: chép nguyên từ gói R3.1 (`VulGuardVN_R3_1_Khanh.zip`), khớp `R3/MANIFEST.sha256`.
+- `R3/`: copied unchanged from the R3.1 kit (`VulGuardVN_R3_1_Khanh.zip`), matches `R3/MANIFEST.sha256`.
 - `locks/devign.lock.json`: SHA-256 `{LOCK_SHA['devign']}`
 - `locks/bigvul.lock.json`: SHA-256 `{LOCK_SHA['bigvul']}`
 
-Hai bản khóa tạo bằng `r3.py prepare` trên máy cục bộ ngày 13/12/2026, trước mọi lượt huấn luyện seed 43/44.
-Phiên bản Kaggle Dataset chứa tệp này là mốc thời gian lưu khóa.
+The two locks were created with `r3.py prepare` on the local machine on 13 Dec 2026, before any seed 43/44 training run.
+The Kaggle Dataset version that contains this file is the external timestamp of the locks.
 
-Đã biết khi khóa: toàn bộ kết quả R2 seed 42 (N1–N4); các phân tích CPU trong R3.1 (52 hàm, tập 2.526 ID,
-ba nhánh TF-IDF trên phân hoạch chính thức); kiểm tra Big-Vul có/không donor ở seed 42; đối chiếu nguồn gốc
-một mẫu hàm Devign (dòng chỉ chứa dấu ngoặc nhọn đóng bị mất trong một nhóm hàm dương); đặc trưng khoảng trắng
-Big-Vul nằm chủ yếu ở dòng chỉ chứa khoảng trắng và thụt lề thân hàm, phần mà can thiệp tối thiểu của R3 giữ nguyên.
-Không thay đổi bộ mã hay thiết kế của thầy.
+Known at lock time: all R2 seed 42 results (N1–N4); the R3.1 CPU analyses (52 functions, the 2,526-ID set,
+three TF-IDF arms on the official partition); the Big-Vul with/without-donor check at seed 42; an upstream source check of
+a sample of Devign functions (lines containing only a closing brace are missing in one group of positives); the Big-Vul
+whitespace cues sit mainly in whitespace-only lines and body indentation, which the minimal R3 edits leave unchanged.
+The supervisor's kit and design were not changed.
 """
 stage = DST / "vg_r3"
 if stage.exists():
@@ -49,7 +49,7 @@ shutil.copytree(KIT, stage / "R3")
 (stage / "locks").mkdir()
 for n in ("devign", "bigvul"):
     shutil.copy2(LOCKS / f"{n}.lock.json", stage / "locks" / f"{n}.lock.json")
-(stage / "GHI_CHU_KHOA.md").write_text(note, encoding="utf-8")
+(stage / "LOCK_NOTES.md").write_text(note, encoding="utf-8")
 zpath = UP / "VG_R3_DATASET.zip"
 with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
     for p in sorted(stage.rglob("*")):
@@ -72,7 +72,7 @@ def code(t):
     return {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": t}
 
 
-PREP = r'''# [Thêm] Tìm đầu vào theo SHA-256 và tải snapshot UniXcoder pretrained (cần Internet On)
+PREP = r'''# [Added] Locate inputs by SHA-256 and download the pretrained UniXcoder snapshot (needs Internet On)
 from pathlib import Path
 import hashlib, subprocess, sys
 INPUT = Path("/kaggle/input")
@@ -84,10 +84,10 @@ def sha_file(p):
     return h.hexdigest()
 def find(name, digest):
     hits = sorted({p.resolve() for p in INPUT.rglob(name) if sha_file(p) == digest})
-    assert hits, f"Không tìm thấy {name} có SHA-256 {digest[:8]}. Kiểm tra dataset đã gắn."
+    assert hits, f"Could not find {name} with SHA-256 {digest[:8]}. Check the attached datasets."
     return hits[0]
 kits = sorted({p.parent.resolve() for p in INPUT.rglob("r3.py") if (p.parent / "frozen/seed42.r2").is_file()})
-assert len(kits) == 1, f"Cần đúng 1 thư mục R3, thấy {kits}"
+assert len(kits) == 1, f"Need exactly one R3 folder, found {kits}"
 KIT_DIR = kits[0]
 bad = []
 for line in (KIT_DIR / "MANIFEST.sha256").read_text(encoding="utf-8").splitlines():
@@ -95,7 +95,7 @@ for line in (KIT_DIR / "MANIFEST.sha256").read_text(encoding="utf-8").splitlines
         h, rel = line.split(None, 1)
         if sha_file(KIT_DIR / rel.lstrip("*")) != h:
             bad.append(rel)
-assert not bad, f"Bộ mã R3 khác manifest: {bad}"
+assert not bad, f"R3 kit differs from its manifest: {bad}"
 LOCK_PATH = find("__DATASET__.lock.json", "__LOCK_SHA__")
 __DATA_LINES__
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "huggingface_hub"], check=False)
@@ -107,7 +107,7 @@ print("KIT", KIT_DIR, "\nLOCK", LOCK_PATH, "\nMODEL", MODEL_DIR, "\nGPU", torch.
       [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())])
 '''
 
-CONFIG = '''# Ô cấu hình của thầy, điền tự động từ ô [Thêm] phía trên
+CONFIG = '''# Supervisor's settings cell, filled in automatically by the [Added] cell above
 PHASE = "gpu_check"     # prepare | gpu_check | run | summarize | cpu_r2
 DATASET = "__DATASET__"
 KIT = str(KIT_DIR)
@@ -131,21 +131,21 @@ def build(dataset, title, inputs, hours, data_lines, cfg):
     for k, v in cfg.items():
         config = config.replace(k, v)
     cells = [
-        md(f"# {title}\n\nInput: {inputs}. Settings: **GPU T4 x2**, **Internet On**, rồi **Save & Run All (Commit)**.\n\n"
-           f"Notebook chạy liền: `gpu_check` → `run` (seed 43 trên GPU 0, seed 44 trên GPU 1) → `summarize`. "
-           f"Dự trù khoảng {hours}. Các ô của thầy (từ `CHAY_R3.ipynb`) được giữ nguyên; chỉ thêm ô [Thêm] tìm đầu vào và tải mô hình.\n"),
+        md(f"# {title}\n\nInput: {inputs}. Settings: **GPU T4 x2**, **Internet On**, then **Save & Run All (Commit)**.\n\n"
+           f"The notebook runs straight through: `gpu_check` → `run` (seed 43 on GPU 0, seed 44 on GPU 1) → `summarize`. "
+           f"Expect about {hours}. The supervisor's cells (from `CHAY_R3.ipynb`) are unchanged; the only additions are [Added] cells that locate the inputs and download the model.\n"),
         code(prep),
         code(config),
         code(SETUP),
-        md("## 1. gpu_check\nChờ dòng `GPU_CHECK_OK`."),
+        md("## 1. gpu_check\nWait for the line `GPU_CHECK_OK`."),
         code(RUNNER),
         md("## 2. run · STAGE=\"all\", SEEDS=[43, 44]"),
         code('PHASE = "run"\n' + RUNNER),
         code(PROGRESS),
-        md("## 3. summarize\nTổng hợp ngay trong phiên này, đọc từ `/kaggle/working/R3_work/runs`."),
+        md("## 3. summarize\nSummarize within this session, reading from `/kaggle/working/R3_work/runs`."),
         code('PHASE = "summarize"\nRUN_ROOTS = []\n' + RUNNER),
         code(PROGRESS),
-        code(f'''# [Thêm] Chép ZIP báo cáo ra thư mục gốc output để dễ tải
+        code(f'''# [Added] Copy the report ZIP to the output root for easy download
 import shutil
 src = work / "reports" / DATASET / ("GUI_THAY_R3_" + DATASET + ".zip")
 shutil.copy2(src, Path("/kaggle/working") / src.name)
@@ -159,13 +159,13 @@ print(src.name, sha_file(src))
 
 nbdir = UP / "notebooks"
 nbdir.mkdir(exist_ok=True)
-nb5 = build("devign", "R3 · Devign seed 43 và 44 (raw + LF, cx, đảo nhãn)",
-            "**hai** dataset `vg-r2` (chứa `function.json`) và `vg-r3`", "6 giờ",
+nb5 = build("devign", "R3 · Devign seeds 43 and 44 (raw + LF, cx, label flip)",
+            "**two** datasets, `vg-r2` (contains `function.json`) and `vg-r3`", "6 hours",
             'DEVIGN_PATH = find("function.json", "' + DATA_SHA["function.json"] + '")',
             {"__DEVIGN__": "str(DEVIGN_PATH)", "__BIGVUL__": '""', "__BV_DESIGN__": '""'})
-nb6 = build("bigvul", "R3 · Big-Vul seed 43 và 44 (raw + trail/lead/both, cx)",
-            "**ba** dataset `vg-r2` (chứa `bigvul/bv_plan/design.json`), `vg-bigvul-gpu` (chứa `records.csv`) và `vg-r3`",
-            "2,5–3 giờ",
+nb6 = build("bigvul", "R3 · Big-Vul seeds 43 and 44 (raw + trail/lead/both, cx)",
+            "**three** datasets, `vg-r2` (contains `bigvul/bv_plan/design.json`), `vg-bigvul-gpu` (contains `records.csv`) and `vg-r3`",
+            "2.5–3 hours",
             'RECORDS_PATH = find("records.csv", "' + DATA_SHA["records.csv"] + '")\n'
             'DESIGN_PATH = find("design.json", "' + DATA_SHA["design.json"] + '")',
             {"__DEVIGN__": '""', "__BIGVUL__": "str(RECORDS_PATH)", "__BV_DESIGN__": "str(DESIGN_PATH)"})

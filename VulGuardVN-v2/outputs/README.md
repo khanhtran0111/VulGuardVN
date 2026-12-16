@@ -6,34 +6,33 @@ vulnerability detectors. Devign is the main dataset; Big-Vul is the comparison d
 
 ## Layout by study round
 
-| Round | Question | Folders |
-|---|---|---|
-| Pipeline, split 1 | VulGuardVN-v2 screening pipeline (prefilter → router → LLM) on a commit-grouped Devign split | [`vgp/`](vgp/), [`prefilter_split1_results/`](prefilter_split1_results/) |
-| Split 2 and commit-sibling pilot | Confirmation split; does seeing a same-commit function in training raise test scores? | [`split2/`](split2/), [`kaggle_upload/`](kaggle_upload/) (A, B), [`kaggle_results/`](kaggle_results/), [`vgj_pilot_run/`](vgj_pilot_run/) |
-| CPU follow-ups | Format artefacts, Big-Vul audit, label-copy baselines | [`cpu_followups/`](cpu_followups/) |
-| R2 | Matched-donor label flip (cx vs cx_dao) on Devign and Big-Vul; raw-format control | [`r2_work/`](r2_work/), [`r2_kaggle_upload/`](r2_kaggle_upload/) (N1–N4), [`kaggle_results_r2/`](kaggle_results_r2/) |
-| R3 / R3.1 | Seeds 43–44 replication; upstream reconstruction of the Devign line-deletion cue; Big-Vul minimal edits | [`r3_work/`](r3_work/), [`r3_kaggle_upload/`](r3_kaggle_upload/) (N5–N6), [`kaggle_results_r3/`](kaggle_results_r3/) |
-| R3b | Big-Vul layout variants (wsline, dedent, flat) scored with fixed weights | [`r3b_work/`](r3b_work/), [`r3b_kaggle_upload/`](r3b_kaggle_upload/) (N7), [`kaggle_results_r3b/`](kaggle_results_r3b/) |
-| R4 · CPU | Devign deletion-rule 2×2 check, matched/clean training subsets, Big-Vul 405-commit split replay | [`r4_work/`](r4_work/) |
-| R4 · GPU | CodeBERT under the CodeXGLUE setup, trained on full / matched / clean | [`r4_gpu/`](r4_gpu/), [`r4_kaggle_upload/`](r4_kaggle_upload/) (N8–N9) |
+| Round | Question | Folders | Summary |
+|---|---|---|---|
+| Pipeline, split 1 | VulGuardVN-v2 screening pipeline (prefilter → router → LLM) on a commit-grouped Devign split | [`vgp/`](vgp/), [`prefilter_split1_results/`](prefilter_split1_results/) | [`vgp/summary_pipeline_split1.md`](vgp/summary_pipeline_split1.md) |
+| Split 2 and commit-sibling pilot | Confirmation split; does seeing a same-commit function in training raise test scores? | [`split2/`](split2/), [`kaggle_upload/`](kaggle_upload/) (A, B), [`kaggle_results/`](kaggle_results/), [`vgj_pilot_run/`](vgj_pilot_run/) | |
+| CPU follow-ups | Formatting cues in Devign and three other datasets, Big-Vul audit, label-copy baselines | [`cpu_followups/`](cpu_followups/) | [`RESULTS.md`](cpu_followups/RESULTS.md), [`format_all/RESULTS.md`](cpu_followups/format_all/RESULTS.md) |
+| R2 | Matched-donor label flip (cx vs cx_dao) on Devign and Big-Vul; raw-format control | [`r2_work/`](r2_work/), [`r2_kaggle_upload/`](r2_kaggle_upload/) (N1–N4), [`kaggle_results_r2/`](kaggle_results_r2/) | [`RESULTS_R2.md`](kaggle_results_r2/RESULTS_R2.md) |
+| R3 / R3.1 | Seeds 43–44 replication; upstream reconstruction of the Devign line-deletion cue; Big-Vul minimal edits | [`r3_work/`](r3_work/), [`r3_kaggle_upload/`](r3_kaggle_upload/) (N5–N6), [`kaggle_results_r3/`](kaggle_results_r3/) | [`RESULTS_R3_1_CPU.md`](r3_work/RESULTS_R3_1_CPU.md), [`RESULTS_R3.md`](kaggle_results_r3/RESULTS_R3.md) |
+| R3b | Big-Vul layout variants (wsline, dedent, flat) scored with fixed weights | [`r3b_work/`](r3b_work/), [`r3b_kaggle_upload/`](r3b_kaggle_upload/) (N7), [`kaggle_results_r3b/`](kaggle_results_r3b/) | [`LOCK_NOTES.md`](r3b_work/LOCK_NOTES.md) |
+| R4 · CPU | Devign deletion-rule 2×2 check, matched/clean training subsets, Big-Vul 405-commit split replay | [`r4_work/`](r4_work/) | [`RESULTS_R4_CPU.md`](r4_work/RESULTS_R4_CPU.md) |
+| R4 · GPU | CodeBERT under the CodeXGLUE setup, trained on full / matched / clean | [`r4_gpu/`](r4_gpu/), [`r4_kaggle_upload/`](r4_kaggle_upload/) (N8–N9) | [`RESULTS_R4_GPU.md`](r4_gpu/RESULTS_R4_GPU.md) |
 
 ## Notebooks
 
-Two copies of each notebook are kept:
+- `*_kaggle_upload/notebooks/` holds each Kaggle notebook next to its run log.
+- [`notebooks_exp/`](notebooks_exp/) collects every notebook used in the study, grouped by
+  round, including the notebooks of the protocol kits.
 
-- **As run.** `*_kaggle_upload/notebooks/` holds the notebooks exactly as they ran on
-  Kaggle. Some text in them is in Vietnamese, and protocol locks record their hashes,
-  so they are not edited.
-- **English.** [`notebooks_exp/`](notebooks_exp/) holds English translations of every
-  notebook used in the study, grouped by round. Only markdown, comments and messages were
-  translated; the code is unchanged, which was checked cell by cell against the
-  originals' syntax trees.
+Comments, markdown and printed messages in the notebooks were translated into English after the
+runs; the code is unchanged, which was checked cell by cell against the syntax trees of the
+notebooks that ran. The run logs therefore show some messages in their original Vietnamese
+wording.
 
 | `notebooks_exp/` | Purpose |
 |---|---|
 | `split1_prefilter/prefilter_start.ipynb` | Prefilter ranking analyses on split 1 (CPU) |
 | `split2/01_lock_design.ipynb` | Lock the split 2 design (CPU) |
-| `split2/train_devign_split2.ipynb`, `split2/A_split2_train_GPU.ipynb` | Split 2 training; A is the configured copy that ran |
+| `split2/train_devign_split2.ipynb`, `split2/A_split2_train_GPU.ipynb` | Split 2 training; A is the copy that ran |
 | `split2/03_scoring.ipynb` | Split 2 scoring (CPU) |
 | `commit_pilot/run_pilot.ipynb`, `commit_pilot/B_pilot_fit_unixcoder.ipynb` | Commit-sibling pilot; B is the configured copy that ran |
 | `format_followup/run_followup.ipynb` | Format follow-up and raw-format control |
@@ -49,11 +48,46 @@ Two copies of each notebook are kept:
 | Pattern | Contents |
 |---|---|
 | `*_work/` | CPU code, lock files, logs and intermediate data for a round |
-| `*_kaggle_upload/notebooks/` | Kaggle notebooks as run |
+| `*_kaggle_upload/notebooks/` | Kaggle notebooks |
 | `*_kaggle_upload/results/` | Kaggle run logs (`N*-log*.txt`) |
 | `kaggle_results*/`, `r4_gpu/results/` | Outputs downloaded from Kaggle: per-ID scores, reports, run receipts |
 | `locks/`, `lock/`, `*.lock.json` | Protocol locks written before any test score was read |
-| `KET_QUA_*.md` | Result summary for the round (Vietnamese) |
+| `RESULTS*.md` | Result summary for the round |
+| `LOCK_NOTES.md`, `DECISION_*.md` | What was locked or decided, and what was known at that time |
+
+## Files kept verbatim
+
+Some files must stay byte-for-byte as they were, because a lock or manifest records their
+SHA-256 or because they are raw records. English versions sit next to them where useful.
+
+| Kept as is | Reason | English version |
+|---|---|---|
+| `r2_work/bigvul/QUYET_DINH_GPU_BIGVUL.md`, `r2_work/bigvul_r2/QUYET_DINH_BIGVUL_R2.md` | Pinned by `gpu.lock.json` and `bigvul_r2.lock.json` | `DECISION_GPU_BIGVUL.md`, `DECISION_BIGVUL_R2.md` in the same folders |
+| `r3_work/kaggle/vg_r3/R3/` (kit documentation and `CHAY_R3.ipynb`) | Pinned by `R3/MANIFEST.sha256` and the R3 locks | [`r3_work/kaggle/R3_docs_en/`](r3_work/kaggle/R3_docs_en/), `notebooks_exp/r3/run_r3.ipynb` |
+| `*_kaggle_upload/results/*.txt` | Raw run logs | — |
+| Two docstrings in `vgp/src/` | Pinned by `vgp/artifact_manifest_pipeline_split1.json` | — |
+
+## Vietnamese names in files and columns
+
+Some file, folder and column names come from the protocol kits and are read by code, so they keep
+their original Vietnamese form. Meanings:
+
+| Name | Meaning |
+|---|---|
+| `bo_sung` | supplement (R3.1 CPU supplement) |
+| `duoi52` | the 52 high-scoring Devign functions with the "tail" cue (missing closing-brace lines) |
+| `ca_ba_seed`, `lap_lai_42`, `tao_lai_co` | all three seeds; seed 42 replay; regenerated flags |
+| `doi_chieu`, `xep_hang`, `chi_tiet` | cross-check; ranking metrics; details |
+| `diem_va_co`, `so_sanh` | scores and flags; comparison |
+| `kiem_chung`, `devign_da_kiem`, `bien_the` | verification; checked Devign reference result; variants |
+| `ket_qua_*`, `GUI_THAY_*` | result packages written by the kit notebooks (the names appear in the logs) |
+
+Column names in `bo_sung/*/devign_52.csv` and `devign_test_2732_diem_va_co.csv` combine these
+words: `nhan` label, `du_an` project, `co` has/flag, `donor_cung_commit` same-commit donor,
+`thieu` missing, `LF_cuoi` final LF, `them` added, `lam_doi_token` changes the tokens, `hang` rank,
+`tren` out of, `duoi` tail, `khac` other than, `ngoac_mo` / `ngoac_dong` opening / closing brace,
+`tru` minus, `tho` raw text, `ket_thuc` ends with, `cham_phay` semicolon, `so_token` token count,
+`vuot` exceeds, `hoac` or, `bat_thuong` unusual, `trong` in.
 
 ## Kaggle runs
 

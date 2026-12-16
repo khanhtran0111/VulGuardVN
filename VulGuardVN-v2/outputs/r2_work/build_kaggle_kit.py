@@ -70,11 +70,11 @@ assert cfg2.count('PHASE = "tokens"') == 1 and cfg2.count("DOWNLOAD_CHECKPOINT =
 nb["cells"][1]["source"] = cfg2.splitlines(keepends=True)
 run_src = "".join(nb["cells"][3]["source"])
 nb["cells"].insert(0, {"cell_type": "markdown", "metadata": {}, "source": [
-    "# [Bản cấu hình sẵn] Devign raw-control seed 42\n\n",
-    "Bản sao của `CHAY_TIEP.ipynb` trong gói của thầy. Chỉ đổi: `PHASE` đầu tiên là `tokens`, `DOWNLOAD_CHECKPOINT=True`, "
-    "và thêm hai ô cuối để chạy tiếp `raw-control` (seed 42) trong cùng phiên. Mã các ô gốc giữ nguyên.\n\n",
-    "Input: dataset `vg-r2`. Settings: GPU T4, Internet On. Save & Run All (Commit). Không chạy `fit`."]})
-nb["cells"].append({"cell_type": "markdown", "metadata": {}, "source": ["## Pha 2: raw-control, seed 42 (cùng phiên GPU)"]})
+    "# [Preconfigured copy] Devign raw-control seed 42\n\n",
+    "Copy of `CHAY_TIEP.ipynb` from the supervisor's kit. Only changes: the first `PHASE` is `tokens`, `DOWNLOAD_CHECKPOINT=True`, "
+    "and two added cells at the end that continue with `raw-control` (seed 42) in the same session. The code of the original cells is unchanged.\n\n",
+    "Input: dataset `vg-r2`. Settings: GPU T4, Internet On. Save & Run All (Commit). Do not run `fit`."]})
+nb["cells"].append({"cell_type": "markdown", "metadata": {}, "source": ["## Phase 2: raw-control, seed 42 (same GPU session)"]})
 nb["cells"].append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
                     "source": ("PHASE = \"raw-control\"\nSEED = 42\n" + run_src).splitlines(keepends=True)})
 (OUT / "notebooks").mkdir(parents=True)
@@ -87,8 +87,8 @@ cfg2 = cfg.replace('PHASE = "prepare"', 'PHASE = "gpu-prepare"', 1).replace(
     'EXPECTED_LOCK_SHA256 = ""', f'EXPECTED_LOCK_SHA256 = "{sums["devign R2 bien_the.lock.json"]}"', 1)
 assert cfg2.count('PHASE = "gpu-prepare"') == 1 and sums["devign R2 bien_the.lock.json"] in cfg2
 nb["cells"][1]["source"] = cfg2.splitlines(keepends=True)
-prep = '''# [Thêm] Chuẩn bị: chép bộ mã R2 sang vùng ghi được, trả lại tên Devign_FormatFollowup.zip,
-# tìm thư mục khóa devign_variants và tải đúng checkpoint UniXcoder pretrained đã ghim trong base/fit.py.
+prep = '''# [Added] Setup: copy the R2 kit to a writable area, restore the name Devign_FormatFollowup.zip,
+# find the devign_variants lock folder and download the pretrained UniXcoder checkpoint pinned in base/fit.py.
 import shutil, hashlib
 from huggingface_hub import snapshot_download
 src = [p.parent.parent for p in Path("/kaggle/input").rglob("devign/variants_run.py")]
@@ -110,13 +110,13 @@ print("KIT_DIR", KIT_DIR, "| VARIANTS", VARIANTS, "| CHECKPOINT", CHECKPOINT)
 run_src = "".join(nb["cells"][4]["source"])
 nb["cells"].insert(4, {"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [], "source": prep.splitlines(keepends=True)})
 nb["cells"].insert(0, {"cell_type": "markdown", "metadata": {}, "source": [
-    "# [Bản cấu hình sẵn] Devign R2: gpu-prepare rồi gpu\n\n",
-    "Bản sao của `DEVIGN_R2.ipynb`. Chỉ đổi: `PHASE` đầu là `gpu-prepare`, điền `EXPECTED_LOCK_SHA256`, thêm một ô chuẩn bị "
-    "(chép bộ mã, trả tên ZIP, tìm khóa, tải checkpoint pretrained đúng revision) và hai ô cuối chạy tiếp `gpu` trong cùng phiên. "
-    "Mã các ô gốc giữ nguyên.\n\n",
-    "Chạy SAU khi N1 (raw-control) xong. Input: dataset `vg-r2`. Settings: GPU T4, Internet On. Save & Run All (Commit). "
-    "Dự trù khoảng 3,8 giờ."]})
-nb["cells"].append({"cell_type": "markdown", "metadata": {}, "source": ["## Pha 2: gpu (bốn lượt fit: cx rồi cx_dao)"]})
+    "# [Preconfigured copy] Devign R2: gpu-prepare, then gpu\n\n",
+    "Copy of `DEVIGN_R2.ipynb`. Only changes: the first `PHASE` is `gpu-prepare`; `EXPECTED_LOCK_SHA256` is filled in; one added setup cell "
+    "(copies the kit, restores the ZIP name, finds the lock, downloads the pretrained checkpoint at the pinned revision) and two added cells at the end that continue with `gpu` in the same session. "
+    "The code of the original cells is unchanged.\n\n",
+    "Run AFTER N1 (raw-control) has finished. Input: dataset `vg-r2`. Settings: GPU T4, Internet On. Save & Run All (Commit). "
+    "Expect about 3.8 hours."]})
+nb["cells"].append({"cell_type": "markdown", "metadata": {}, "source": ["## Phase 2: gpu (four fits: cx, then cx_dao)"]})
 nb["cells"].append({"cell_type": "code", "metadata": {}, "execution_count": None, "outputs": [],
                     "source": ("PHASE = \"gpu\"\n" + run_src).splitlines(keepends=True)})
 (OUT / "notebooks" / "N2_devign_R2_GPU.ipynb").write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")

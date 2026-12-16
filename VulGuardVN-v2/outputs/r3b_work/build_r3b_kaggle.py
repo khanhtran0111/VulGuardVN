@@ -10,22 +10,22 @@ lock = W / "locks/bigvul_r3b.lock.json"
 LOCK_SHA = hashlib.sha256(lock.read_bytes()).hexdigest()
 L = json.loads(lock.read_bytes())
 
-note = f"""# vg-r3b · chấm thêm biến thể định dạng Big-Vul trên checkpoint raw R3
+note = f"""# vg-r3b · extra Big-Vul layout variants scored with the raw R3 checkpoints
 
-- `code/layout2.py`, `code/score_layout2.py`: mã R3b (không sửa bộ mã R3 của thầy; chỉ nhập R3 ở chế độ đọc).
-- `locks/bigvul_r3b.lock.json`: SHA-256 `{LOCK_SHA}`, tạo lúc {L['created_utc']}.
+- `code/layout2.py`, `code/score_layout2.py`: R3b code (the supervisor's R3 kit is not modified; R3 is imported read-only).
+- `locks/bigvul_r3b.lock.json`: SHA-256 `{LOCK_SHA}`, created {L['created_utc']}.
 
-Biến thể: wsline (dòng chỉ chứa khoảng trắng thành dòng trống), dedent (bỏ thụt lề đầu dòng có mã),
-flat (bỏ mọi dấu cách/tab ở đầu và cuối dòng). Phép so chính: raw − flat, ROC-AUC, toàn bộ 20.271 anchor,
-trung bình seed 43 và 44, cùng trọng số trong mỗi seed. Không huấn luyện lại.
-Phiên bản Kaggle Dataset chứa tệp này là mốc thời gian lưu khóa.
+Variants: wsline (whitespace-only lines become empty lines), dedent (remove leading indentation on code lines),
+flat (remove all leading and trailing spaces/tabs on every line). Primary contrast: raw − flat, ROC-AUC, all 20,271 anchors,
+mean of seeds 43 and 44, same weights within each seed. No retraining.
+The Kaggle Dataset version that contains this file is the external timestamp of the locks.
 """
 zpath = UP / "VG_R3B_DATASET.zip"
 with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
     z.write(W / "code/layout2.py", "code/layout2.py")
     z.write(W / "code/score_layout2.py", "code/score_layout2.py")
     z.write(lock, "locks/bigvul_r3b.lock.json")
-    z.writestr("GHI_CHU_KHOA.md", note)
+    z.writestr("LOCK_NOTES.md", note)
 print(zpath, zpath.stat().st_size, hashlib.sha256(zpath.read_bytes()).hexdigest()[:12])
 
 
@@ -49,17 +49,17 @@ def sha_file(p):
     return h.hexdigest()
 def find(name, digest):
     hits = sorted({p.resolve() for p in INPUT.rglob(name) if sha_file(p) == digest})
-    assert hits, f"Không tìm thấy {name} có SHA-256 {digest[:8]}. Kiểm tra các input đã gắn."
+    assert hits, f"Could not find {name} with SHA-256 {digest[:8]}. Check the attached inputs."
     return hits[0]
 LOCK = find("bigvul_r3b.lock.json", LOCK_SHA)
 L = json.loads(LOCK.read_bytes())
 CODE = LOCK.parent.parent / "code"
 for f in ("layout2.py", "score_layout2.py"):
-    assert sha_file(CODE / f) == L["inputs"][f], f"{f} khác bản khóa"
+    assert sha_file(CODE / f) == L["inputs"][f], f"{f} differs from the lock"
 kits = sorted({p.parent.resolve() for p in INPUT.rglob("r3.py") if (p.parent / "frozen/seed42.r2").is_file()})
-assert len(kits) == 1, f"Cần đúng 1 thư mục R3, thấy {kits}"
+assert len(kits) == 1, f"Need exactly one R3 folder, found {kits}"
 KIT = kits[0]
-assert sha_file(KIT / "MANIFEST.sha256") == L["inputs"]["kit_manifest_sha256"], "Bộ mã R3 khác bản khóa"
+assert sha_file(KIT / "MANIFEST.sha256") == L["inputs"]["kit_manifest_sha256"], "R3 kit differs from the lock"
 RECORDS = find("records.csv", L["inputs"]["records_sha256"])
 DESIGN = find("design.json", L["inputs"]["design_sha256"])
 STATE = {}
@@ -67,7 +67,7 @@ for seed in ("43", "44"):
     want = L["checkpoints"][seed]["checkpoint_json_sha256"]
     hits = sorted({p.parent.resolve() for p in INPUT.rglob("checkpoint.json")
                    if p.parent.parent.name == "raw" and p.parent.parent.parent.name == "s" + seed and sha_file(p) == want})
-    assert hits, f"Không thấy checkpoint raw seed {seed}. Gắn output của notebook N6 (hoặc dataset N6-results)."
+    assert hits, f"Raw checkpoint for seed {seed} not found. Attach the output of notebook N6 (or the N6-results dataset)."
     STATE[seed] = hits[0]
 N6_RUNS = STATE["43"].parents[3]
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", "huggingface_hub"], check=False)
@@ -81,7 +81,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 print("LOCK", LOCK, "\nKIT", KIT, "\nSTATE", STATE, "\nN6_RUNS", N6_RUNS, "\nMODEL", MODEL, "\nGPU", N_GPU)
 '''.replace("__LOCK_SHA__", LOCK_SHA)
 
-C2 = r'''# Chấm hai seed song song, mỗi seed một GPU. Mỗi seed: raw + wsline + dedent + flat trên 20.271 anchor.
+C2 = r'''# Score the two seeds in parallel, one GPU each. Per seed: raw + wsline + dedent + flat on 20,271 anchors.
 common = ["--kit", str(KIT), "--data", str(RECORDS), "--design", str(DESIGN), "--model", str(MODEL),
           "--lock", str(LOCK), "--lock-sha", LOCK_SHA, "--out", str(OUT / "runs"), "--device", "cuda"]
 procs = {}
@@ -99,16 +99,16 @@ for i, seed in enumerate(("43", "44")):
 start = time.time()
 while procs and any(p.poll() is None for p, _ in procs.values()):
     time.sleep(120)
-    print(f"{(time.time()-start)/60:.0f} phút:", {s: open(OUT / f"score_s{s}.log").read().strip().splitlines()[-1:] for s in procs})
+    print(f"{(time.time()-start)/60:.0f} min:", {s: open(OUT / f"score_s{s}.log").read().strip().splitlines()[-1:] for s in procs})
 for seed, (p, log) in procs.items():
     log.close()
     if p.returncode != 0:
         print(open(OUT / f"score_s{seed}.log").read()[-3000:])
-        raise RuntimeError(f"seed {seed} lỗi")
-print("Xong cả hai seed.")
+        raise RuntimeError(f"seed {seed} failed")
+print("Both seeds finished.")
 '''
 
-C3 = r'''# Tổng hợp trên CPU: bootstrap cụm ghép cặp 2.000 lượt, hàm phân tích của R3
+C3 = r'''# Summarize on CPU: paired cluster bootstrap with 2,000 draws, using the R3 analysis functions
 subprocess.run([sys.executable, "-B", str(CODE / "score_layout2.py"), "report", "--kit", str(KIT), "--design", str(DESIGN),
                 "--lock", str(LOCK), "--lock-sha", LOCK_SHA, "--runs", str(OUT / "runs"), "--n6-runs", str(N6_RUNS),
                 "--out", str(OUT / "report")], check=True, env=dict(os.environ, PYTHONUTF8="1"))
@@ -122,10 +122,10 @@ print(zp, sha_file(zp))
 '''
 
 nb = {"cells": [
-    md("# R3b · Big-Vul: chấm thêm wsline, dedent, flat trên checkpoint raw R3 (seed 43, 44)\n\n"
-       "Input: `vg-r2`, `vg-bigvul-gpu`, `vg-r3`, `vg-r3b` **và output của notebook N6** (chứa checkpoint). "
-       "Settings: **GPU T4 x2**, **Internet On**, rồi **Save & Run All (Commit)**. Dự trù khoảng 45–60 phút. Không huấn luyện lại.\n"),
-    code(C1), md("## Chấm điểm"), code(C2), md("## Tổng hợp"), code(C3)],
+    md("# R3b · Big-Vul: score wsline, dedent and flat with the raw R3 checkpoints (seeds 43, 44)\n\n"
+       "Input: `vg-r2`, `vg-bigvul-gpu`, `vg-r3`, `vg-r3b` **and the output of notebook N6** (holds the checkpoints). "
+       "Settings: **GPU T4 x2**, **Internet On**, then **Save & Run All (Commit)**. Expect about 45–60 minutes. No retraining.\n"),
+    code(C1), md("## Scoring"), code(C2), md("## Summary"), code(C3)],
     "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"},
                  "language_info": {"name": "python"}}, "nbformat": 4, "nbformat_minor": 5}
 (UP / "notebooks/N7_R3B_bigvul_layout_GPU.ipynb").write_text(json.dumps(nb, ensure_ascii=False, indent=1), encoding="utf-8")
