@@ -1,0 +1,20 @@
+fold 1/5: fine-tune on 12568 (5567 positive), predict 3143 held-out + 11391 other on cuda (amp=True)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11960.71it/s]
+fold 1 epoch 1/2 step 200/786 loss 0.7796 | 56.2 samples/s | epoch ETA 3 min
+fold 1 epoch 1/2 step 400/786 loss 0.7624 | 51.8 samples/s | epoch ETA 2 min
+fold 1 epoch 1/2 step 600/786 loss 0.7566 | 49.8 samples/s | epoch ETA 1 min
+fold 1 epoch 1 done in 4.3 min
+fold 1 epoch 2/2 step 200/786 loss 0.6736 | 46.6 samples/s | epoch ETA 3 min
+fold 1 epoch 2/2 step 400/786 loss 0.6681 | 46.8 samples/s | epoch ETA 2 min
+fold 1 epoch 2/2 step 600/786 loss 0.6546 | 46.6 samples/s | epoch ETA 1 min
+fold 1 epoch 2 done in 4.5 min
+fold 3/5: fine-tune on 12569 (5567 positive), predict 3142 held-out + 11391 other on cuda (amp=True)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9363.76it/s]
+fold 3 epoch 1/2 step 200/786 loss 0.7744 | 44.5 samples/s | epoch ETA 4 min
+fold 3 epoch 1/2 step 400/786 loss 0.7600 | 46.3 samples/s | epoch ETA 2 min
+fold 3 epoch 1/2 step 600/786 loss 0.7469 | 46.8 samples/s | epoch ETA 1 min
+fold 3 epoch 1 done in 4.5 min
+fold 3 epoch 2/2 step 200/786 loss 0.6505 | 45.8 samples/s | epoch ETA 3 min
+fold 3 epoch 2/2 step 400/786 loss 0.6535 | 45.7 samples/s | epoch ETA 2 min
+fold 3 epoch 2/2 step 600/786 loss 0.6423 | 47.1 samples/s | epoch ETA 1 min
+fold 3 epoch 2 done in 4.5 min

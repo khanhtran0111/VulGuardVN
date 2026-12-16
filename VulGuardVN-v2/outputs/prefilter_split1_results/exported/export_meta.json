@@ -1,0 +1,68 @@
+{
+  "schema": "Devign grouped split, Main rep 1, beta calibration, pre-call ratio 5",
+  "notebook_commit": "58b42cfb85a651648a117e651ed4f28407697910",
+  "split_lock": {
+    "sha256": "db30894b821c3a5641cb2b7a993a2ac35f291d5b39958a946835526a8edb9b53",
+    "locked_at": "2026-12-08T03:36:40",
+    "session": "20261208T033307Z",
+    "split_mode": "grouped",
+    "split_seed": 1,
+    "role_fractions": {
+      "train_fit": 0.5,
+      "train_dev": 0.08,
+      "cal": 0.08,
+      "fit": 0.1,
+      "guard": 0.14,
+      "test": 0.1
+    },
+    "twin_tau": 0.85,
+    "twin_use_commit": true
+  },
+  "native_prereg_config_checked": true,
+  "score_sources": {
+    "pf": "pipeline/prefilter/prefilter_scores.parquet",
+    "b7": "pipeline/baselines/b7_unixcoder_ft.parquet"
+  },
+  "llm_server_identified_from_native_preflight": true,
+  "test_verdict_audit": {
+    "status": "pre-call plan",
+    "called_functions": 93,
+    "uncalled_functions": 2621
+  },
+  "prereg_digests_matched": [
+    "manifest.csv",
+    "manifest.lock.json",
+    "prefilter/prefilter_scores.parquet",
+    "prefilter/operating_points.json"
+  ],
+  "native_columns_for_training": "raw code remains in records.parquet; export never emits code",
+  "files_rows": {
+    "shortcut_grouped.csv": 27102,
+    "shortcut_original.csv": 27102,
+    "rank_main.csv": 2714,
+    "test_trace.csv": 2714,
+    "skip_test.csv": 2714,
+    "llm_dev.csv": 6507
+  },
+  "unavailable": {
+    "TF-IDF": "pipeline/baselines/baseline_scores.parquet"
+  },
+  "source_sha256": {
+    "pipeline/manifest.csv": "db30894b821c3a5641cb2b7a993a2ac35f291d5b39958a946835526a8edb9b53",
+    "pipeline/manifest.lock.json": "276a8bdfc527d458e7cfa38edb861517f2619deb319c87940e8665e7ec6b2087",
+    "pipeline/prereg/lock.json": "6062c65c44fc8760f43833383ae3cd0aec7c72c8392ba3898fc4be66ccad85f3",
+    "pipeline/llm/preflight.json": "72c30c03c1a7854c6255227772462bfc886ab9b9da45c99744bdd2841efdd27c",
+    "pipeline/records.parquet": "01cbb9a990a33f5ad102cab546be62c175fce9f7444fb0ee1f21c8597a20ed29",
+    "pipeline/test_eval/per_function.csv": "2ac7e9e772659dac5ec61e8e1866ad07431a1cec0143fbf02e21a8bcb751d039",
+    "pipeline/prefilter/prefilter_scores.parquet": "97477623fb5af517edea5e736c24851a206678d23166a0eade8e56d5f9844afd",
+    "pipeline/prefilter/operating_points.json": "172cde416f304a09bbdac3262fedfae34c3458b4234e18b0924d39008babc11d",
+    "pipeline/baselines/b7_unixcoder_ft.parquet": "9a8e6c98cbcd11418c090ecb4960ec42df8a29f6a70f1af09154292a80b2d6a7",
+    "pipeline/test_run/plan.csv": "94fdcbe6bb5c6254720bf0bae62b18e1b31211bfed38e6e73556619aef0d9d21",
+    "pipeline/routing/dev.csv": "71e28690b4f5d50fbed0d6c09a30ae0006e5ae81466c8d44a44d8c93a953694a",
+    "pipeline/test_eval/test_results.json": "385fe861bf441742f88af8792798b9fccda2632503d3cc25c7f7fa994e0e6a53",
+    "pipeline/test_eval/pipeline_test.csv": "7885a264b07fb1f9b258d5ae5f2a0cc5e3abf8d123a781985eaca969072981b0"
+  },
+  "test_functions": 2714,
+  "test_positives": 1288,
+  "test_groups": 1077
+}

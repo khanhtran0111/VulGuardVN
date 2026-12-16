@@ -1,0 +1,13 @@
+cohort,rule,planned,located,not_located,location_unknown,observed_deletion,observed_unchanged,other_change,observed_unknown,prediction_unknown,n_2x2,tp,fn,fp,tn,sensitivity,specificity,exact_among_deletions,mismatch_among_deletions,exact_unknown_among_deletions,exact_rate_on_assessed_deletions
+flagged,file,206,200,6,0,82,100,18,0,0,182,82,0,15,85,1.0,0.85,75,7,0,0.914634
+flagged,function,206,200,6,0,82,100,18,0,0,182,82,0,1,99,1.0,0.99,79,3,0,0.963415
+controls,file,120,115,5,0,0,115,0,0,0,115,0,0,45,70,,0.608696,0,0,0,
+controls,function,120,115,5,0,0,115,0,0,0,115,0,0,27,88,,0.765217,0,0,0,
+cue_lf_only,file,141,135,6,0,24,100,11,0,0,124,24,0,15,85,1.0,0.85,21,3,0,0.875
+cue_lf_only,function,141,135,6,0,24,100,11,0,0,124,24,0,1,99,1.0,0.99,21,3,0,0.875
+cue_brace,file,65,65,0,0,58,0,7,0,0,58,58,0,0,0,1.0,,54,4,0,0.931034
+cue_brace,function,65,65,0,0,58,0,7,0,0,58,58,0,0,0,1.0,,58,0,0,1.0
+control_pos,file,60,55,5,0,0,55,0,0,0,55,0,0,21,34,,0.618182,0,0,0,
+control_pos,function,60,55,5,0,0,55,0,0,0,55,0,0,16,39,,0.709091,0,0,0,
+control_neg,file,60,60,0,0,0,60,0,0,0,60,0,0,24,36,,0.6,0,0,0,
+control_neg,function,60,60,0,0,0,60,0,0,0,60,0,0,11,49,,0.816667,0,0,0,

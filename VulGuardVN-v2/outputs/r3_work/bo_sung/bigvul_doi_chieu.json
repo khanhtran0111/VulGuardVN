@@ -1,0 +1,109 @@
+{
+  "strata": {
+    "exposed": {
+      "n": 12127,
+      "positives": 570,
+      "groups": 246,
+      "metrics": {
+        "D": {
+          "point": 0.026505998491079374,
+          "valid_draws": 10000,
+          "ci95": [
+            -0.013910725309231204,
+            0.06617092513415487
+          ]
+        },
+        "delta_raw": {
+          "point": -0.00950893284088472,
+          "valid_draws": 10000,
+          "ci95": [
+            -0.01669997553780265,
+            -0.0032337506046864702
+          ]
+        },
+        "delta_cx": {
+          "point": 0.009865214216643992,
+          "valid_draws": 10000,
+          "ci95": [
+            -0.001716394095411247,
+            0.020679074574361134
+          ]
+        }
+      }
+    },
+    "unexposed": {
+      "n": 8144,
+      "positives": 294,
+      "groups": 84,
+      "metrics": {
+        "D": {
+          "point": 0.018745829542007875,
+          "valid_draws": 10000,
+          "ci95": [
+            -0.020471792817894383,
+            0.04272595001283251
+          ]
+        },
+        "delta_raw": {
+          "point": -0.004948221326747326,
+          "valid_draws": 10000,
+          "ci95": [
+            -0.011173725067370263,
+            0.0012059738129710932
+          ]
+        },
+        "delta_cx": {
+          "point": -0.0001934659214004597,
+          "valid_draws": 10000,
+          "ci95": [
+            -0.009496430051913632,
+            0.010108532515447273
+          ]
+        }
+      }
+    }
+  },
+  "exposed_minus_unexposed": {
+    "D": {
+      "point": 0.0077601689490715,
+      "valid_draws": 10000,
+      "ci95": [
+        -0.03854627947463429,
+        0.06334259652443436
+      ]
+    },
+    "delta_raw": {
+      "point": -0.004560711514137394,
+      "valid_draws": 10000,
+      "ci95": [
+        -0.01410766123788256,
+        0.004206216299570579
+      ]
+    },
+    "delta_cx": {
+      "point": 0.010058680138044451,
+      "valid_draws": 10000,
+      "ci95": [
+        -0.005883127203529766,
+        0.023933561308435592
+      ]
+    }
+  },
+  "protocol": {
+    "scope": "Post hoc, R2 one-donor global ROC-AUC, conditional on the fits and split.",
+    "direction": "Within each cohort: delta = E - C. D = delta(cx) - delta(cx_dao). Gaps = exposed - unexposed.",
+    "bootstrap": "Percentile CI95, independent strata, group resampling, six paired score columns. Null if any draw is undefined.",
+    "training_seed": 42,
+    "bootstrap_seed": 42,
+    "draws": 10000,
+    "numpy": "2.3.5",
+    "design_sha256": "75f49855171542dd57aca4bbd340388cf9644a2e25898b924b7b5b7ec30e20b6",
+    "archive_sha256": "eb6648bd229ef2cd7573997320ee6bb2ea11d9b7544bcbe97bcc2f3c26b787c7",
+    "source_sha256": {
+      "bigvul_doi_chieu.py": "24017a938a16ab108888602a0a39b1a3335185929eddf73d34f15c440e18fce3",
+      "analysis_r3.py": "8f701f4f959691db6e6cc0eca598f7a39f1e46639b9b9cabccd1de4caed319eb",
+      "study.py": "8983db31d3cbd16586f409a017a97af4d7c60cbba92f595280c00727d4dac2b0",
+      "kiem_chung.py": "0712e659a7a37d42e594ac65b7c39024f6ddaebac9d4624e6cfda3c3819d55d1"
+    }
+  }
+}

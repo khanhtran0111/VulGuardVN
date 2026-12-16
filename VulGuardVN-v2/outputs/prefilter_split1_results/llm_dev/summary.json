@@ -1,0 +1,15 @@
+{
+  "functions": 6507,
+  "groups": 2882,
+  "coverage": "Verified against supplied development manifest (id, group, split).",
+  "tpr_full_positive_denominator": 0.6906077348066298,
+  "fpr_full_negative_denominator": 0.6486880466472303,
+  "tpr_among_decided_positives": 0.7222977566281441,
+  "fpr_among_decided_negatives": 0.6854590264941467,
+  "n_abstain": 319,
+  "verified_mode_cost_ratio": 5.0,
+  "predeclared_interior_bin_edges": null,
+  "unit": "Function. Within each true class, the three verdict probabilities use the full class denominator. p_z1_decided conditions on an actual binary verdict. LR uses the full three-outcome distribution.",
+  "input_sha256": "cce7cdc3a02f228da7a741ddde107b88be4131abd9f55ed2631d2637c7e4d5ad",
+  "manifest_sha256": "672d50982d679062f1d410be2627b280fc5aac149cc9062e9b7c15b24bf07398"
+}

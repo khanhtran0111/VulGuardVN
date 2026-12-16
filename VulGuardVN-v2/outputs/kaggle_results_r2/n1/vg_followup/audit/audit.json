@@ -1,0 +1,212 @@
+{
+  "scope": "All numbers about the high group and analyses after exclusion are retrospective. The group was defined using test control logits. These analyses are not independent performance estimates or causal interventions.",
+  "definition": "original raw UniXcoder control logit >= 3.0 (seed 42)",
+  "n_test": 2732,
+  "n_test_positive": 1255,
+  "n_high": 146,
+  "n_high_positive": 146,
+  "high_logit_control_range": [
+    3.0493991374969482,
+    12.244704246520996
+  ],
+  "high_distinct_project_commit": 139,
+  "high_by_project": {
+    "FFmpeg": 64,
+    "qemu": 82
+  },
+  "intersections": {
+    "high_and_missing_terminal_lf": 137,
+    "missing_lf_outside_high": 44,
+    "high_with_terminal_lf": 9,
+    "high_with_terminal_lf_and_ending_semicolon_lf": 9,
+    "high_with_terminal_lf_positive_literal_open_minus_close_brace_count": 9,
+    "shared_unixcoder_top5": 136,
+    "shared_top5_missing_lf_and_in_high": 136,
+    "high_in_tfidf_top10": {
+      "exposed": 22,
+      "control": 18
+    }
+  },
+  "surface_rules_by_official_split": {
+    "train": {
+      "missing_terminal_lf": {
+        "n": 1442,
+        "positives": 1442
+      },
+      "not_ending_brace_lf": {
+        "n": 1702,
+        "positives": 1698
+      }
+    },
+    "valid": {
+      "missing_terminal_lf": {
+        "n": 170,
+        "positives": 170
+      },
+      "not_ending_brace_lf": {
+        "n": 210,
+        "positives": 209
+      }
+    },
+    "test": {
+      "missing_terminal_lf": {
+        "n": 181,
+        "positives": 181
+      },
+      "not_ending_brace_lf": {
+        "n": 206,
+        "positives": 206
+      }
+    }
+  },
+  "posthoc_subsets": {
+    "excluding_raw_control_high": {
+      "all": {
+        "n": 2586,
+        "positives": 1109,
+        "unixcoder": {
+          "exposed_training": 0.6020025726605669,
+          "control_training": 0.5766935511934422,
+          "delta": 0.02530902146712466,
+          "ci95_delta": [
+            0.01667724261181756,
+            0.034335994894312855
+          ],
+          "valid_draws": 1000
+        },
+        "tfidf": {
+          "exposed_training": 0.5994641002739328,
+          "control_training": 0.5609895768785337,
+          "delta": 0.03847452339539914,
+          "ci95_delta": [
+            0.029797553478388746,
+            0.04741393579375154
+          ],
+          "valid_draws": 1000
+        }
+      },
+      "exposed": {
+        "n": 1145,
+        "positives": 448,
+        "unixcoder": {
+          "exposed_training": 0.6439075630252101,
+          "control_training": 0.5897020393523263,
+          "delta": 0.05420552367288378,
+          "ci95_delta": [
+            0.040305130498106405,
+            0.06745322878262677
+          ],
+          "valid_draws": 1000
+        },
+        "tfidf": {
+          "exposed_training": 0.6604564844230375,
+          "control_training": 0.5852073298831728,
+          "delta": 0.0752491545398647,
+          "ci95_delta": [
+            0.06177101440590391,
+            0.08893198295993633
+          ],
+          "valid_draws": 1000
+        }
+      },
+      "unexposed": {
+        "n": 1441,
+        "positives": 661,
+        "unixcoder": {
+          "exposed_training": 0.5650180379378564,
+          "control_training": 0.5620543853524186,
+          "delta": 0.002963652585437848,
+          "ci95_delta": [
+            -0.010330627395860183,
+            0.01470973663866188
+          ],
+          "valid_draws": 1000
+        },
+        "tfidf": {
+          "exposed_training": 0.5469694324838047,
+          "control_training": 0.5379582218084488,
+          "delta": 0.00901121067535593,
+          "ci95_delta": [
+            -0.0013410808383651357,
+            0.019653493777434097
+          ],
+          "valid_draws": 1000
+        }
+      }
+    },
+    "excluding_raw_missing_lf": {
+      "all": {
+        "n": 2551,
+        "positives": 1074,
+        "unixcoder": {
+          "exposed_training": 0.6024372469737717,
+          "control_training": 0.57600904748036,
+          "delta": 0.026428199493411686,
+          "ci95_delta": [
+            0.017101745562940498,
+            0.03563419994769295
+          ],
+          "valid_draws": 1000
+        },
+        "tfidf": {
+          "exposed_training": 0.6011348435161615,
+          "control_training": 0.5627486134383325,
+          "delta": 0.03838623007782904,
+          "ci95_delta": [
+            0.028758781683092868,
+            0.04772341447602205
+          ],
+          "valid_draws": 1000
+        }
+      },
+      "exposed": {
+        "n": 1145,
+        "positives": 448,
+        "unixcoder": {
+          "exposed_training": 0.6465624359499897,
+          "control_training": 0.5929397673703628,
+          "delta": 0.05362266857962694,
+          "ci95_delta": [
+            0.04070771146189952,
+            0.06873499931653682
+          ],
+          "valid_draws": 1000
+        },
+        "tfidf": {
+          "exposed_training": 0.6624452372412379,
+          "control_training": 0.5881856553597049,
+          "delta": 0.07425958188153303,
+          "ci95_delta": [
+            0.0613512218884948,
+            0.08989797530387196
+          ],
+          "valid_draws": 1000
+        }
+      },
+      "unexposed": {
+        "n": 1406,
+        "positives": 626,
+        "unixcoder": {
+          "exposed_training": 0.5636130908495126,
+          "control_training": 0.5591013352994184,
+          "delta": 0.004511755550094199,
+          "ci95_delta": [
+            -0.009719598249637659,
+            0.01617256629865151
+          ],
+          "valid_draws": 1000
+        },
+        "tfidf": {
+          "exposed_training": 0.5479694028016712,
+          "control_training": 0.5390790120422708,
+          "delta": 0.008890390759400346,
+          "ci95_delta": [
+            -0.002177567677403047,
+            0.019873515895180268
+          ],
+          "valid_draws": 1000
+        }
+      }
+    }
+  }
+}

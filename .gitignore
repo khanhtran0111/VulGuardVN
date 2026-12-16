@@ -120,5 +120,17 @@ VulGuardVN-v2/VulGuard_v2_implementation_plan.md
 VulGuardVN-v2/reports/
 VulGuardVN-v2/research_notes/
 
-# Local experiment outputs: per-ID scores, locks, logs and manuscript drafts (not published)
-VulGuardVN-v2/outputs/
+# Experiment outputs: code, locks, logs, notebooks and per-ID results are published.
+# Re-include what the generic rules above would hide.
+!VulGuardVN-v2/outputs/**/*.log
+!VulGuardVN-v2/outputs/**/artifacts/
+# Kept local: dataset copies, feature caches, model weights, upstream source cache.
+VulGuardVN-v2/outputs/vgp/data/
+VulGuardVN-v2/outputs/vgp/shared/devign/cpg_cache/
+VulGuardVN-v2/outputs/vgp/shared/devign/base_records.parquet
+VulGuardVN-v2/outputs/r2_work/bigvul/source/
+VulGuardVN-v2/outputs/r2_work/devign/devign_variants/
+VulGuardVN-v2/outputs/r3_work/duoi52/cache/
+VulGuardVN-v2/outputs/**/records.parquet
+VulGuardVN-v2/outputs/**/*.npy
+VulGuardVN-v2/outputs/**/*.pt

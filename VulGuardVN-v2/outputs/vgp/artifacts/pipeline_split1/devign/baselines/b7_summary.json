@@ -1,0 +1,7 @@
+{
+  "threshold": -0.9230859375,
+  "threshold_chosen_on": "train_dev (out-of-fold logits, max F1)",
+  "dev_fit_guard_f1": 0.645923943347831,
+  "dev_fit_guard_roc_auc": 0.6327741988666027,
+  "test_metrics": "not computed before the locked test stage"
+}

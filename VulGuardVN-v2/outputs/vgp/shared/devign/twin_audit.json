@@ -1,0 +1,154 @@
+{
+  "tau": 0.85,
+  "cos_secondary": 0.98,
+  "knn": 32,
+  "use_commit": true,
+  "candidate_pairs": 696823,
+  "primary_edges": 10818,
+  "secondary_edges": 4241,
+  "group_sizes": {
+    "group_primary": {
+      "groups": 8340,
+      "singletons": 5395,
+      "max_size": 6618,
+      "p99_size": 18.0,
+      "functions_in_groups_gt1": 21707
+    },
+    "group_secondary": {
+      "groups": 10204,
+      "singletons": 6899,
+      "max_size": 2377,
+      "p99_size": 19.0,
+      "functions_in_groups_gt1": 20203
+    },
+    "group_token_only": {
+      "groups": 20459,
+      "singletons": 16053,
+      "max_size": 74,
+      "p99_size": 4.0,
+      "functions_in_groups_gt1": 11049
+    },
+    "group_commit_only": {
+      "groups": 12226,
+      "singletons": 8509,
+      "max_size": 588,
+      "p99_size": 17.0,
+      "functions_in_groups_gt1": 18593
+    }
+  },
+  "similarity": "rapidfuzz Indel (exact LCS)",
+  "tau_sensitivity": [
+    {
+      "tau": 0.8,
+      "groups": 7579,
+      "largest_share": 0.29802228617814186,
+      "top4_share": 0.3616338277617888,
+      "groups_over_1pct": 4,
+      "positive_groups": 4680,
+      "same_name_pairs_ge_0.80_split_apart": 0,
+      "same_name_pairs_ge_0.80": 6742
+    },
+    {
+      "tau": 0.85,
+      "groups": 8340,
+      "largest_share": 0.24418862076599512,
+      "top4_share": 0.2917127887240794,
+      "groups_over_1pct": 4,
+      "positive_groups": 5068,
+      "same_name_pairs_ge_0.80_split_apart": 654,
+      "same_name_pairs_ge_0.80": 6742
+    },
+    {
+      "tau": 0.9,
+      "groups": 9290,
+      "largest_share": 0.18574274961257473,
+      "top4_share": 0.22312006493985684,
+      "groups_over_1pct": 4,
+      "positive_groups": 5515,
+      "same_name_pairs_ge_0.80_split_apart": 1772,
+      "same_name_pairs_ge_0.80": 6742
+    },
+    {
+      "tau": 0.95,
+      "groups": 10483,
+      "largest_share": 0.06058593461737141,
+      "top4_share": 0.1066341967382481,
+      "groups_over_1pct": 4,
+      "positive_groups": 6038,
+      "same_name_pairs_ge_0.80_split_apart": 3415,
+      "same_name_pairs_ge_0.80": 6742
+    },
+    {
+      "tau": "commit only",
+      "groups": 12226,
+      "largest_share": 0.021695815806951516,
+      "top4_share": 0.04250608811157848,
+      "groups_over_1pct": 1,
+      "positive_groups": 6563,
+      "same_name_pairs_ge_0.80_split_apart": 6319,
+      "same_name_pairs_ge_0.80": 6742
+    }
+  ],
+  "original_v2_split": {
+    "test_functions": 2710,
+    "train_functions": 21682,
+    "primary_token": {
+      "test_with_train_twin": 0.34649446494464947,
+      "pos_rate_with_twin": 0.4398296059637913,
+      "pos_rate_without_twin": 0.46414455110107283,
+      "twin_flip_rule": {
+        "n": 2710,
+        "positives": 1235,
+        "flagged": 501,
+        "tp": 225,
+        "fp": 276,
+        "fn": 1010,
+        "tn": 1199,
+        "precision": 0.4491017964071856,
+        "recall": 0.18218623481781376,
+        "f1": 0.25921658986175117,
+        "mcc": -0.006328078699066072,
+        "f1_floor_flag_all": 0.6261089987325729,
+        "roc_auc": 0.49753379537500864
+      }
+    },
+    "secondary_cosine": {
+      "test_with_train_twin": 0.16494464944649445,
+      "pos_rate_with_twin": 0.4608501118568233,
+      "nn_label_accuracy_on_twins": 0.3512304250559284,
+      "twin_flip_rule": {
+        "n": 2710,
+        "positives": 1235,
+        "flagged": 233,
+        "tp": 141,
+        "fp": 92,
+        "fn": 1094,
+        "tn": 1383,
+        "precision": 0.6051502145922747,
+        "recall": 0.11417004048582996,
+        "f1": 0.19209809264305178,
+        "mcc": 0.0920225929183464,
+        "f1_floor_flag_all": 0.6261089987325729,
+        "roc_auc": 0.5258985795649488
+      }
+    },
+    "same_commit": {
+      "test_with_commit_in_train": 0.6671586715867158,
+      "commit_label_copy_rule": {
+        "n": 2710,
+        "positives": 1235,
+        "flagged": 731,
+        "tp": 731,
+        "fp": 0,
+        "fn": 504,
+        "tn": 1475,
+        "precision": 1.0,
+        "recall": 0.5919028340080972,
+        "f1": 0.7436419125127162,
+        "mcc": 0.6641991610953519,
+        "f1_floor_flag_all": 0.6261089987325729,
+        "roc_auc": 0.7959514170040486
+      }
+    }
+  }
+}

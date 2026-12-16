@@ -1,0 +1,17 @@
+{
+  "input_sha256": "aa5f4fd783eb071cbe73fb6a2dfd3d39bed8eb3472548a074dc450a0d14479b6",
+  "n_rows": 188636,
+  "project_commit": {
+    "eligible_anchors_by_label_0_1": [
+      177697,
+      10693
+    ],
+    "groups": 4058,
+    "mixed_groups": 3484,
+    "p_sibling_positive_given_anchor_0_1": [
+      0.04947359668963599,
+      0.1778444112074966
+    ]
+  },
+  "weights": "Choose a uniform function among eligible anchors of given label and then a distinct uniform sibling in its group; excludes singleton groups. All original supplied rows, before trial clone filtering."
+}

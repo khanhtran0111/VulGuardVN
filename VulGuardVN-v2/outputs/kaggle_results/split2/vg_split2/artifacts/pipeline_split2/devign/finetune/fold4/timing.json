@@ -1,0 +1,1 @@
+{"predict_seconds": 96.80144830199993, "predicted_functions": 14538, "seconds_per_function": 0.006658512058192318, "device": "cuda", "gpu": "Tesla T4", "amp": true}

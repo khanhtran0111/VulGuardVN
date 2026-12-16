@@ -1,0 +1,271 @@
+{
+  "bootstrap": {
+    "draws": 1000,
+    "invalid_ci": "null if fewer than two clusters or any draw has undefined metric",
+    "kind": "paired percentile cluster bootstrap",
+    "seed": 42
+  },
+  "cohorts": {
+    "all_test": {
+      "function_budget": {
+        "10": 273,
+        "5": 136
+      },
+      "metrics": {
+        "positive_commits_top_10pct": {
+          "ci95_delta": [
+            -21.0,
+            3.0
+          ],
+          "control_training": 136,
+          "delta": -7,
+          "exposed_training": 129,
+          "valid_draws": 1000
+        },
+        "positive_commits_top_5pct": {
+          "ci95_delta": [
+            -12.0,
+            8.0
+          ],
+          "control_training": 67,
+          "delta": 0,
+          "exposed_training": 67,
+          "valid_draws": 1000
+        },
+        "positive_functions_top_10pct": {
+          "ci95_delta": [
+            -20.0,
+            6.0
+          ],
+          "control_training": 146,
+          "delta": -5,
+          "exposed_training": 141,
+          "valid_draws": 1000
+        },
+        "positive_functions_top_5pct": {
+          "ci95_delta": [
+            -14.0,
+            7.0
+          ],
+          "control_training": 71,
+          "delta": -1,
+          "exposed_training": 70,
+          "valid_draws": 1000
+        },
+        "recall_top_10pct": {
+          "ci95_delta": [
+            -0.01636819097847938,
+            0.004647740308719618
+          ],
+          "control_training": 0.11633466135458168,
+          "delta": -0.003984063745019917,
+          "exposed_training": 0.11235059760956176,
+          "valid_draws": 1000
+        },
+        "recall_top_5pct": {
+          "ci95_delta": [
+            -0.010929306728487055,
+            0.005529444627752114
+          ],
+          "control_training": 0.05657370517928287,
+          "delta": -0.0007968127490039847,
+          "exposed_training": 0.055776892430278883,
+          "valid_draws": 1000
+        },
+        "roc_auc": {
+          "ci95_delta": [
+            -0.045365106159632254,
+            -0.023706193407619685
+          ],
+          "control_training": 0.5526827018264113,
+          "delta": -0.03452675418839202,
+          "exposed_training": 0.5181559476380193,
+          "valid_draws": 1000
+        }
+      },
+      "n_commits": 2068,
+      "n_functions": 2732,
+      "n_groups": 1899,
+      "n_positive": 1255,
+      "n_positive_commits": 1014
+    },
+    "exposed_test": {
+      "function_budget": {
+        "10": 118,
+        "5": 59
+      },
+      "metrics": {
+        "positive_commits_top_10pct": {
+          "ci95_delta": [
+            -24.0,
+            -8.0
+          ],
+          "control_training": 54,
+          "delta": -15,
+          "exposed_training": 39,
+          "valid_draws": 1000
+        },
+        "positive_commits_top_5pct": {
+          "ci95_delta": [
+            -12.024999999999999,
+            2.0249999999999773
+          ],
+          "control_training": 28,
+          "delta": -4,
+          "exposed_training": 24,
+          "valid_draws": 1000
+        },
+        "positive_functions_top_10pct": {
+          "ci95_delta": [
+            -25.0,
+            -5.0
+          ],
+          "control_training": 60,
+          "delta": -15,
+          "exposed_training": 45,
+          "valid_draws": 1000
+        },
+        "positive_functions_top_5pct": {
+          "ci95_delta": [
+            -13.0,
+            2.0
+          ],
+          "control_training": 30,
+          "delta": -4,
+          "exposed_training": 26,
+          "valid_draws": 1000
+        },
+        "recall_top_10pct": {
+          "ci95_delta": [
+            -0.051560820761851686,
+            -0.009999500998004
+          ],
+          "control_training": 0.12295081967213115,
+          "delta": -0.03073770491803278,
+          "exposed_training": 0.09221311475409837,
+          "valid_draws": 1000
+        },
+        "recall_top_5pct": {
+          "ci95_delta": [
+            -0.026209116834506732,
+            0.004310577567587705
+          ],
+          "control_training": 0.06147540983606557,
+          "delta": -0.008196721311475412,
+          "exposed_training": 0.05327868852459016,
+          "valid_draws": 1000
+        },
+        "roc_auc": {
+          "ci95_delta": [
+            -0.10116096074818587,
+            -0.0681084478547891
+          ],
+          "control_training": 0.554806018768963,
+          "delta": -0.08400463344074133,
+          "exposed_training": 0.47080138532822163,
+          "valid_draws": 1000
+        }
+      },
+      "n_commits": 907,
+      "n_functions": 1185,
+      "n_groups": 907,
+      "n_positive": 488,
+      "n_positive_commits": 390
+    },
+    "unexposed_test": {
+      "function_budget": {
+        "10": 154,
+        "5": 77
+      },
+      "metrics": {
+        "positive_commits_top_10pct": {
+          "ci95_delta": [
+            -6.0,
+            13.0
+          ],
+          "control_training": 82,
+          "delta": 3,
+          "exposed_training": 85,
+          "valid_draws": 1000
+        },
+        "positive_commits_top_5pct": {
+          "ci95_delta": [
+            -5.0,
+            8.0
+          ],
+          "control_training": 40,
+          "delta": 2,
+          "exposed_training": 42,
+          "valid_draws": 1000
+        },
+        "positive_functions_top_10pct": {
+          "ci95_delta": [
+            -6.0,
+            13.0
+          ],
+          "control_training": 87,
+          "delta": 4,
+          "exposed_training": 91,
+          "valid_draws": 1000
+        },
+        "positive_functions_top_5pct": {
+          "ci95_delta": [
+            -6.0,
+            7.0
+          ],
+          "control_training": 42,
+          "delta": 1,
+          "exposed_training": 43,
+          "valid_draws": 1000
+        },
+        "recall_top_10pct": {
+          "ci95_delta": [
+            -0.007459093034128105,
+            0.01671072374449914
+          ],
+          "control_training": 0.11342894393741851,
+          "delta": 0.005215123859191664,
+          "exposed_training": 0.11864406779661017,
+          "valid_draws": 1000
+        },
+        "recall_top_5pct": {
+          "ci95_delta": [
+            -0.0077135807237902415,
+            0.009650764385931383
+          ],
+          "control_training": 0.054758800521512385,
+          "delta": 0.0013037809647979126,
+          "exposed_training": 0.0560625814863103,
+          "valid_draws": 1000
+        },
+        "roc_auc": {
+          "ci95_delta": [
+            -0.011347353347016195,
+            0.013925577721492055
+          ],
+          "control_training": 0.5464003944773176,
+          "delta": 0.0011082138200781966,
+          "exposed_training": 0.5475086082973958,
+          "valid_draws": 1000
+        }
+      },
+      "n_commits": 1161,
+      "n_functions": 1547,
+      "n_groups": 992,
+      "n_positive": 767,
+      "n_positive_commits": 624
+    }
+  },
+  "design_sha256": "3d26d76501dd4949fffa0fb14ad5b1bd9e6649e8883f101de054b0a3bc2806b5",
+  "evaluation_code_sha256": "9c0cda58df6d942ecd71bb30bc51653d90f596ab9bb7110bb1b962b1eb09548d",
+  "fit_meta_sha256": "a6b693a493b4a263634b6cc3a60e15277724260c0a5a28dc29f5483ecb74d975",
+  "model": "tfidf",
+  "numpy_version": "2.3.5",
+  "primary": "all_test.metrics.roc_auc.delta, exposed training minus control training",
+  "ranking": "Descending score, ascending SHA256('42/'+decimal ID), then numeric ID. Both arms review floor(N * budget/100) functions. Recall and ROC AUC are on the 0-1 scale.",
+  "raw_sha256": "d1d213e19bd8052620edb384fcb0dfffb2d3d61b011deff07caaf9c40669a6da",
+  "schema": 1,
+  "scope": "Subgroups are each reranked at their own budget. Counts are benchmark positives; distinct commits are not distinct vulnerabilities. Bootstrap resamples test groups within each reported cohort, conditional on these fitted models. One fit seed per report.",
+  "scores_sha256": "1ec8efe81a8150b7bcfa2d954c412901f5db967280f45fc22f9da03477214c70",
+  "training_seed": 42
+}

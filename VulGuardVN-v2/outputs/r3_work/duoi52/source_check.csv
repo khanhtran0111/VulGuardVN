@@ -1,0 +1,25 @@
+id,group,project,commit,label,tail_flag,missing_lf,close_only_lines_dataset,status,path,close_only_lines_source_pre,equal_pre,equal_pre_minus_close,equal_post,equal_post_minus_close,n_missing_vs_pre,n_extra_vs_pre,patch_adds_close,missing_all_in_added,missing_kinds
+24292,52:LF0_over0,qemu,a77fd4bb2988,1,1,0,0,found,block/io.c,2,False,True,False,False,2,0,3,True,}
+12780,52:LF0_over0,qemu,1606e4cf8a97,1,1,0,0,found,block/block-backend.c,2,False,True,False,False,2,0,1,True,}
+10520,52:LF0_over0,FFmpeg,d1f3e475f980,1,1,0,0,found,libavformat/tests/fifo_muxer.c,1,False,True,False,False,1,0,1,True,}
+4070,52:LF0_over1,FFmpeg,969267482de9,1,1,0,0,found,ffmpeg.c,8,False,True,False,False,8,0,1,True,}
+2358,52:LF0_over1,FFmpeg,0ecca7a49f8e,1,1,0,0,found,libavcodec/vqavideo.c,4,False,False,False,False,6,0,1,True,return -1; | }
+971,52:LF0_over1,qemu,d3c8c67469ee,1,1,0,0,found,block/commit.c,20,False,True,False,False,20,0,1,True,}
+24732,52:LF1_over0,FFmpeg,93c39db5f154,1,1,1,0,found,libavformat/aiffdec.c,2,False,True,False,False,2,0,1,True,}
+9172,52:LF1_over0,qemu,0f888bfaddfc,1,1,1,0,found,hw/char/spapr_vty.c,2,False,True,False,False,2,0,1,True,}
+4995,52:LF1_over0,FFmpeg,8eb76217d013,1,1,1,0,found,libavcodec/interplayvideo.c,3,False,True,False,False,3,0,3,True,}
+7670,52:LF1_over1,FFmpeg,221402c1c88b,1,1,1,0,found,libavcodec/pcx.c,18,False,False,False,False,22,0,1,True,return AVERROR_INVALIDDATA; | }
+11712,52:LF1_over1,FFmpeg,e048a9cab10f,1,1,1,0,found,libavcodec/pcm.c,17,False,True,False,False,17,0,1,True,}
+26388,52:LF1_over1,qemu,ba2ab2f2ca41,1,1,1,0,found,block/qcow2.c,15,False,False,False,False,27,0,1,True,"bdrv_close(bs); | error_propagate(errp, local_err); | goto out; | ret = bdrv_open(bs, filename, NULL, | }"
+20600,ctrl:tail_flag,FFmpeg,6fd00e9dd94a,1,1,0,0,found,libavcodec/aacdec.c,2,False,False,False,False,4,0,1,True,"av_log(avctx, AV_LOG_ERROR, overread_err); | return -1; | }"
+6674,ctrl:tail_flag,qemu,2e63eb2becc2,1,1,1,0,found,hw/xen/xen_pt.c,1,False,False,False,False,1,1,0,False,}
+15388,ctrl:tail_flag,qemu,3c94193e0bbd,1,1,1,0,found,tcg/optimize.c,41,False,False,False,False,110,0,2,True,"CASE_OP_32_64(sub): | CASE_OP_32_64(xor): | args += 3; | break; | continue; | default: | gen_args += 2; | gen_opc_buf[op_index] = op_to_movi(op); | if (temps_are_copies(args[1], args[2])) { | switch ("
+25828,ctrl:missing_lf_only,FFmpeg,77d98898211e,1,0,1,6,found,libavcodec/pixlet.c,6,False,False,False,False,4,0,0,True,return AVERROR_INVALIDDATA;
+16293,ctrl:missing_lf_only,qemu,7c4228b4771a,1,0,1,3,found,hw/misc/vfio.c,3,True,False,False,False,0,0,0,True,
+3956,ctrl:missing_lf_only,FFmpeg,e8c4df40e399,1,0,1,7,found,libavformat/movenc.c,7,True,False,False,False,0,0,0,True,
+25669,ctrl:other_pos,qemu,f53f4da9c689,1,0,0,1,found,block.c,1,True,False,False,False,0,0,1,True,
+14031,ctrl:other_pos,qemu,d861b05ea30e,1,0,0,2,found,vl.c,2,True,False,False,False,0,0,3,True,
+19782,ctrl:other_pos,FFmpeg,6e42e6c4b410,1,0,0,6,found,libswscale/rgb2rgb_template.c,6,True,False,False,False,0,0,64,True,
+10190,ctrl:neg,qemu,6c5b5645ae0b,0,0,0,5,found,linux-user/syscall.c,5,True,False,False,False,0,0,57,True,
+11840,ctrl:neg,qemu,130257dc4435,0,0,0,2,found,qemu-char.c,1,False,False,False,False,1,7,0,False,"return qemu_chr_open_win_path(serial->device, errp);"
+18648,ctrl:neg,FFmpeg,c1f2c4c3b492,0,0,0,4,found,libavcodec/vmdav.c,4,True,False,False,False,0,0,0,True,

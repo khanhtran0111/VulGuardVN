@@ -1,0 +1,4 @@
+ORIGINAL split, all test           n= 2710 pos= 1235 prev=0.456 AUC=0.688 AP=0.639 top5%=111/135 (prec 0.82) top10%=203/271 (prec 0.75)
+ORIGINAL, covered (commit in train) n= 1808 pos=  731 prev=0.404 AUC=0.756 AP=0.677 top5%=81/90 (prec 0.90) top10%=144/180 (prec 0.80)
+ORIGINAL, uncovered                n=  902 pos=  504 prev=0.559 AUC=0.520 AP=0.583 top5%=27/45 (prec 0.60) top10%=59/90 (prec 0.66)
+GROUPED split 1, test              n= 2714 pos= 1288 prev=0.475 AUC=0.533 AP=0.514 top5%=78/135 (prec 0.58) top10%=151/271 (prec 0.56)

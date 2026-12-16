@@ -1,0 +1,32 @@
+{
+  "design_sha256": "25d1aaf55fc9d99fade4e714e312e5a4c4c741b19da2f6b38d1017cb983742ec",
+  "features": [
+    "terminal_lf",
+    "n_lf",
+    "n_cr",
+    "n_tab",
+    "n_space",
+    "n_blank_lines",
+    "initial_whitespace",
+    "trailing_whitespace",
+    "n_nonspace_runs"
+  ],
+  "metrics": {
+    "positive_commits_top_10pct": 211,
+    "positive_commits_top_5pct": 128,
+    "positive_functions_top_10pct": 223,
+    "positive_functions_top_5pct": 136,
+    "recall_top_10pct": 0.17768924302788844,
+    "recall_top_5pct": 0.10836653386454183,
+    "roc_auc": 0.5708915185567817
+  },
+  "numpy": "2.3.5",
+  "overlap_high146": 102,
+  "positives_in_top146": 146,
+  "raw_sha256": "0a3b2d561dc6280e53795886ede727d0045c016d083905ba3e9ce384a7eab246",
+  "scope": "Post-hoc descriptive layout baseline. Some covariates also measure snippet length. Measures label predictability; does not identify what UniXcoder learned.",
+  "sklearn": "1.8.0",
+  "test_n": 2732,
+  "train_n": 11292,
+  "transforms": "log1p counts; training-control-only standardization; binary terminal LF unlogged"
+}

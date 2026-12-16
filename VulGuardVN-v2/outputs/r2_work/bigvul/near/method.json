@@ -1,0 +1,8 @@
+{
+  "sha256_records": "aa5f4fd783eb071cbe73fb6a2dfd3d39bed8eb3472548a074dc450a0d14479b6",
+  "sha256_near": "3a075da7c00ec65d99aadabfd4d2920828cd8ece4d20ced3c9176bc6638229db",
+  "rule_code_sha256": "6335858e718212fe0c13fd5c4357190c87849833e848e6acf09dcd893e7069c8",
+  "n_rows": 188636,
+  "n_components": 177346,
+  "method": "Devign lexical v1: whitespace-insensitive exact or C-token 5-shingle Jaccard >= 0.85; connected components across all projects. No labels used. This rule may miss semantically similar code."
+}

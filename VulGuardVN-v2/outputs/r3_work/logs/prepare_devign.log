@@ -1,0 +1,39 @@
+Verified pretrained weights e28385bb916434983692dfdd57f5c78c64f92d4a26614965d1e9d150b4a37145
+{
+  "changes": {
+    "lf": {
+      "text_changed": 181,
+      "positive_changed": 181
+    }
+  },
+  "protected_fragments": {},
+  "check_ids": {
+    "lf": [
+      25828,
+      16293,
+      7670,
+      3956,
+      11113,
+      24732,
+      17101,
+      11988,
+      5845,
+      23186
+    ],
+    "unchanged": [
+      10190,
+      11840,
+      18648,
+      2913,
+      22436,
+      12672,
+      20908,
+      25669,
+      14031,
+      19782
+    ]
+  }
+}
+CPU checks passed. 10 fits. Lock d:\Code\UET\VulGuardVN\VulGuardVN-v2\outputs\r3_work\locks\devign.lock.json
+SHA256 d09ac8bbffa98d1a3a7c7071d7eaf05b2bdaa3c801d8d5ca8bad31aeb333fa68
+Archive the exact lock externally before any new fits. No GPU work has started.

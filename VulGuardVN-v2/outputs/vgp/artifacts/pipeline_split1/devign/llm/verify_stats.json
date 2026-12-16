@@ -1,0 +1,26 @@
+{
+  "neutral": {
+    "functions": 644,
+    "fallback_rate": 0.03571428571428571,
+    "reasons": {
+      "no_hypothesis": 556,
+      "verified": 42,
+      "llm_not_vulnerable": 17,
+      "joern_error": 16,
+      "pass1_invalid": 7,
+      "cpg_rejected": 6
+    }
+  },
+  "refute": {
+    "functions": 6442,
+    "fallback_rate": 0.049518782986650106,
+    "reasons": {
+      "no_guard_claimed": 3051,
+      "guard_confirmed": 1259,
+      "guard_rejected": 1257,
+      "no_hypothesis": 556,
+      "joern_error": 312,
+      "pass1_invalid": 7
+    }
+  }
+}

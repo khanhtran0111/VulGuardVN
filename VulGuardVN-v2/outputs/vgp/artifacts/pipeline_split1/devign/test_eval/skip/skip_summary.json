@@ -1,0 +1,108 @@
+{
+  "alpha": 0.01,
+  "delta": 0.05,
+  "ci_test": 0.95,
+  "score": "s",
+  "rule": "skip iff score is strictly below threshold",
+  "cal_unit": "group-min",
+  "cal_rows": 2170,
+  "cal_positive_functions": 1025,
+  "cal_positive_groups": 539,
+  "cal_units": 539,
+  "repeated_unit_scores": 0,
+  "min_units_for_rank_one": 299,
+  "bootstrap_seed": 2026,
+  "bootstrap_repetitions": 2000,
+  "input_sha256": {
+    "cal": "344d1ed0e49cc1f873d37370c2e45fdb567abca22ffaf4693ab86762b610b9f6",
+    "test": "25433ccd50df9ed94f69e9e15b32f8b0d61435785a1385e3192edb5da8d2a8e3"
+  },
+  "script_sha256": "167034dcb7b1cf01a3cde33b6b53240b1a97be070a01adf9fbd4aad960a194d3",
+  "policies": {
+    "marginal": {
+      "rank": 5,
+      "threshold": -2.050843960759688,
+      "status": "enabled",
+      "marginal_risk_bound": 0.009259259259259259,
+      "calibration_exceedance_bound": 0.37379184949911526,
+      "test": {
+        "coverage": {
+          "count": 15,
+          "denominator": 2714,
+          "groups": 1077,
+          "rate": 0.00552689756816507,
+          "interval": [
+            0.001762676674524348,
+            0.010974312842665394
+          ],
+          "interval_method": "percentile cluster bootstrap (approximate)"
+        },
+        "miss_among_positive_functions": {
+          "count": 4,
+          "denominator": 1288,
+          "groups": 669,
+          "rate": 0.003105590062111801,
+          "interval": [
+            0.0,
+            0.006705924379911902
+          ],
+          "interval_method": "percentile cluster bootstrap (approximate)"
+        },
+        "any_miss_among_positive_groups": {
+          "count": 3,
+          "denominator": 669,
+          "groups": 669,
+          "rate": 0.004484304932735426,
+          "interval": [
+            0.0015262155158614291,
+            0.01310049734743848
+          ],
+          "interval_method": "Wilson (approximate, independent units)"
+        }
+      }
+    },
+    "high_confidence": {
+      "rank": 2,
+      "threshold": -2.4106841642615957,
+      "status": "enabled",
+      "marginal_risk_bound": 0.003703703703703704,
+      "calibration_exceedance_bound": 0.02861247144120203,
+      "test": {
+        "coverage": {
+          "count": 11,
+          "denominator": 2714,
+          "groups": 1077,
+          "rate": 0.0040530582166543845,
+          "interval": [
+            0.0008092506516101247,
+            0.008580777588193238
+          ],
+          "interval_method": "percentile cluster bootstrap (approximate)"
+        },
+        "miss_among_positive_functions": {
+          "count": 3,
+          "denominator": 1288,
+          "groups": 669,
+          "rate": 0.002329192546583851,
+          "interval": [
+            0.0,
+            0.005641240158603699
+          ],
+          "interval_method": "percentile cluster bootstrap (approximate)"
+        },
+        "any_miss_among_positive_groups": {
+          "count": 2,
+          "denominator": 669,
+          "groups": 669,
+          "rate": 0.0029895366218236174,
+          "interval": [
+            0.0008202219710597902,
+            0.01083402245442202
+          ],
+          "interval_method": "Wilson (approximate, independent units)"
+        }
+      }
+    }
+  },
+  "test_rows": 2714
+}

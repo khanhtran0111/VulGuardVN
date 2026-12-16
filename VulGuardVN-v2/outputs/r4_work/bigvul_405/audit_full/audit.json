@@ -1,0 +1,36 @@
+{
+  "design_sha256": "75f49855171542dd57aca4bbd340388cf9644a2e25898b924b7b5b7ec30e20b6",
+  "expected_records_sha256": "aa5f4fd783eb071cbe73fb6a2dfd3d39bed8eb3472548a074dc450a0d14479b6",
+  "expected_roles_sha256": "89dda315226df5ba6aa828eb70978ec76c7d8fa26c197d168c2eeeab02b3781f",
+  "locked_raw_test": {
+    "rows": 20643,
+    "positive": 920,
+    "commits": 405
+  },
+  "locked_eligible_test": {
+    "rows": 20643,
+    "positive": 920,
+    "commits": 405
+  },
+  "anchor_commits": 405,
+  "anchors": 20271,
+  "n3_n4_id_sha256": "f45c1cbbc3f170e7ee94ca987ad4f4d051cc4324dd06c9cacfd2bebe206918fa",
+  "anchor_positive": 864,
+  "reserved": 372,
+  "matched_donors": 246,
+  "records_check": "HASH_AND_GROUPS_MATCH",
+  "roles_check": "ORIGINAL_HASH_AND_MEMBERSHIP_MATCH",
+  "replay_check": "EXACT_TEST_IDS_AND_COMMIT_KEYS",
+  "score_ids": "EXACT_ANCHOR_SET",
+  "scope": "Membership audit only. The historical sampling procedure is not identified by this check.",
+  "scores_sha256": "922682ad81469a97ce3a76f903421f1e6e4488f90de94b81f3629bae249a5943",
+  "source_rows": 188636,
+  "source_commits": 4058,
+  "train_pool": 167993,
+  "raw_test_rows": 20643,
+  "raw_test_positive": 920,
+  "excluded_before_reservation": 0,
+  "replay_sha256": "89dda315226df5ba6aa828eb70978ec76c7d8fa26c197d168c2eeeab02b3781f",
+  "replay_identical_bytes_to_original": true,
+  "test_commits_csv_sha256": "fbd01625d92367dd6263da42f4ab544a2b6ea1cdb934685a1bf020a51a8c51fd"
+}

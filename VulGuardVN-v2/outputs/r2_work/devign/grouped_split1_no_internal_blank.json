@@ -1,0 +1,200 @@
+{
+  "after_exclusion": {
+    "budgets": {
+      "10": {
+        "expected_positive_random": 120.83244882486733,
+        "k": 263,
+        "models": {
+          "b7": {
+            "found": 160,
+            "marked_positive_found": 0,
+            "precision": 0.6083650190114068,
+            "recall": 0.132013201320132
+          },
+          "pf": {
+            "found": 153,
+            "marked_positive_found": 0,
+            "precision": 0.5817490494296578,
+            "recall": 0.12623762376237624
+          },
+          "tfidf": {
+            "found": 141,
+            "marked_positive_found": 0,
+            "precision": 0.5361216730038023,
+            "recall": 0.11633663366336634
+          }
+        },
+        "pf_minus_comparator_recall_pp": {
+          "b7": {
+            "ci95": [
+              -1.105031200880966,
+              0.07041480509524865
+            ],
+            "point": -0.5775577557755776,
+            "valid_draws": 1000
+          },
+          "tfidf": {
+            "ci95": [
+              -0.9067272752586069,
+              2.991868242624151
+            ],
+            "point": 0.9900990099009901,
+            "valid_draws": 1000
+          }
+        }
+      },
+      "5": {
+        "expected_positive_random": 60.18650492797574,
+        "k": 131,
+        "models": {
+          "b7": {
+            "found": 82,
+            "marked_positive_found": 0,
+            "precision": 0.6259541984732825,
+            "recall": 0.06765676567656766
+          },
+          "pf": {
+            "found": 78,
+            "marked_positive_found": 0,
+            "precision": 0.5954198473282443,
+            "recall": 0.06435643564356436
+          },
+          "tfidf": {
+            "found": 71,
+            "marked_positive_found": 0,
+            "precision": 0.5419847328244275,
+            "recall": 0.05858085808580858
+          }
+        },
+        "pf_minus_comparator_recall_pp": {
+          "b7": {
+            "ci95": [
+              -0.6306448468306002,
+              0.18538272381230395
+            ],
+            "point": -0.33003300330033003,
+            "valid_draws": 1000
+          },
+          "tfidf": {
+            "ci95": [
+              -1.0287438892413323,
+              2.198200654307525
+            ],
+            "point": 0.5775577557755776,
+            "valid_draws": 1000
+          }
+        }
+      }
+    },
+    "n": 2638,
+    "n_groups": 1044,
+    "n_marked": 0,
+    "n_marked_positive": 0,
+    "n_positive": 1212
+  },
+  "bootstrap": "1000 paired draws with replacement of represented archived groups, seed 42; re-rank each draw; percentile CI conditional on fitted scores",
+  "budget": "floor(percent * current cohort size / 100), rerank after excluding rows",
+  "definitions": {
+    "missing_terminal_lf": "Original string does not end in LF",
+    "no_internal_blank": "No adjacent LF characters after v2.common.normalize_code"
+  },
+  "excluded_if_true": "no_internal_blank",
+  "full": {
+    "budgets": {
+      "10": {
+        "expected_positive_random": 128.61016949152543,
+        "k": 271,
+        "models": {
+          "b7": {
+            "found": 197,
+            "marked_positive_found": 76,
+            "precision": 0.7269372693726938,
+            "recall": 0.1529503105590062
+          },
+          "pf": {
+            "found": 194,
+            "marked_positive_found": 76,
+            "precision": 0.7158671586715867,
+            "recall": 0.15062111801242237
+          },
+          "tfidf": {
+            "found": 151,
+            "marked_positive_found": 12,
+            "precision": 0.5571955719557196,
+            "recall": 0.1172360248447205
+          }
+        },
+        "pf_minus_comparator_recall_pp": {
+          "b7": {
+            "ci95": [
+              -0.7138045784990786,
+              0.3442340791738385
+            ],
+            "point": -0.2329192546583851,
+            "valid_draws": 1000
+          },
+          "tfidf": {
+            "ci95": [
+              1.4490147012824532,
+              5.63804022320771
+            ],
+            "point": 3.3385093167701863,
+            "valid_draws": 1000
+          }
+        }
+      },
+      "5": {
+        "expected_positive_random": 64.0677966101695,
+        "k": 135,
+        "models": {
+          "b7": {
+            "found": 113,
+            "marked_positive_found": 76,
+            "precision": 0.837037037037037,
+            "recall": 0.08773291925465838
+          },
+          "pf": {
+            "found": 114,
+            "marked_positive_found": 76,
+            "precision": 0.8444444444444444,
+            "recall": 0.08850931677018634
+          },
+          "tfidf": {
+            "found": 78,
+            "marked_positive_found": 8,
+            "precision": 0.5777777777777777,
+            "recall": 0.06055900621118013
+          }
+        },
+        "pf_minus_comparator_recall_pp": {
+          "b7": {
+            "ci95": [
+              -0.3584794981432469,
+              0.2220991327991372
+            ],
+            "point": 0.07763975155279502,
+            "valid_draws": 1000
+          },
+          "tfidf": {
+            "ci95": [
+              1.2438268454967867,
+              4.7534699020215605
+            ],
+            "point": 2.7950310559006213,
+            "valid_draws": 1000
+          }
+        }
+      }
+    },
+    "n": 2714,
+    "n_groups": 1077,
+    "n_marked": 76,
+    "n_marked_positive": 76,
+    "n_positive": 1288
+  },
+  "function_json_sha256": "0a3b2d561dc6280e53795886ede727d0045c016d083905ba3e9ce384a7eab246",
+  "ranked_csv_sha256": "9dc54f19e11725c12acba4f0c7a76eedbe820942adf4ce281a4c74109aaeefd9",
+  "scope": "Retrospective restriction of the test population with fixed scores, not a retraining intervention.",
+  "split": 1,
+  "tie": "descending score, then SHA256 of 42/<original string ID>, then ID"
+}

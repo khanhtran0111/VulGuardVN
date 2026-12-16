@@ -1,0 +1,89 @@
+{
+  "schema": "VulGuardVN grouped Devign confirmation v1",
+  "created_utc": "2026-12-10T12:34:05.403535+00:00",
+  "protocol_sha256": "297d3ee1db9aff7f1ced0846aca6ced994c170e36e9d4b3ebf5f6e6a233eab61",
+  "kit_index_sha256": "bad31f1546da3ce905d072b4a32d3d2e75746b876d2c2aed80dd1bbb054169e7",
+  "design": {
+    "study": "VulGuardVN: incremental value of the frozen prefilter on Devign grouped split 2",
+    "scope": "One within-Devign confirmation after exploratory split 1. Do not pool the splits as independent studies.",
+    "dataset": "devign",
+    "manifest": {
+      "split_mode": "grouped",
+      "split_seed": 2,
+      "twin_tau": 0.85,
+      "twin_use_commit": true,
+      "role_fractions": {
+        "train_fit": 0.5,
+        "train_dev": 0.08,
+        "cal": 0.08,
+        "fit": 0.1,
+        "guard": 0.14,
+        "test": 0.1
+      }
+    },
+    "source": {
+      "pipeline_notebook_git_commit": "58b42cfb85a651648a117e651ed4f28407697910",
+      "v2_git_commit": "da7078e86cc4840e980dcb40473b05d26a561ef9",
+      "reference_raw_devign_sha256": "0a3b2d561dc6280e53795886ede727d0045c016d083905ba3e9ce384a7eab246"
+    },
+    "models": {
+      "pf": "Original rep 1, five prefilter seeds 10 through 14. Beta-calibrated p_hat_beta for ranking and loss.",
+      "b7": "Standalone fine-tuned UniXcoder. Use native five-fold logits for ranking; fit supplemental Platt sigmoid on split-2 out-of-fold train_dev logits for cost decisions only.",
+      "tfidf": "Notebook TF-IDF plus logistic regression fit on train_fit. Platt calibration and optional F1 threshold on train_dev only."
+    },
+    "compute": "One set of five native fine-tuning folds shared by B7 and PF, split-2 training only. Reuse aligned data, pretrained embeddings and twin groups. No new LLM, Joern or routing evaluations.",
+    "primary": {
+      "metric": "recall_top_10pct",
+      "contrast": "pf_minus_b7",
+      "unit": "test function in Main",
+      "decision": "Claim higher PF Recall@10% on this split only when the lower endpoint of its two-sided 95% interval is strictly positive. If the upper endpoint is negative the contrast favors B7. An interval including zero gives no superiority conclusion.",
+      "equivalence": "No equivalence or non-inferiority margin and no equivalence claim."
+    },
+    "ranking": {
+      "budget_pct": [
+        5,
+        10
+      ],
+      "reviewed": "floor(N * budget_pct / 100)",
+      "tie_break": "Descending score, ascending SHA256(42/id), then lexical ID; identical tie ordering for every model.",
+      "recall_denominator": "All positive test functions in Main, once each.",
+      "descriptive": [
+        "Recall@5%",
+        "precision and positive counts at both budgets",
+        "within-budget overlap of positive IDs",
+        "PF versus TF-IDF and uniform random expected",
+        "average precision",
+        "ROC-AUC"
+      ]
+    },
+    "uncertainty": {
+      "bootstrap": "paired percentile cluster bootstrap of locked groups; function-weighted metrics; rerank and recompute floor budget in each draw",
+      "draws": 1000,
+      "seed": 42,
+      "percentiles": [
+        2.5,
+        97.5
+      ],
+      "undefined": "Apply the frozen rank.py rule for missing or degenerate intervals. Record unavailable, do not replace the calculation or select another primary outcome."
+    },
+    "cost": {
+      "primary_fn_to_fp": 5,
+      "sensitivity_fn_to_fp": 1,
+      "threshold": "p >= 1/(1+r)",
+      "loss": "(r*FN+FP)/N",
+      "reference": "flag every function",
+      "report": [
+        "flag rate",
+        "TP",
+        "FP",
+        "FN",
+        "TN",
+        "MCC",
+        "F1",
+        "loss/function"
+      ]
+    },
+    "next_step": "Record the result for each split separately, same configuration and cohort for all methods within a split. Decide whether to extend to another dataset after this analysis."
+  },
+  "lock_sha256": "543af57871b73a1a74949fa13f4607ab898594c494245f61ff09e59f956a5cf3"
+}

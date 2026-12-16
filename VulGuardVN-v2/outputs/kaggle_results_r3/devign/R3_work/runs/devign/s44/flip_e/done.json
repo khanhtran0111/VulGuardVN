@@ -1,0 +1,15 @@
+{
+  "checkpoint_meta_sha256": null,
+  "end_utc": "2026-12-14T00:38:33+00:00",
+  "identity": {
+    "dataset": "devign",
+    "job": "flip_e",
+    "lock_sha256": "d09ac8bbffa98d1a3a7c7071d7eaf05b2bdaa3c801d8d5ca8bad31aeb333fa68",
+    "seed": 44
+  },
+  "request_sha256": "c66f1495f07a74b5d6baf0ce31e912754a46fa5ec7c8dbb47dfbb8baf3800b9f",
+  "resumed_checkpoint": false,
+  "scores_sha256": "c84cb894fd6e19e06c17dd64c996010144b016739ed66287b01b430c69388427",
+  "seconds_this_attempt": 3183.8578819880004,
+  "start_utc": "2026-12-13T23:45:29+00:00"
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "created_utc": "2026-12-12T02:41:14.743301+00:00",
+  "design_sha256": "75f49855171542dd57aca4bbd340388cf9644a2e25898b924b7b5b7ec30e20b6",
+  "code_sha256": {
+    "bigvul/design.py": "6ebc4473f7a576f2a6adbc249f54115ca0c25ec8d2a055ce138a7e82b655464d",
+    "bigvul/score_cpu.py": "17918a6f5d500a1382f46894c4ccbebed7ac96a4b604b13c23a45c7cf572fc54",
+    "base/fit.py": "35d1ec41dfd4268544e200cebf44bcd1229ad54ff7803afe49148d5f2a15ac16",
+    "base/evaluate.py": "9c0cda58df6d942ecd71bb30bc51653d90f596ab9bb7110bb1b962b1eb09548d",
+    "bigvul/protocol.json": "2d6583a3c5ad648a7a1a60bb0fb728b71e3b892173e42f4fdbc730ec63f94432"
+  },
+  "protocol": {
+    "seed": 42,
+    "core_cap": 12000,
+    "donor_cap": 800,
+    "bootstrap_draws": 1000,
+    "bootstrap_seed": 42,
+    "model": "TF-IDF + LR",
+    "ci": "paired cluster percentile 95%"
+  }
+}

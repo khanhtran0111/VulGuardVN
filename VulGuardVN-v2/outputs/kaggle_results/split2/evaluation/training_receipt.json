@@ -1,0 +1,79 @@
+{
+  "protocol_sha256": "5a0d7c33b9ddb46576d0eedd712c2c9c33e5dcb5baaebea3d12a8cd06d87995b",
+  "prior_manifest_sha256": "db30894b821c3a5641cb2b7a993a2ac35f291d5b39958a946835526a8edb9b53",
+  "model_revision": "5f0dc256eb0904af496d427451da5d7f90261676",
+  "manifest_sha256": "8ed82fa0c10d442d5ffc748bcdce98da3be2393e051543f98f41ba4041e65d33",
+  "sessions": [
+    {
+      "started_utc": "2026-12-11T02:06:43+00:00",
+      "stages": [
+        {
+          "stage": "features",
+          "allocated_gpus": 2,
+          "status": "complete",
+          "started_utc": "2026-12-11T02:06:43+00:00",
+          "wall_seconds": 41.846970484999986,
+          "allocated_gpu_hours": 0.023248316936111103
+        },
+        {
+          "stage": "finetune",
+          "allocated_gpus": 2,
+          "status": "complete",
+          "started_utc": "2026-12-11T02:07:25+00:00",
+          "wall_seconds": 1715.8665125830003,
+          "allocated_gpu_hours": 0.9532591736572223
+        },
+        {
+          "stage": "prefilter",
+          "allocated_gpus": 2,
+          "status": "complete",
+          "started_utc": "2026-12-11T02:36:01+00:00",
+          "wall_seconds": 57.06032656099978,
+          "allocated_gpu_hours": 0.031700181422777654
+        },
+        {
+          "stage": "scores",
+          "allocated_gpus": 2,
+          "status": "complete",
+          "started_utc": "2026-12-11T02:36:58+00:00",
+          "wall_seconds": 0.9797465880001255,
+          "allocated_gpu_hours": 0.0005443036600000697
+        }
+      ],
+      "devices": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2",
+        "numpy": "2.1.3",
+        "pandas": "2.3.3",
+        "scikit-learn": "1.6.1",
+        "pyarrow": "23.0.1"
+      },
+      "ended_utc": "2026-12-11T02:36:59+00:00"
+    }
+  ],
+  "outputs_sha256": {
+    "records.parquet": "1b73c0d0f6fdba0fca2838318275024628625030ba0964427a53b1fc9fbe111e",
+    "prefilter/prefilter_scores.parquet": "a04536ec2f2a1f2284ffba332e2d8186a0ee54402ed9f888f236fc9c4eaf0c29",
+    "prefilter/operating_points.json": "06af8f3c217d3f83c348f314fd6147820acc40dd182d52cefd4bd77dea3c3405",
+    "features/ids.parquet": "45fd29f465b1b655245b9762cbe78dc1ecc3ce0be901f4c8e6af8cb7e4804d4d",
+    "features/finetune_logit.npy": "8404505a4f6b3f2b6ddab98e30145e411165a7d235260aa0b847b6bc15b9e775",
+    "baselines/b7_unixcoder_ft.parquet": "bb5c3365dcfba89209ea8f90f030150ae2df24f5ae73c7f0f31af6bcea62bed7",
+    "baselines/b7_summary.json": "e3cff33b821cac9433741ce876ea9dbca7ca0e4d58169065d13727a70d416a07",
+    "prefilter/calibrators.json": "7d6117d317f673421252f2eba0cb9e36072ac1a2e83d8b333fa91211d9d366da"
+  },
+  "gpu_accounting": "Wall seconds times allocated visible GPUs for recorded stages, divided by 3600. Reservation estimate, not utilization. Setup, downloads and CPU evaluation excluded.",
+  "shared_sha256": {
+    "base_records.parquet": "79967aa4558e60160186cab11882963bf5525e0333f57a241b59f98f355f4158",
+    "twin_groups.parquet": "a34c7c320a9b43aa916dd2996df4a35b8b6d6ad092d87a5b5b7e24bccc6c6191",
+    "unixcoder.npy": "a1dd13bcfb26070ebef6fe97f5070ec73c9c19e2fe892df6d8c34e24960c6098",
+    "unixcoder_ids.parquet": "1090f53b00f9fcd559a8be1ae6ff40cb73e84cf4ed7d7a4c4483a4acc6c0f6c9",
+    "unixcoder_config.json": "630a7db56e6a249eb03ca2388c4c3009c3896ee41b2e0ce10aa5cd0daa94cfbe",
+    "data_card.json": "564b7ef2555c9fe66abb2e4a591f31c7e310a1a278c88776384ee7976e18f89b",
+    "twin_audit.json": "fd960fd407831ea2c1cf698db9e9271cf806f0891d864220e4ee40563c9b96d3"
+  },
+  "status": "complete"
+}

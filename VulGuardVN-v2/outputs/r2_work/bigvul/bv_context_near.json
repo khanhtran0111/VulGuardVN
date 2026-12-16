@@ -1,0 +1,30 @@
+{
+  "input_sha256": "aa5f4fd783eb071cbe73fb6a2dfd3d39bed8eb3472548a074dc450a0d14479b6",
+  "n_rows": 188636,
+  "near_group": {
+    "eligible_anchors_by_label_0_1": [
+      17577,
+      2884
+    ],
+    "groups": 177346,
+    "mixed_groups": 1952,
+    "p_sibling_positive_given_anchor_0_1": [
+      0.11407386555022667,
+      0.30475855243539013
+    ]
+  },
+  "near_map_sha256": "3a075da7c00ec65d99aadabfd4d2920828cd8ece4d20ced3c9176bc6638229db",
+  "project_commit": {
+    "eligible_anchors_by_label_0_1": [
+      177697,
+      10693
+    ],
+    "groups": 4058,
+    "mixed_groups": 3484,
+    "p_sibling_positive_given_anchor_0_1": [
+      0.04947359668963599,
+      0.1778444112074966
+    ]
+  },
+  "weights": "Choose a uniform function among eligible anchors of given label and then a distinct uniform sibling in its group; excludes singleton groups. All original supplied rows, before trial clone filtering."
+}

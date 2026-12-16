@@ -1,0 +1,40 @@
+{
+  "functions": 93,
+  "calls": 178,
+  "statuses": {
+    "ok": 178
+  },
+  "valid_json_rate": 1.0,
+  "pass1_with_hypothesis": 0.9139784946236559,
+  "gpu_seconds_per_function": 10.636881500162104,
+  "gpu_hours": 0.27478610542085435,
+  "prompt_tokens_mean": 922.6910112359551,
+  "completion_tokens_mean": 122.08988764044943,
+  "server": {
+    "model_path": "/tmp/vgp_cache/gguf/Qwen3.5-35B-A3B-Q4_K_M.gguf",
+    "n_ctx_slot": 12288,
+    "total_slots": 4,
+    "build_info": "b1-6657ded",
+    "chat_template_sha256": "e60df41481b6ad20571cda7e2e1290cfee25670f1b50973f74576c9354c66336"
+  },
+  "verify": {
+    "neutral": {
+      "functions": 55,
+      "fallback_rate": 0.0,
+      "reasons": {
+        "verified": 46,
+        "no_hypothesis": 8,
+        "llm_not_vulnerable": 1
+      }
+    },
+    "refute": {
+      "functions": 46,
+      "fallback_rate": 0.043478260869565216,
+      "reasons": {
+        "no_guard_claimed": 36,
+        "no_hypothesis": 8,
+        "joern_error": 2
+      }
+    }
+  }
+}

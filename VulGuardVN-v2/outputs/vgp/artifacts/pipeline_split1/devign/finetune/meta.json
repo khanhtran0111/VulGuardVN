@@ -1,0 +1,20 @@
+{
+  "folds": 5,
+  "cfg": {
+    "folds": 5,
+    "epochs": 2,
+    "max_len": 512,
+    "batch_size": 16,
+    "grad_accum": 2,
+    "length_bucketing": true,
+    "lr": 2e-05,
+    "lr_schedule": "constant",
+    "warmup_ratio": 0.06,
+    "weight_decay": 0.01,
+    "max_neg": 30000,
+    "pos_weight_cap": 20.0,
+    "seed": 42,
+    "save_models": true
+  },
+  "n_train": 15711
+}

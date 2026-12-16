@@ -1,0 +1,27 @@
+{
+  "D": {
+    "point": 0.0077601689490715,
+    "valid_draws": 10000,
+    "ci95": [
+      -0.03854627947463429,
+      0.06334259652443436
+    ]
+  },
+  "delta_raw": {
+    "point": -0.004560711514137394,
+    "valid_draws": 10000,
+    "ci95": [
+      -0.01410766123788256,
+      0.004206216299570579
+    ]
+  },
+  "delta_cx": {
+    "point": 0.010058680138044451,
+    "valid_draws": 10000,
+    "ci95": [
+      -0.005883127203529766,
+      0.023933561308435592
+    ]
+  }
+}
+N3/N4 point checks passed. Output: d:\Code\UET\VulGuardVN\VulGuardVN-v2\outputs\r3_work\bo_sung\bigvul_doi_chieu.json

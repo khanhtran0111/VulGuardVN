@@ -1,0 +1,51 @@
+{
+  "config": {
+    "batch_size": 8,
+    "dropout": 0.1,
+    "epochs": 2,
+    "grad_accum": 4,
+    "grad_checkpointing": true,
+    "grad_clip": 1.0,
+    "lr": 2e-05,
+    "max_len": 512,
+    "pooling": "masked_mean",
+    "pos_weight_cap": 20,
+    "precision": "fp32",
+    "schedule": "constant",
+    "shuffle": "paired slot permutation",
+    "validation_selection": false,
+    "weight_decay": 0.01
+  },
+  "design_sha256": "75f49855171542dd57aca4bbd340388cf9644a2e25898b924b7b5b7ec30e20b6",
+  "fit_sha256": "35d1ec41dfd4268544e200cebf44bcd1229ad54ff7803afe49148d5f2a15ac16",
+  "model": "unixcoder",
+  "model_source": {
+    "repo": "microsoft/unixcoder-base-nine",
+    "revision": "5f0dc256eb0904af496d427451da5d7f90261676",
+    "weights_sha256": "e28385bb916434983692dfdd57f5c78c64f92d4a26614965d1e9d150b4a37145"
+  },
+  "python": "3.13.16",
+  "records_sha256": "aa5f4fd783eb071cbe73fb6a2dfd3d39bed8eb3472548a074dc450a0d14479b6",
+  "runner_sha256": "5f4de2e9cd87ab5dd47fdd3ed384fb88f25c87f877a16f895a86219edba41d9e",
+  "seed": 42,
+  "smoke": 0,
+  "variant": {
+    "donor_labels_after": {
+      "0": 34,
+      "1": 212
+    },
+    "flipped_training_labels": 492,
+    "representation": "' '.join(code.split()) for train and test",
+    "train_class_counts_each_arm": {
+      "0": 11293,
+      "1": 953
+    },
+    "variant": "cx_dao"
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "tokenizers": "0.23.3",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  }
+}

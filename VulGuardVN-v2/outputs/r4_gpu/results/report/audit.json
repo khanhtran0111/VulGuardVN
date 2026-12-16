@@ -1,0 +1,114 @@
+{
+  "draws": 2000,
+  "lock_sha256": "8c059cb6a16ab7200905f2c0f1081a19180fa79ddb412f97e9ad692e6985c18c",
+  "note": "Conditional test cluster uncertainty only. Other than one primary contrast, all are secondary.",
+  "numpy": "2.1.3",
+  "receipts": [
+    {
+      "accuracy": [
+        0.585285505124451,
+        0.6427525622254758,
+        0.6310395314787701,
+        0.6599560761346999,
+        0.6412884333821376
+      ],
+      "best_epoch": 4,
+      "lock": "8c059cb6a16ab7200905f2c0f1081a19180fa79ddb412f97e9ad692e6985c18c",
+      "run": "codebert_full_123456",
+      "test_sha256": "60b6cd033ece62bcfe6eb3867a0b4df7067de3fdfba21be0adfc0cac17bb3d72",
+      "train_ids_sha256": "acacfb5deface7a990f4d03210c4575a64b2e3044b5fa67a4ffb480c90775562",
+      "valid_sha256": "dd6da012c74ff90e924270d3eebf857aca810940e466d65b4e05a54210699f89"
+    },
+    {
+      "accuracy": [
+        0.5761346998535871,
+        0.6024890190336749,
+        0.6116398243045388,
+        0.6171303074670571,
+        0.612371888726208
+      ],
+      "best_epoch": 4,
+      "lock": "8c059cb6a16ab7200905f2c0f1081a19180fa79ddb412f97e9ad692e6985c18c",
+      "run": "codebert_matched_123456",
+      "test_sha256": "18839fb0a79ad19be357572e9c6c12042858b43ba1d4737afe1ae5b4ba832aea",
+      "train_ids_sha256": "02789a9a668ff128200d0121af52ef1176b356b26e88045b514a93ab0076f3d4",
+      "valid_sha256": "d5d4631face21518d29e80b49492e64ae0a50adf9e6e42f36cbc372357efcb5a"
+    },
+    {
+      "accuracy": [
+        0.5186676427525623,
+        0.5969985358711567,
+        0.5636896046852123,
+        0.5794289897510981,
+        0.5768667642752562
+      ],
+      "best_epoch": 2,
+      "lock": "8c059cb6a16ab7200905f2c0f1081a19180fa79ddb412f97e9ad692e6985c18c",
+      "run": "codebert_clean_123456",
+      "test_sha256": "2b26c03922e8e5f9b57fe7ff2de18be000a1b353be98289a57502ee65dad6615",
+      "train_ids_sha256": "d77b0a9a03fcd29fce6d9bc0fa4e5c85df49a216c73055859a13fda30581a398",
+      "valid_sha256": "6c3b829f7c0c904915b59960f3c1ffd4d17d2cc411888d1520ef5dabfca4c8fa"
+    },
+    {
+      "accuracy": [
+        0.5969985358711567,
+        0.6054172767203514,
+        0.6277452415812591,
+        0.6189604685212299,
+        0.6233528550512445
+      ],
+      "best_epoch": 3,
+      "lock": "8c059cb6a16ab7200905f2c0f1081a19180fa79ddb412f97e9ad692e6985c18c",
+      "run": "codebert_matched_43",
+      "test_sha256": "685f63a2ebe2ba16c6360029712ce5a1a32c834acb2580717d5cc2f60f559a59",
+      "train_ids_sha256": "02789a9a668ff128200d0121af52ef1176b356b26e88045b514a93ab0076f3d4",
+      "valid_sha256": "fa4666a53367f04c49aa998921dccb795101e655ff133d31697698e011b75005"
+    },
+    {
+      "accuracy": [
+        0.5805270863836017,
+        0.5805270863836017,
+        0.5830893118594437,
+        0.5816251830161054,
+        0.5761346998535871
+      ],
+      "best_epoch": 3,
+      "lock": "8c059cb6a16ab7200905f2c0f1081a19180fa79ddb412f97e9ad692e6985c18c",
+      "run": "codebert_clean_43",
+      "test_sha256": "dec6b78197d512b356d4e6bea2f21d8e4ba19a948cbf3d8bcabe8e238d4d1bb0",
+      "train_ids_sha256": "d77b0a9a03fcd29fce6d9bc0fa4e5c85df49a216c73055859a13fda30581a398",
+      "valid_sha256": "06109de74a5ddf2abb1224c833f581d495d36fde7c10f8510df76113187f0e3b"
+    },
+    {
+      "accuracy": [
+        0.5878477306002928,
+        0.6017569546120058,
+        0.6185944363103953,
+        0.6266471449487555,
+        0.616398243045388
+      ],
+      "best_epoch": 4,
+      "lock": "8c059cb6a16ab7200905f2c0f1081a19180fa79ddb412f97e9ad692e6985c18c",
+      "run": "codebert_matched_44",
+      "test_sha256": "d00eedef585298ee174f6827ae941eeaea6b29058e4b98c488d50ad9f153baeb",
+      "train_ids_sha256": "02789a9a668ff128200d0121af52ef1176b356b26e88045b514a93ab0076f3d4",
+      "valid_sha256": "c1d323dcd4cafa94c14732289a4f4bf2243896f1f4d9eb191f917894db5b5981"
+    },
+    {
+      "accuracy": [
+        0.5589311859443631,
+        0.558199121522694,
+        0.5636896046852123,
+        0.5684480234260615,
+        0.5461200585651538
+      ],
+      "best_epoch": 4,
+      "lock": "8c059cb6a16ab7200905f2c0f1081a19180fa79ddb412f97e9ad692e6985c18c",
+      "run": "codebert_clean_44",
+      "test_sha256": "5e2c0b41f58da9ae1057e121dadfc38e613abb6a2a9c014a67b89a4466a6c7e2",
+      "train_ids_sha256": "d77b0a9a03fcd29fce6d9bc0fa4e5c85df49a216c73055859a13fda30581a398",
+      "valid_sha256": "31d726caf1abbf291dacc2d9c8185d49ac5babe1f5b1916f72dca8c5ed958183"
+    }
+  ],
+  "seed": 42
+}

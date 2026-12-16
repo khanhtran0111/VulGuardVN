@@ -1,0 +1,85 @@
+12.4s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+12.4s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+12.4s 3 0.00s - to python to disable frozen modules.
+12.4s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+13.1s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+13.1s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+13.1s 7 0.00s - to python to disable frozen modules.
+13.1s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+20.2s 9 function.json /kaggle/input/datasets/carlostran/vg-r2-dataset/data/devign/function.json
+20.2s 10 kit /kaggle/input/datasets/carlostran/vg-r4-dataset/Journal_R4
+20.2s 11 trainer /kaggle/input/datasets/carlostran/vg-r4-dataset/code/r4_train.py 939b9fd08dc422bbdbebf64cbd2b11b5b43865bcc0b7447e065a23fed3671bb6
+21.6s 12 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+21.6s 13 
+21.6s 14 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+31.0s 15 model /root/.cache/huggingface/hub/models--microsoft--codebert-base/snapshots/3b0952feddeffad0063f274080e3c23d75e7eb39
+60.2s 16 GPUs 2 ['Tesla T4', 'Tesla T4'] torch 2.11.0+cu130 transformers 5.20.2
+1110.4s 17 {"epoch": 1, "train_seconds": 948.9736061096191, "mean_loss": 0.6687570284086649, "max_memory_gb": [5.202565670013428, 4.211481094360352]}
+1110.4s 18 DONE codebert_full_123456 timing-only
+1110.4s 19 
+1110.4s 20 
+1110.4s 21 Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+1110.4s 22 Loading weights: 100%|██████████| 197/197 [00:00<00:00, 18205.97it/s]
+1110.4s 23 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: /root/.cache/huggingface/hub/models--microsoft--codebert-base/snapshots/3b0952feddeffad0063f274080e3c23d75e7eb39
+1110.4s 24 Key                        | Status     |
+1110.4s 25 ---------------------------+------------+-
+1110.4s 26 pooler.dense.weight        | UNEXPECTED |
+1110.4s 27 pooler.dense.bias          | UNEXPECTED |
+1110.4s 28 classifier.dense.weight    | MISSING    |
+1110.4s 29 classifier.dense.bias      | MISSING    |
+1110.4s 30 classifier.out_proj.weight | MISSING    |
+1110.4s 31 classifier.out_proj.bias   | MISSING    |
+1110.4s 32 
+1110.4s 33 Notes:
+1110.4s 34 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+1110.4s 35 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+1110.4s 36 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (740 > 512). Running this sequence through the model will result in indexing errors
+1110.4s 37 /usr/local/lib/python3.13/dist-packages/torch/autograd/function.py:596: UserWarning: Was asked to gather along dimension 0, but all input tensors were scalars; will instead unsqueeze and return a vector.
+1110.4s 38 return super().apply(*args, **kwargs)  # type: ignore[misc]
+1110.4s 39 
+1110.4s 40 process wall seconds 1050
+1110.5s 41 {
+1110.5s 42 "epoch_full_train_seconds": 948.9736061096191,
+1110.5s 43 "valid_scoring_seconds": 39.025192737579346,
+1110.5s 44 "n_gpu": 2,
+1110.5s 45 "grad_accum": 1,
+1110.5s 46 "micro_batch": 32,
+1110.5s 47 "updates_per_epoch": 683,
+1110.5s 48 "max_memory_gb": [
+1110.5s 49 5.202565670013428,
+1110.5s 50 4.211481094360352
+1110.5s 51 ],
+1110.5s 52 "versions": {
+1110.5s 53 "python": "3.13.16",
+1110.5s 54 "torch": "2.11.0+cu130",
+1110.5s 55 "transformers": "5.20.2",
+1110.5s 56 "numpy": "2.1.3"
+1110.5s 57 },
+1110.5s 58 "gpu": [
+1110.5s 59 "Tesla T4",
+1110.5s 60 "Tesla T4"
+1110.5s 61 ],
+1110.5s 62 "estimate": {
+1110.5s 63 "first3": {
+1110.5s 64 "wall_hours": 3.6,
+1110.5s 65 "t4_gpu_hours": 7.2
+1110.5s 66 },
+1110.5s 67 "core7": {
+1110.5s 68 "wall_hours": 7.68,
+1110.5s 69 "t4_gpu_hours": 15.36
+1110.5s 70 },
+1110.5s 71 "plus9": {
+1110.5s 72 "wall_hours": 10.8,
+1110.5s 73 "t4_gpu_hours": 21.61
+1110.5s 74 }
+1110.5s 75 },
+1110.5s 76 "note": "Timing only, seed 123456 full arm, one epoch; not reused; no test scores."
+1110.5s 77 }
+1113.7s 78 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+1113.7s 79 cells[i][c] = re.sub('\\\\\|', '|', cell)
+1113.9s 80 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+1113.9s 81 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+1114.8s 82 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+1114.9s 83 [NbConvertApp] Writing 46926 bytes to __notebook__.ipynb
+1117.5s 84 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+1118.0s 85 [NbConvertApp] Writing 326720 bytes to __results__.html

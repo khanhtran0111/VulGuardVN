@@ -1,0 +1,85 @@
+{
+ "run": "codebert_matched_43",
+ "seed": 43,
+ "arm": "matched",
+ "n_train": 12896,
+ "n_gpu": 2,
+ "gpu": [
+  "Tesla T4",
+  "Tesla T4"
+ ],
+ "micro_batch": 32,
+ "grad_accum": 1,
+ "global_batch": 32,
+ "batches_per_epoch": 403,
+ "updates_per_epoch": 403,
+ "max_steps": 2015,
+ "warmup_steps": 201.5,
+ "versions": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "transformers": "5.20.2",
+  "numpy": "2.1.3"
+ },
+ "epochs": [
+  {
+   "epoch": 1,
+   "train_seconds": 523.8814554214478,
+   "mean_loss": 0.6812192960353406,
+   "max_memory_gb": [
+    5.202565670013428,
+    4.211481094360352
+   ],
+   "valid_seconds": 35.4467933177948,
+   "valid_acc": 0.597
+  },
+  {
+   "epoch": 2,
+   "train_seconds": 543.7329196929932,
+   "mean_loss": 0.6466425482008061,
+   "max_memory_gb": [
+    5.334035396575928,
+    4.333246231079102
+   ],
+   "valid_seconds": 35.46908187866211,
+   "valid_acc": 0.6054
+  },
+  {
+   "epoch": 3,
+   "train_seconds": 544.4452040195465,
+   "mean_loss": 0.5853970379894484,
+   "max_memory_gb": [
+    5.334035396575928,
+    4.333246231079102
+   ],
+   "valid_seconds": 35.4458281993866,
+   "valid_acc": 0.6277
+  },
+  {
+   "epoch": 4,
+   "train_seconds": 544.029426574707,
+   "mean_loss": 0.5225287306101684,
+   "max_memory_gb": [
+    5.334035396575928,
+    4.333246231079102
+   ],
+   "valid_seconds": 35.41983437538147,
+   "valid_acc": 0.619
+  },
+  {
+   "epoch": 5,
+   "train_seconds": 543.5791440010071,
+   "mean_loss": 0.47204263719080697,
+   "max_memory_gb": [
+    5.334035396575928,
+    4.333246231079102
+   ],
+   "valid_seconds": 35.15711188316345,
+   "valid_acc": 0.6234
+  }
+ ],
+ "total_train_loop_seconds": 2878.486251592636,
+ "best_epoch": 3,
+ "test_seconds": 71.10607743263245,
+ "total_seconds": 2954.332660675049
+}

@@ -1,0 +1,402 @@
+{
+  "D_bootstrap_draws": 10000,
+  "contrasts": {
+    "42": {
+      "full": {
+        "D_donor_minus_no_donor": {
+          "ci95": [
+            0.06604240163471202,
+            0.134918935181752
+          ],
+          "point": 0.09973489379952472,
+          "valid_draws": 10000
+        },
+        "donor": {
+          "D": {
+            "ci95": [
+              0.06728437096415542,
+              0.12214749622139033
+            ],
+            "point": 0.09448132511701202,
+            "valid_draws": 10000
+          },
+          "groups": 907,
+          "n": 1185,
+          "positives": 488
+        },
+        "no_donor": {
+          "D": {
+            "ci95": [
+              -0.026290602073790907,
+              0.013910794854482406
+            ],
+            "point": -0.005253568682512699,
+            "valid_draws": 10000
+          },
+          "groups": 992,
+          "n": 1547,
+          "positives": 767
+        }
+      },
+      "without_either": {
+        "D_donor_minus_no_donor": {
+          "ci95": [
+            0.060888496636907284,
+            0.13643100375039857
+          ],
+          "point": 0.09820947473015446,
+          "valid_draws": 10000
+        },
+        "donor": {
+          "D": {
+            "ci95": [
+              0.06201575616804722,
+              0.12123427439195385
+            ],
+            "point": 0.09164764575453238,
+            "valid_draws": 10000
+          },
+          "groups": 866,
+          "n": 1137,
+          "positives": 440
+        },
+        "no_donor": {
+          "D": {
+            "ci95": [
+              -0.03071382238865369,
+              0.015325235625206027
+            ],
+            "point": -0.006561828975622075,
+            "valid_draws": 10000
+          },
+          "groups": 859,
+          "n": 1389,
+          "positives": 609
+        }
+      }
+    },
+    "43": {
+      "full": {
+        "D_donor_minus_no_donor": {
+          "ci95": [
+            0.02161680985102879,
+            0.09766469839315577
+          ],
+          "point": 0.058457198709083835,
+          "valid_draws": 10000
+        },
+        "donor": {
+          "D": {
+            "ci95": [
+              0.04834705816924929,
+              0.10613983397991185
+            ],
+            "point": 0.07738375238140027,
+            "valid_draws": 10000
+          },
+          "groups": 907,
+          "n": 1185,
+          "positives": 488
+        },
+        "no_donor": {
+          "D": {
+            "ci95": [
+              -0.006992950158922653,
+              0.04276707941258963
+            ],
+            "point": 0.018926553672316437,
+            "valid_draws": 10000
+          },
+          "groups": 992,
+          "n": 1547,
+          "positives": 767
+        }
+      },
+      "without_either": {
+        "D_donor_minus_no_donor": {
+          "ci95": [
+            0.017074942159129487,
+            0.09679854662188707
+          ],
+          "point": 0.05552596010222288,
+          "valid_draws": 10000
+        },
+        "donor": {
+          "D": {
+            "ci95": [
+              0.04325609415974149,
+              0.1032107019827794
+            ],
+            "point": 0.07292943785052819,
+            "valid_draws": 10000
+          },
+          "groups": 866,
+          "n": 1137,
+          "positives": 440
+        },
+        "no_donor": {
+          "D": {
+            "ci95": [
+              -0.011717472048320392,
+              0.042302054690168484
+            ],
+            "point": 0.017403477748305307,
+            "valid_draws": 10000
+          },
+          "groups": 859,
+          "n": 1389,
+          "positives": 609
+        }
+      }
+    },
+    "44": {
+      "full": {
+        "D_donor_minus_no_donor": {
+          "ci95": [
+            0.04823849279739609,
+            0.12068878388476731
+          ],
+          "point": 0.08402517774690688,
+          "valid_draws": 10000
+        },
+        "donor": {
+          "D": {
+            "ci95": [
+              0.05330929911085125,
+              0.11140264562153386
+            ],
+            "point": 0.08186725309876053,
+            "valid_draws": 10000
+          },
+          "groups": 907,
+          "n": 1185,
+          "positives": 488
+        },
+        "no_donor": {
+          "D": {
+            "ci95": [
+              -0.023581110232081183,
+              0.018068175352287726
+            ],
+            "point": -0.0021579246481463477,
+            "valid_draws": 10000
+          },
+          "groups": 992,
+          "n": 1547,
+          "positives": 767
+        }
+      },
+      "without_either": {
+        "D_donor_minus_no_donor": {
+          "ci95": [
+            0.042813567796979916,
+            0.1211213920733774
+          ],
+          "point": 0.08029278820477548,
+          "valid_draws": 10000
+        },
+        "donor": {
+          "D": {
+            "ci95": [
+              0.05145055826319771,
+              0.11411663587716904
+            ],
+            "point": 0.08194535020216509,
+            "valid_draws": 10000
+          },
+          "groups": 866,
+          "n": 1137,
+          "positives": 440
+        },
+        "no_donor": {
+          "D": {
+            "ci95": [
+              -0.02207249691608083,
+              0.024436502375205234
+            ],
+            "point": 0.0016525619973896122,
+            "valid_draws": 10000
+          },
+          "groups": 859,
+          "n": 1389,
+          "positives": 609
+        }
+      }
+    }
+  },
+  "flags_42": {
+    "BPE_512_or_less_and_missing_lf": 23,
+    "BPE_over_512": 17,
+    "commits": 51,
+    "missing_lf": 35,
+    "more_open": 52,
+    "n": 52,
+    "positive": 52,
+    "semicolon": 51,
+    "tail": 52
+  },
+  "prevalence": {
+    "all": {
+      "both": [
+        406,
+        406
+      ],
+      "either": [
+        2107,
+        2104
+      ],
+      "end_and_more_open": [
+        709,
+        709
+      ],
+      "end_and_semicolon": [
+        699,
+        697
+      ],
+      "end_flag": [
+        720,
+        717
+      ],
+      "n": 27318,
+      "no_LF": [
+        1793,
+        1793
+      ],
+      "positive": 12460
+    },
+    "official_test": {
+      "both": [
+        40,
+        40
+      ],
+      "either": [
+        206,
+        206
+      ],
+      "end_and_more_open": [
+        63,
+        63
+      ],
+      "end_and_semicolon": [
+        64,
+        64
+      ],
+      "end_flag": [
+        65,
+        65
+      ],
+      "n": 2732,
+      "no_LF": [
+        181,
+        181
+      ],
+      "positive": 1255
+    },
+    "official_train": {
+      "both": [
+        332,
+        332
+      ],
+      "either": [
+        1691,
+        1689
+      ],
+      "end_and_more_open": [
+        573,
+        573
+      ],
+      "end_and_semicolon": [
+        563,
+        562
+      ],
+      "end_flag": [
+        581,
+        579
+      ],
+      "n": 21854,
+      "no_LF": [
+        1442,
+        1442
+      ],
+      "positive": 10018
+    },
+    "official_valid": {
+      "both": [
+        34,
+        34
+      ],
+      "either": [
+        210,
+        209
+      ],
+      "end_and_more_open": [
+        73,
+        73
+      ],
+      "end_and_semicolon": [
+        72,
+        71
+      ],
+      "end_flag": [
+        74,
+        73
+      ],
+      "n": 2732,
+      "no_LF": [
+        170,
+        170
+      ],
+      "positive": 1187
+    },
+    "pilot_train_C": {
+      "both": [
+        284,
+        284
+      ],
+      "either": [
+        1375,
+        1374
+      ],
+      "end_and_more_open": [
+        508,
+        508
+      ],
+      "end_and_semicolon": [
+        498,
+        497
+      ],
+      "end_flag": [
+        511,
+        510
+      ],
+      "n": 11292,
+      "no_LF": [
+        1148,
+        1148
+      ],
+      "positive": 5945
+    }
+  },
+  "resampling_seed": 42,
+  "scope": "Post hoc. Fixed original groups. Rankings recomputed in each cohort. No refit; not causal.",
+  "seed42_top52_followup": {
+    "42": {
+      "median_rank_of_original_52": 26.5,
+      "overlap": 52,
+      "positives_in_this_seed_top52": 52,
+      "tail_in_this_seed_top52": 52
+    },
+    "43": {
+      "median_rank_of_original_52": 26.5,
+      "overlap": 48,
+      "positives_in_this_seed_top52": 49,
+      "tail_in_this_seed_top52": 48
+    },
+    "44": {
+      "median_rank_of_original_52": 26.5,
+      "overlap": 51,
+      "positives_in_this_seed_top52": 52,
+      "tail_in_this_seed_top52": 52
+    }
+  }
+}

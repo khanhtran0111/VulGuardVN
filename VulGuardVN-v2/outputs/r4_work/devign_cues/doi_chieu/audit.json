@@ -1,0 +1,9 @@
+{
+  "template_sha256": "50b2e00458d2f3013a4504d8d12871a37e8cfecaf03aed9ea3413202f6de71ea",
+  "data_sha256": "b49aa2a9436b357b3e985765af379da347528a3cf5345929cf483237220071c1",
+  "script_sha256": "569bb34dfd67550de8179e945c4a6662669b3ce481b49998c06e0b006c05279b",
+  "template_rows": 326,
+  "omitted_input_rows": 0,
+  "ids_for_review": 96,
+  "scope": "Archived per-ID comparisons only. No upstream fetch or assessment of the extraction mechanism."
+}

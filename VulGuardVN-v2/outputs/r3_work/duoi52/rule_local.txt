@@ -1,0 +1,9 @@
+(group, tail_flag, explanation with function-local added lines): n
+('flagged', False, 'local_rule') 21
+('flagged', False, 'neither') 14
+('flagged', False, 'pre') 100
+('flagged', True, 'local_rule') 58
+('flagged', True, 'neither') 7
+('neg', False, 'pre') 60
+('other_pos', False, 'pre') 55
+neither: [(24578, 3), (13437, 2), (6674, 2), (11543, 2), (10971, 1), (14376, 2), (8815, 1), (3502, 1), (21374, 1), (9772, 3), (9189, 1), (12984, 1), (25404, 7), (7654, 4), (17329, 1), (2946, 2), (7347, 5), (13204, 1), (9283, 1), (1804, 3), (9418, 9)]

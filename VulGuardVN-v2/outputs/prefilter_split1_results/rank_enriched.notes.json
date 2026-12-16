@@ -1,0 +1,38 @@
+{
+  "input_sha256": {
+    "results/exported/rank_main.csv": "2b309756e953edfaddd48d8d6c87b715149d51ade036c73c8a01fe03e4d345ba",
+    "pipeline/records.parquet": "01cbb9a990a33f5ad102cab546be62c175fce9f7444fb0ee1f21c8597a20ed29",
+    "script": "201cca038e62aade5348822219f3b543ed30aceaf72fb1989ff88a01781f82ab",
+    "pipeline/manifest.csv": "db30894b821c3a5641cb2b7a993a2ac35f291d5b39958a946835526a8edb9b53",
+    "pipeline/manifest.lock.json": "276a8bdfc527d458e7cfa38edb861517f2619deb319c87940e8665e7ec6b2087",
+    "pipeline/features/finetune_logit.npy": "4b5fdbcb66e8d9d0933136a33d543f8607fdf1fb6869253826dcf8001c578221",
+    "pipeline/features/ids.parquet": "45fd29f465b1b655245b9762cbe78dc1ecc3ce0be901f4c8e6af8cb7e4804d4d",
+    "pipeline/baselines/b7_unixcoder_ft.parquet": "9a8e6c98cbcd11418c090ecb4960ec42df8a29f6a70f1af09154292a80b2d6a7",
+    "pipeline/baselines/b7_summary.json": "60bcd7d9da8dda0a3a4a602950a496077b40420432d3c21fb73ec73f1d86ebaf"
+  },
+  "seed_of_split": 1,
+  "sklearn_version": "1.9.1",
+  "n": {
+    "train_fit": 13546,
+    "train_dev": 2165,
+    "test_main": 2714
+  },
+  "tfidf": {
+    "status": "cpu_refit_journal_stage_baselines",
+    "features": 50000,
+    "f1_threshold_train_dev": 0.3558718192608536,
+    "sigmoid_calibrator_train_dev": {
+      "coef": 0.44631027915366983,
+      "intercept": -0.026574238173820052
+    }
+  },
+  "b7": {
+    "status": "additional_platt_calibration_train_dev_OOF",
+    "native_f1_threshold_logit": -0.9230859375,
+    "sigmoid_calibrator": {
+      "coef": 0.7037742718855265,
+      "intercept": -0.15176932149704805
+    }
+  },
+  "output_sha256": "89ccb94c495b9ce7d5fdf1d67e28d2f25469a3af6813c3d05eb536dc40e8d5d9"
+}

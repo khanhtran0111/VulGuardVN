@@ -1,0 +1,14 @@
+(tail_flag, zero '}'-only lines, label): count
+(False, False, 0) 14851
+(False, False, 1) 11738
+(False, True, 0) 4
+(False, True, 1) 5
+(True, False, 0) 2
+(True, False, 1) 3
+(True, True, 0) 1
+(True, True, 1) 714
+functions with >=2 lines ending in '{': (zero '}'-only lines, label)
+(False, 0) 10971
+(False, 1) 9020
+(True, 0) 2
+(True, 1) 617

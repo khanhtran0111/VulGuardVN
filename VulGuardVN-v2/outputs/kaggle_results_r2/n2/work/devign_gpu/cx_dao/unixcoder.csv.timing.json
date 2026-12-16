@@ -1,0 +1,12 @@
+{
+  "model": "unixcoder",
+  "request_sha256": "54deaf1e030a3a869da3c0994726c4b1f71ae8d9fd448e5a4015027349f8b6a9",
+  "schema": 1,
+  "scope": "Elapsed fitting and predicting per arm, including model initialization. Excludes download/checks. Not billed GPU hours.",
+  "scores_sha256": "f9d11e09b7525fd55959f306ecb188bad292b046208310a82cc7e0011060d122",
+  "seed": 42,
+  "wall_seconds": {
+    "control": 3410.2511236320006,
+    "exposed": 3410.2209466520007
+  }
+}

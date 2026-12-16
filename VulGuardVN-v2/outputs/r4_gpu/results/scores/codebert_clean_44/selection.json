@@ -1,0 +1,14 @@
+{
+  "accuracy": [
+    0.5589311859443631,
+    0.558199121522694,
+    0.5636896046852123,
+    0.5684480234260615,
+    0.5461200585651538
+  ],
+  "best_epoch": 4,
+  "lock": "8c059cb6a16ab7200905f2c0f1081a19180fa79ddb412f97e9ad692e6985c18c",
+  "run": "codebert_clean_44",
+  "train_ids_sha256": "d77b0a9a03fcd29fce6d9bc0fa4e5c85df49a216c73055859a13fda30581a398",
+  "valid_sha256": "31d726caf1abbf291dacc2d9c8185d49ac5babe1f5b1916f72dca8c5ed958183"
+}

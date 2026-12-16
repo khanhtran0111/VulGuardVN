@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "created_utc": "2026-12-12T03:21:37.859484+00:00",
+  "study": "Big-Vul one-donor pilot, UniXcoder replication of the locked TF-IDF CPU design",
+  "design_sha256": "75f49855171542dd57aca4bbd340388cf9644a2e25898b924b7b5b7ec30e20b6",
+  "records_sha256": "aa5f4fd783eb071cbe73fb6a2dfd3d39bed8eb3472548a074dc450a0d14479b6",
+  "runner_sha256": "322a44e4564e550ac74884d999e15b433a149a1d5d4b63b3a8bd0e024816d8d2",
+  "fit_sha256": "35d1ec41dfd4268544e200cebf44bcd1229ad54ff7803afe49148d5f2a15ac16",
+  "score_cpu_sha256": "17918a6f5d500a1382f46894c4ccbebed7ac96a4b604b13c23a45c7cf572fc54",
+  "evaluate_sha256": "9c0cda58df6d942ecd71bb30bc51653d90f596ab9bb7110bb1b962b1eb09548d",
+  "protocol_sha256": "2d6583a3c5ad648a7a1a60bb0fb728b71e3b892173e42f4fdbc730ec63f94432",
+  "decision_note_sha256": "27271f42ed725a5768817dbd27aa39aef8dc8b672dfd0313b37c1df7c60d5b1b",
+  "checkpoint": {
+    "repo": "microsoft/unixcoder-base-nine",
+    "revision": "5f0dc256eb0904af496d427451da5d7f90261676",
+    "weights_sha256": "e28385bb916434983692dfdd57f5c78c64f92d4a26614965d1e9d150b4a37145"
+  },
+  "model": "base/fit.py fit_unixcoder, UNIX config (same as the Devign pilot), seed 42, two arms",
+  "primary": "ROC-AUC exposed minus control on all fixed anchors (bigvul/protocol.json)",
+  "key_secondary": "mean within-commit ROC-AUC over mixed-label anchor commits",
+  "interval": "1000 paired cluster percentile bootstrap draws, seed 42 (bigvul/score_cpu.py evaluate_cohort)",
+  "known_at_lock": {
+    "decision": "GPU replication decided before reading the multi-donor TF-IDF result (QUYET_DINH_GPU_BIGVUL.md); not based on the sign of any CPU effect.",
+    "tfidf_one_donor": "all anchors dAUC +0.0004 [-0.0086, +0.0075]; within-commit +0.0003 [-0.0041, +0.0045]",
+    "tfidf_multi_donor": "read after the decision: multi minus one dAUC -0.0064 [-0.0323, +0.0131]; all CIs include 0",
+    "devign": "all Devign pilot, format-artifact and R2 TF-IDF results"
+  }
+}

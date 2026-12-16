@@ -1,0 +1,40 @@
+{
+ "text_changes": {
+  "wsline": {
+   "text_changed": 722,
+   "positive_changed": 478
+  },
+  "dedent": {
+   "text_changed": 19960,
+   "positive_changed": 848
+  },
+  "flat": {
+   "text_changed": 19960,
+   "positive_changed": 848
+  }
+ },
+ "token_changes_first_512": {
+  "wsline": {
+   "token_changed": 590,
+   "positive_token_changed": 390
+  },
+  "dedent": {
+   "token_changed": 19960,
+   "positive_token_changed": 848
+  },
+  "flat": {
+   "token_changed": 19960,
+   "positive_token_changed": 848
+  },
+  "never_cut": {
+   "n": 17923,
+   "positives": 544
+  }
+ },
+ "protected_by_layout_audit": {
+  "possible_line_splice": 73,
+  "possible_raw_literal": 6,
+  "unmatched_comment_end": 2
+ }
+}
+Lock d:\Code\UET\VulGuardVN\VulGuardVN-v2\outputs\r3b_work\locks\bigvul_r3b.lock.json SHA256 2c97ae96108d59b61e2b4a30d7b262ffc64f7acd3b6fe094a368a3f1ad4658df

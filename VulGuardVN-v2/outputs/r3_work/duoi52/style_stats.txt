@@ -1,0 +1,13 @@
+(style, missing_LF, tail_flag, label): n
+('double', False, False, 0) 14853
+('double', False, False, 1) 10351
+('double', False, True, 0) 3
+('double', False, True, 1) 310
+('double', True, False, 1) 1050
+('double', True, True, 1) 1
+('single', False, False, 0) 2
+('single', False, False, 1) 5
+('single', False, True, 1) 1
+('single', True, False, 1) 337
+('single', True, True, 1) 405
+{'double': (26568, 11712, 0.441), 'single': (750, 748, 0.997)}

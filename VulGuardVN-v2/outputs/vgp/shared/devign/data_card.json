@@ -1,0 +1,30 @@
+{
+  "dataset": "devign",
+  "loaded": 27318,
+  "loaded_main": 27318,
+  "dropped_too_long": 26,
+  "dropped_empty": 0,
+  "dedup": {
+    "main": {
+      "input": 27292,
+      "conflicting_hashes": 91,
+      "duplicates_removed": 8,
+      "output": 27102
+    },
+    "aux": {
+      "input": 0,
+      "conflicting_hashes": 0,
+      "duplicates_removed": 0,
+      "output": 0
+    }
+  },
+  "source_sha256": "0a3b2d561dc6280e53795886ede727d0045c016d083905ba3e9ce384a7eab246",
+  "functions": 27102,
+  "positives": 12349,
+  "commits": 12226,
+  "orig_split_counts": {
+    "train": 21682,
+    "test": 2710,
+    "valid": 2710
+  }
+}

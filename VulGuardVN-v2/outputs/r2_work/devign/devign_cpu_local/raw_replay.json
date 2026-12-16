@@ -1,0 +1,41 @@
+{
+  "archived_score_sha256": "4edbd395b80b39d6b33306dbb73874786106120668293109d99f1e02c8035b7e",
+  "archived_versions": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1"
+  },
+  "archived_vs_local_raw": {
+    "bit_identical": true,
+    "identical_stable_ranks": true,
+    "max_abs_logit_difference": 0.0,
+    "n_changed_rank_positions": {
+      "control": 0,
+      "exposed": 0
+    },
+    "tolerance_abs": 1e-09,
+    "within_tolerance": true
+  },
+  "local_platform": "Windows-11-10.0.26300-SP0",
+  "local_raw_score_sha256": "4edbd395b80b39d6b33306dbb73874786106120668293109d99f1e02c8035b7e",
+  "local_raw_versions": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1"
+  },
+  "model": "tfidf",
+  "same_environment_raw_vs_cx": {
+    "bit_identical": true,
+    "identical_stable_ranks": true,
+    "max_abs_logit_difference": 0.0,
+    "n_changed_rank_positions": {
+      "control": 0,
+      "exposed": 0
+    },
+    "tolerance_abs": 1e-09,
+    "within_tolerance": true
+  },
+  "scope": "Separates sensitivity to the selected text representation from reproducibility of the archived fit. The exact cause of any cross-run discrepancy requires additional diagnostics."
+}

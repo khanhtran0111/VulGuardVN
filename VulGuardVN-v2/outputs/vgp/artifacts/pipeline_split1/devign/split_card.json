@@ -1,0 +1,128 @@
+{
+  "split_mode": "grouped",
+  "split_seed": 1,
+  "roles": {
+    "train_fit": {
+      "functions": 13546,
+      "positives": 5935,
+      "rate": 0.4381,
+      "groups": 2442,
+      "groups_with_positive": 1536
+    },
+    "train_dev": {
+      "functions": 2165,
+      "positives": 1024,
+      "rate": 0.473,
+      "groups": 1032,
+      "groups_with_positive": 621
+    },
+    "cal": {
+      "functions": 2170,
+      "positives": 1025,
+      "rate": 0.4724,
+      "groups": 907,
+      "groups_with_positive": 539
+    },
+    "fit": {
+      "functions": 2717,
+      "positives": 1284,
+      "rate": 0.4726,
+      "groups": 1170,
+      "groups_with_positive": 643
+    },
+    "guard": {
+      "functions": 3790,
+      "positives": 1793,
+      "rate": 0.4731,
+      "groups": 1712,
+      "groups_with_positive": 1060
+    },
+    "test": {
+      "functions": 2714,
+      "positives": 1288,
+      "rate": 0.4746,
+      "groups": 1077,
+      "groups_with_positive": 669
+    }
+  },
+  "cal_unit": "group-min",
+  "cal_units": 539,
+  "alpha_feasibility": {
+    "0.01": {
+      "marginal_k": 5,
+      "high_confidence_k": 2
+    }
+  },
+  "guard_power_control_all_guard": {
+    "groups": 1712,
+    "delta": 0.05,
+    "span_W": 10.0,
+    "min_detectable_mean_gain": {
+      "sd=0.5": 0.08312932555867922,
+      "sd=1.0": 0.11595248283604623,
+      "sd=2.0": 0.18159879739078025
+    }
+  },
+  "leakage_after_split": {
+    "test_functions": 2714,
+    "train_functions": 15711,
+    "primary_token": {
+      "test_with_train_twin": 0.0,
+      "pos_rate_with_twin": null,
+      "pos_rate_without_twin": 0.4745762711864407,
+      "twin_flip_rule": {
+        "n": 2714,
+        "positives": 1288,
+        "flagged": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1288,
+        "tn": 1426,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mcc": 0.0,
+        "f1_floor_flag_all": 0.6436781609195402,
+        "roc_auc": 0.5
+      }
+    },
+    "secondary_cosine": {
+      "test_with_train_twin": 0.006263817243920413,
+      "pos_rate_with_twin": 0.4117647058823529,
+      "nn_label_accuracy_on_twins": 0.5882352941176471,
+      "twin_flip_rule": {
+        "n": 2714,
+        "positives": 1288,
+        "flagged": 9,
+        "tp": 3,
+        "fp": 6,
+        "fn": 1285,
+        "tn": 1420,
+        "precision": 0.3333333333333333,
+        "recall": 0.002329192546583851,
+        "f1": 0.004626060138781804,
+        "mcc": -0.01631535437926499,
+        "f1_floor_flag_all": 0.6436781609195402,
+        "roc_auc": 0.49906080945702264
+      }
+    },
+    "same_commit": {
+      "test_with_commit_in_train": 0.0,
+      "commit_label_copy_rule": {
+        "n": 2714,
+        "positives": 1288,
+        "flagged": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1288,
+        "tn": 1426,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "mcc": 0.0,
+        "f1_floor_flag_all": 0.6436781609195402,
+        "roc_auc": 0.5
+      }
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "input_roles": {
+    "train": 167993,
+    "test": 20643
+  },
+  "raw_commit_label_context": {
+    "definition": "Key = (project, commit), one row per supplied pre-change function, before clone exclusions",
+    "commits": 4058,
+    "all_positive": 262,
+    "all_negative": 312,
+    "mixed_label": 3484,
+    "rows_in_commits_with_at_least_one_positive": 182630,
+    "positive_rows_in_those_commits": 10900,
+    "mean_within_commit_positive_rate_unweighted": 0.20097554499782996
+  },
+  "exact_duplicates": {
+    "groups": 0,
+    "rows": 0,
+    "conflicting_groups": 0,
+    "rows_in_conflicting_groups": 0,
+    "positive_in_conflicting_groups": 0,
+    "excluded_by_role": {}
+  },
+  "excluded_near_validation_by_role": {},
+  "excluded_training_in_test_components": 0,
+  "raw_test_pool": {
+    "rows": 20643,
+    "positive": 920,
+    "commits": 405
+  },
+  "eligible_test_pool": {
+    "rows": 20643,
+    "positive": 920,
+    "commits": 405
+  },
+  "validation": {
+    "rows": 0,
+    "positive": 0,
+    "commits": 0
+  },
+  "fixed_anchors": {
+    "rows": 20271,
+    "positive": 864,
+    "commits": 405
+  },
+  "reserve_excluded_from_scoring": {
+    "rows": 372,
+    "positive": 56,
+    "commits": 372
+  },
+  "support_for_within_commit_auc": {
+    "all": {
+      "mixed_commits": 303,
+      "bootstrap_groups": 303
+    },
+    "exposed": {
+      "mixed_commits": 282,
+      "bootstrap_groups": 282
+    },
+    "unexposed": {
+      "mixed_commits": 21,
+      "bootstrap_groups": 21
+    }
+  },
+  "donor_commits_passing_clone_filters": 372,
+  "matched_donors": 350,
+  "exposed_anchors": {
+    "rows": 19248,
+    "positive": 799,
+    "commits": 350
+  },
+  "unexposed_anchors": {
+    "rows": 1023,
+    "positive": 65,
+    "commits": 55
+  },
+  "eligible_training_safe_rows_before_matching": 167993,
+  "common_core": {
+    "rows": 12000,
+    "positive": 717,
+    "commits": 2323
+  },
+  "train_exposed": {
+    "rows": 12350,
+    "positive": 772,
+    "commits": 2673
+  },
+  "train_control": {
+    "rows": 12350,
+    "positive": 772,
+    "commits": 2673
+  },
+  "distinct_bootstrap_groups": 405,
+  "largest_bootstrap_group_anchors": 1461,
+  "anchor_support_by_exposure_and_class": {
+    "exposed_label_0": {
+      "rows": 18449,
+      "positive": 0,
+      "commits": 332,
+      "bootstrap_groups": 332
+    },
+    "exposed_label_1": {
+      "rows": 799,
+      "positive": 799,
+      "commits": 300,
+      "bootstrap_groups": 300
+    },
+    "unexposed_label_0": {
+      "rows": 958,
+      "positive": 0,
+      "commits": 28,
+      "bootstrap_groups": 28
+    },
+    "unexposed_label_1": {
+      "rows": 65,
+      "positive": 65,
+      "commits": 48,
+      "bootstrap_groups": 48
+    }
+  },
+  "exposed_support_by_donor_label_and_class": {
+    "donor_0_anchor_0": {
+      "rows": 17528,
+      "positive": 0,
+      "commits": 285,
+      "bootstrap_groups": 285
+    },
+    "donor_0_anchor_1": {
+      "rows": 713,
+      "positive": 713,
+      "commits": 268,
+      "bootstrap_groups": 268
+    },
+    "donor_1_anchor_0": {
+      "rows": 921,
+      "positive": 0,
+      "commits": 47,
+      "bootstrap_groups": 47
+    },
+    "donor_1_anchor_1": {
+      "rows": 86,
+      "positive": 86,
+      "commits": 32,
+      "bootstrap_groups": 32
+    }
+  },
+  "matched_donor_labels": {
+    "0": 295,
+    "1": 55
+  },
+  "exposed_anchor_count_by_donor_label_anchor_label": {
+    "0_0": 17528,
+    "0_1": 713,
+    "1_0": 921,
+    "1_1": 86
+  },
+  "exposed_anchor_file_relation": {
+    "unknown": 1416,
+    "same": 11763,
+    "different": 6069
+  },
+  "model_preflight_ok": true,
+  "model_preflight_notes": [],
+  "near_check": {
+    "status": "provisional_exact_only",
+    "sha256": null,
+    "method": null
+  },
+  "records_sha256": "aa5f4fd783eb071cbe73fb6a2dfd3d39bed8eb3472548a074dc450a0d14479b6",
+  "roles_sha256": "89dda315226df5ba6aa828eb70978ec76c7d8fa26c197d168c2eeeab02b3781f"
+}

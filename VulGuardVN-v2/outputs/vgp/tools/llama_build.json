@@ -1,0 +1,25 @@
+{
+  "ref": "b10590",
+  "commit": "6657ded4faa3b8450221119fc6b4d002e35104a2",
+  "cuda_arch": "75",
+  "binary": "/kaggle/working/vgp/tools/llama-server-b10590-sm75",
+  "built_in_session": "20261208T033307Z",
+  "configure": "VMM + explicit libcuda",
+  "extra_flags": [
+    "-DCUDA_cuda_driver_LIBRARY=/usr/local/nvidia/lib64/libcuda.so"
+  ],
+  "cmake": "cmake version 3.31.10",
+  "build_minutes": 26.3,
+  "vmm": true,
+  "nccl": false,
+  "libcuda": "/usr/local/nvidia/lib64/libcuda.so",
+  "libcuda_how": "driver libcuda.so",
+  "earlier_failures": [],
+  "environment": {
+    "cmake": "cmake version 3.31.10",
+    "nvcc": "Build cuda_13.0.r13.0/compiler.36424714_0",
+    "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "nvidia-smi": "Tesla T4, 580.178.04"
+  }
+}

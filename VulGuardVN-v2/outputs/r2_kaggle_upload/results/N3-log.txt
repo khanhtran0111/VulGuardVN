@@ -1,0 +1,39 @@
+8.2s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.2s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.2s 3 0.00s - to python to disable frozen modules.
+8.2s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.8s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.8s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.8s 7 0.00s - to python to disable frozen modules.
+8.8s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+15.7s 9 Khớp bản khóa: ['design', 'records', 'runner', 'fit.py', 'score_cpu.py', 'evaluate.py']
+19.6s 10 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+19.6s 11 
+19.6s 12 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+33.6s 13 Checkpoint: /root/.cache/huggingface/hub/models--microsoft--unixcoder-base-nine/snapshots/5f0dc256eb0904af496d427451da5d7f90261676 | GPU: 2 ['Tesla T4', 'Tesla T4']
+333.9s 14 5 phút: {'exposed': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.'], 'control': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.']}
+633.9s 15 10 phút: {'exposed': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.'], 'control': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.']}
+933.9s 16 15 phút: {'exposed': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.'], 'control': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.']}
+1233.9s 17 20 phút: {'exposed': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.'], 'control': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.']}
+1533.9s 18 25 phút: {'exposed': ['Finished epoch 1/2'], 'control': ['Finished epoch 1/2']}
+1833.9s 19 30 phút: {'exposed': ['Finished epoch 1/2'], 'control': ['Finished epoch 1/2']}
+2133.9s 20 35 phút: {'exposed': ['Finished epoch 1/2'], 'control': ['Finished epoch 1/2']}
+2433.9s 21 40 phút: {'exposed': ['Finished epoch 1/2'], 'control': ['Finished epoch 1/2']}
+2733.9s 22 45 phút: {'exposed': ['Finished epoch 1/2'], 'control': ['Finished epoch 1/2']}
+3033.9s 23 50 phút: {'exposed': ['Finished epoch 2/2'], 'control': ['Finished epoch 2/2']}
+3333.9s 24 55 phút: {'exposed': ['Finished epoch 2/2'], 'control': ['Finished epoch 2/2']}
+3633.7s 25 60 phút: {'exposed': ['Wrote /kaggle/working/bv_unixcoder/exposed.json in 3391 s'], 'control': ['Wrote /kaggle/working/bv_unixcoder/control.json in 3322 s']}
+3633.7s 26 Xong hai nhánh.
+3649.7s 27 roc_auc {'exposed': 0.9447560862441768, 'control': 0.9526150894866113, 'delta': -0.007859003242434492, 'valid_draws': 1000, 'ci95_delta': [-0.01275584309755685, -0.0032551154540648255]}
+3649.7s 28 macro_within_mixed_commit_auc {'exposed': 0.9463355802599183, 'control': 0.9567886581563556, 'delta': -0.010453077896437346, 'valid_draws': 1000, 'ci95_delta': [-0.019765756097539448, -0.002788525163344996]}
+3649.9s 29 roc_auc {'exposed': 0.9447560862441768, 'control': 0.9526150894866113, 'delta': -0.007859003242434492, 'valid_draws': 1000, 'ci95_delta': [-0.01275584309755685, -0.0032551154540648255]}
+3649.9s 30 macro_within_mixed_commit_auc {'exposed': 0.9463355802599183, 'control': 0.9567886581563556, 'delta': -0.010453077896437346, 'valid_draws': 1000, 'ci95_delta': [-0.019765756097539448, -0.002788525163344996]}
+3650.0s 31 Tải về: /kaggle/working/ket_qua_bigvul_unixcoder.zip
+3653.2s 32 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+3653.2s 33 cells[i][c] = re.sub('\\\\\|', '|', cell)
+3653.3s 34 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+3653.3s 35 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+3654.1s 36 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+3654.2s 37 [NbConvertApp] Writing 47405 bytes to __notebook__.ipynb
+3656.6s 38 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+3657.2s 39 [NbConvertApp] Writing 330868 bytes to __results__.html

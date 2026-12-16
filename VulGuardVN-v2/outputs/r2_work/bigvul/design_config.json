@@ -1,0 +1,11 @@
+{
+ "PHASE": "design",
+ "KIT_DIR": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/advisor_kits/VulGuardVN_Devign_BigVul_R2",
+ "RECORDS": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/r2_work/bigvul/source/records.csv",
+ "ROLES": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/r2_work/bigvul/roles.csv",
+ "NEAR_MAP": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/r2_work/bigvul/near/near.csv",
+ "NEAR_METHOD": "Devign lexical v1 (base/lexical_design.py sha256 6335858e718212fe0c13fd5c4357190c87849833e848e6acf09dcd893e7069c8 via bigvul/near_map.py): whitespace-insensitive exact or C-token 5-shingle Jaccard >= 0.85; connected components over all 188,636 before-change rows across projects; no labels or commits used",
+ "WORK": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/r2_work/bigvul",
+ "PLAN_DIR": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/r2_work/bigvul/bv_plan",
+ "SCORE_DIR": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/r2_work/bigvul/bv_cpu"
+}

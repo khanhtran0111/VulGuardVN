@@ -1,5 +1,8 @@
 # VulGuard v2 — pipeline chạy local
 
+> **Experiment outputs.** Code, protocol locks, logs, notebooks (with English copies) and
+> per-ID results of the split and formatting study are in [outputs/](outputs/README.md).
+
 Cài đặt đầy đủ của [VulGuard_v2_implementation_plan.md](VulGuard_v2_implementation_plan.md), chạy hoàn toàn trên
 máy local (Quadro P2000 4 GB, 12 nhân, 30 GB RAM). Không cần Kaggle, không cần API trả phí.
 

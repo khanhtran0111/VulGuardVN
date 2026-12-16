@@ -1,0 +1,4 @@
+Seed 43: {'python': '3.13.16', 'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'tokenizers': '0.23.3', 'numpy': '2.1.3', 'device': 'cuda', 'hardware': 'Tesla T4'}
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9836.62it/s]
+Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state
+Finished seed 43 in 2163s. scores sha eb564cf7224364c7b06e371d5b5838e645200cc6165dec4c4af8026a5104f119

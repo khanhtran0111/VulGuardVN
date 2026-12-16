@@ -1,0 +1,299 @@
+{
+  "cohorts": {
+    "all_test": {
+      "arm_auc": {
+        "cx": {
+          "control": 0.5662020840133036,
+          "exposed": 0.6026957842293655
+        },
+        "cx_dao": {
+          "control": 0.5526827018264113,
+          "exposed": 0.5181559476380193
+        },
+        "raw": {
+          "control": 0.5662020840133036,
+          "exposed": 0.6026957842293655
+        }
+      },
+      "groups": 1899,
+      "metrics": {
+        "delta_cx": {
+          "ci95": [
+            0.02791153941461836,
+            0.045113042221276496
+          ],
+          "point": 0.03649370021606191,
+          "valid_draws": 1000
+        },
+        "delta_cx_dao": {
+          "ci95": [
+            -0.045365106159632254,
+            -0.023706193407619685
+          ],
+          "point": -0.03452675418839202,
+          "valid_draws": 1000
+        },
+        "delta_raw": {
+          "ci95": [
+            0.02791153941461836,
+            0.045113042221276496
+          ],
+          "point": 0.03649370021606191,
+          "valid_draws": 1000
+        },
+        "delta_raw_minus_delta_cx": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "point": 0.0,
+          "valid_draws": 1000
+        },
+        "interaction_cx_minus_cx_dao": {
+          "ci95": [
+            0.051850385149995466,
+            0.08921968342389336
+          ],
+          "point": 0.07102045440445393,
+          "valid_draws": 1000
+        },
+        "raw_minus_cx_control": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "point": 0.0,
+          "valid_draws": 1000
+        },
+        "raw_minus_cx_exposed": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "point": 0.0,
+          "valid_draws": 1000
+        }
+      },
+      "n": 2732,
+      "n_positive": 1255
+    },
+    "exposed_test": {
+      "arm_auc": {
+        "cx": {
+          "control": 0.5853585036573606,
+          "exposed": 0.6595464755274361
+        },
+        "cx_dao": {
+          "control": 0.554806018768963,
+          "exposed": 0.47080138532822163
+        },
+        "raw": {
+          "control": 0.5853585036573606,
+          "exposed": 0.6595464755274361
+        }
+      },
+      "groups": 907,
+      "metrics": {
+        "delta_cx": {
+          "ci95": [
+            0.06258360350081284,
+            0.08761447919880312
+          ],
+          "point": 0.07418797187007542,
+          "valid_draws": 1000
+        },
+        "delta_cx_dao": {
+          "ci95": [
+            -0.10116096074818587,
+            -0.0681084478547891
+          ],
+          "point": -0.08400463344074133,
+          "valid_draws": 1000
+        },
+        "delta_raw": {
+          "ci95": [
+            0.06258360350081284,
+            0.08761447919880312
+          ],
+          "point": 0.07418797187007542,
+          "valid_draws": 1000
+        },
+        "delta_raw_minus_delta_cx": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "point": 0.0,
+          "valid_draws": 1000
+        },
+        "interaction_cx_minus_cx_dao": {
+          "ci95": [
+            0.13228451479985887,
+            0.18581238641359463
+          ],
+          "point": 0.15819260531081675,
+          "valid_draws": 1000
+        },
+        "raw_minus_cx_control": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "point": 0.0,
+          "valid_draws": 1000
+        },
+        "raw_minus_cx_exposed": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "point": 0.0,
+          "valid_draws": 1000
+        }
+      },
+      "n": 1185,
+      "n_positive": 488
+    },
+    "unexposed_test": {
+      "arm_auc": {
+        "cx": {
+          "control": 0.5463318624009628,
+          "exposed": 0.5536647945709223
+        },
+        "cx_dao": {
+          "control": 0.5464003944773176,
+          "exposed": 0.5475086082973958
+        },
+        "raw": {
+          "control": 0.5463318624009628,
+          "exposed": 0.5536647945709223
+        }
+      },
+      "groups": 992,
+      "metrics": {
+        "delta_cx": {
+          "ci95": [
+            -0.0027343091613500955,
+            0.017242162665066153
+          ],
+          "point": 0.007332932169959561,
+          "valid_draws": 1000
+        },
+        "delta_cx_dao": {
+          "ci95": [
+            -0.011347353347016195,
+            0.013925577721492055
+          ],
+          "point": 0.0011082138200781966,
+          "valid_draws": 1000
+        },
+        "delta_raw": {
+          "ci95": [
+            -0.0027343091613500955,
+            0.017242162665066153
+          ],
+          "point": 0.007332932169959561,
+          "valid_draws": 1000
+        },
+        "delta_raw_minus_delta_cx": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "point": 0.0,
+          "valid_draws": 1000
+        },
+        "interaction_cx_minus_cx_dao": {
+          "ci95": [
+            -0.015252035633711983,
+            0.02692321414754316
+          ],
+          "point": 0.006224718349881364,
+          "valid_draws": 1000
+        },
+        "raw_minus_cx_control": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "point": 0.0,
+          "valid_draws": 1000
+        },
+        "raw_minus_cx_exposed": {
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "point": 0.0,
+          "valid_draws": 1000
+        }
+      },
+      "n": 1547,
+      "n_positive": 767
+    }
+  },
+  "lock_sha256": "f2c67bba458432dc4ea0c386f1f0d2c8e11b7e292dc52d07c3af8556b58f7dc4",
+  "meta": {
+    "cx": {
+      "scores_sha256": "4edbd395b80b39d6b33306dbb73874786106120668293109d99f1e02c8035b7e",
+      "versions": {
+        "numpy": "2.3.5",
+        "python": "3.12.16",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.17.1"
+      }
+    },
+    "cx_dao": {
+      "scores_sha256": "1ec8efe81a8150b7bcfa2d954c412901f5db967280f45fc22f9da03477214c70",
+      "versions": {
+        "numpy": "2.3.5",
+        "python": "3.12.16",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.17.1"
+      }
+    },
+    "raw": {
+      "scores_sha256": "4edbd395b80b39d6b33306dbb73874786106120668293109d99f1e02c8035b7e",
+      "versions": {
+        "numpy": "2.3.5",
+        "python": "3.12.16",
+        "scikit-learn": "1.8.0",
+        "scipy": "1.17.1"
+      }
+    }
+  },
+  "model": "tfidf",
+  "scope": "Paired 1000 group-bootstrap draws for all six columns, conditional on the fit, archived split and substitution design. Follow-up locus is exposed_test. cx deletes legitimate layout too. Flips change class composition and UniXcoder class weights; sign reversal is not required.",
+  "seed": 42,
+  "tfidf_cx_vs_raw": {
+    "bit_identical": true,
+    "identical_stable_ranks": true,
+    "max_abs_logit_difference": 0.0,
+    "n_changed_rank_positions": {
+      "control": 0,
+      "exposed": 0
+    },
+    "tolerance_abs": 1e-09,
+    "within_tolerance": true
+  },
+  "variants": {
+    "cx": {
+      "design_sha256": "f47fbb317258013dbceb93fb9c2ea768eb913a08070be248112e02585d1bd3e1",
+      "donor_negative": 517,
+      "donor_positive": 390,
+      "raw_sha256": "b238b4fc411509c4cec9c5c5ff004468787dae4d25074d478133527050562c08",
+      "train_negative_each_arm": 5347,
+      "train_positive_each_arm": 5945,
+      "unixcoder_positive_weight": 0.8994112699747687
+    },
+    "cx_dao": {
+      "design_sha256": "3d26d76501dd4949fffa0fb14ad5b1bd9e6649e8883f101de054b0a3bc2806b5",
+      "donor_negative": 390,
+      "donor_positive": 517,
+      "raw_sha256": "d1d213e19bd8052620edb384fcb0dfffb2d3d61b011deff07caaf9c40669a6da",
+      "train_negative_each_arm": 5220,
+      "train_positive_each_arm": 6072,
+      "unixcoder_positive_weight": 0.8596837944664032
+    }
+  }
+}

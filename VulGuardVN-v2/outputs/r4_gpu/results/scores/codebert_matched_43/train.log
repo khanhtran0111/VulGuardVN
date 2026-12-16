@@ -1,0 +1,28 @@
+{"epoch": 1, "train_seconds": 523.8814554214478, "mean_loss": 0.6812192960353406, "max_memory_gb": [5.202565670013428, 4.211481094360352], "valid_seconds": 35.4467933177948, "valid_acc": 0.597}
+{"epoch": 2, "train_seconds": 543.7329196929932, "mean_loss": 0.6466425482008061, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.46908187866211, "valid_acc": 0.6054}
+{"epoch": 3, "train_seconds": 544.4452040195465, "mean_loss": 0.5853970379894484, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.4458281993866, "valid_acc": 0.6277}
+{"epoch": 4, "train_seconds": 544.029426574707, "mean_loss": 0.5225287306101684, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.41983437538147, "valid_acc": 0.619}
+{"epoch": 5, "train_seconds": 543.5791440010071, "mean_loss": 0.47204263719080697, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.15711188316345, "valid_acc": 0.6234}
+codebert_matched_43 VALIDATION_ONLY, best epoch 3
+DONE codebert_matched_43 best epoch 3
+
+--- stderr ---
+
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 197/197 [00:00<00:00, 13651.62it/s]
+[transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: /root/.cache/huggingface/hub/models--microsoft--codebert-base/snapshots/3b0952feddeffad0063f274080e3c23d75e7eb39
+Key                        | Status     | 
+---------------------------+------------+-
+pooler.dense.bias          | UNEXPECTED | 
+pooler.dense.weight        | UNEXPECTED | 
+classifier.out_proj.bias   | MISSING    | 
+classifier.dense.bias      | MISSING    | 
+classifier.out_proj.weight | MISSING    | 
+classifier.dense.weight    | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (740 > 512). Running this sequence through the model will result in indexing errors
+/usr/local/lib/python3.13/dist-packages/torch/autograd/function.py:596: UserWarning: Was asked to gather along dimension 0, but all input tensors were scalars; will instead unsqueeze and return a vector.
+  return super().apply(*args, **kwargs)  # type: ignore[misc]

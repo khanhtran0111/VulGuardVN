@@ -1,0 +1,49 @@
+7.5s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.5s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.5s 3 0.00s - to python to disable frozen modules.
+7.5s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.0s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.0s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.0s 7 0.00s - to python to disable frozen modules.
+8.0s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+12.2s 9 KIT_DIR /kaggle/working/format_kit/VulGuardVN_FormatFollowup | khớp 21 tệp với format.lock.json
+14.1s 10 Đã đối chiếu 4 tệp của 1 nguồn.
+15.9s 11 Giai đoạn tokens · /kaggle/working/vg_followup
+17.3s 12 Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+17.3s 13 Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 59.22it/s]
+17.4s 14 Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+17.4s 15 Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 59.22it/s]
+17.4s 16 
+17.4s 17 Fetching 5 files:   0%|          | 0/5 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+17.4s 18 Fetching 5 files: 100%|██████████| 5/5 [00:00<00:00, 59.22it/s]
+43.9s 19 Wrote token_visibility.csv
+44.1s 20 Wrote token_visibility.csv
+47.0s 21 Đã đối chiếu 4 tệp của 1 nguồn.
+47.0s 22 Giai đoạn raw-control · /kaggle/working/vg_followup
+50.0s 23 Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]
+56.5s 24 Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:06<00:00,  1.13s/it]Fetching 6 files: 100%|██████████| 6/6 [00:06<00:00,  1.13s/it]
+56.7s 25 Fetching 6 files: 100%|██████████| 6/6 [00:06<00:00,  1.13s/it]Fetching 6 files: 100%|██████████| 6/6 [00:06<00:00,  1.13s/it]
+56.7s 26 
+56.7s 27 Fetching 6 files: 100%|██████████| 6/6 [00:06<00:00,  1.13s/it]Fetching 6 files: 100%|██████████| 6/6 [00:06<00:00,  1.13s/it]
+68.9s 28 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 15521.17it/s]
+69.1s 29 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 15521.17it/s]
+69.1s 30 
+69.1s 31 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 15521.17it/s]
+69.3s 32 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+69.5s 33 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+69.5s 34 
+69.5s 35 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+1601.2s 36 Finished epoch 1/2
+1601.4s 37 Finished epoch 1/2
+3139.3s 38 Finished epoch 2/2
+3139.5s 39 Finished epoch 2/2
+3326.2s 40 Replayed raw test logits match the archive on all locked IDs. This establishes observed prediction agreement, not checkpoint identity.
+3326.4s 41 Replayed raw test logits match the archive on all locked IDs. This establishes observed prediction agreement, not checkpoint identity.
+3329.9s 42 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+3329.9s 43 cells[i][c] = re.sub('\\\\\|', '|', cell)
+3330.0s 44 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+3330.0s 45 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+3330.7s 46 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+3330.8s 47 [NbConvertApp] Writing 19501 bytes to __notebook__.ipynb
+3333.3s 48 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+3333.8s 49 [NbConvertApp] Writing 321252 bytes to __results__.html

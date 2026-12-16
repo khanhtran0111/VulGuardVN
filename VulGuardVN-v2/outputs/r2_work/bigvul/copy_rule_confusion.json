@@ -1,0 +1,136 @@
+{
+ "definition": "Exact definition and confusion counts of the Big-Vul copy-label rule reported as F1 ~0.09 (cpu_followups/bigvul_audit.py).\nSplit: function-level i.i.d. 80/10/10 via numpy default_rng(seed).random(n) over rows in source order (<0.8 train, <0.9 valid, else test).\nRule A (copy max label): for a test function, if >=1 TRAIN function shares its (project, commit), predict the maximum\ntraining label among them (1 if any same-commit training function is vulnerable); otherwise predict 0. Validation unused.\nRule B (copy majority): predict 1 if the mean training label among same-commit training functions is > 0.5; else 0.",
+ "records_sha256_note": "records.csv from bigvul/prepare_source.py",
+ "splits": [
+  {
+   "seed": 1,
+   "train_rows": 150866,
+   "test_rows": 18846,
+   "test_positives": 1049,
+   "covered_test_rows": 18809,
+   "coverage": 0.998,
+   "copy_max_label": {
+    "tp": 802,
+    "fp": 15819,
+    "fn": 247,
+    "tn": 1978,
+    "precision": 0.0483,
+    "recall": 0.7645,
+    "f1": 0.0908
+   },
+   "copy_majority_label": {
+    "tp": 104,
+    "fp": 73,
+    "fn": 945,
+    "tn": 17724,
+    "precision": 0.5876,
+    "recall": 0.0991,
+    "f1": 0.1697
+   }
+  },
+  {
+   "seed": 7,
+   "train_rows": 150963,
+   "test_rows": 18727,
+   "test_positives": 1047,
+   "covered_test_rows": 18686,
+   "coverage": 0.9978,
+   "copy_max_label": {
+    "tp": 792,
+    "fp": 15578,
+    "fn": 255,
+    "tn": 2102,
+    "precision": 0.0484,
+    "recall": 0.7564,
+    "f1": 0.0909
+   },
+   "copy_majority_label": {
+    "tp": 104,
+    "fp": 59,
+    "fn": 943,
+    "tn": 17621,
+    "precision": 0.638,
+    "recall": 0.0993,
+    "f1": 0.1719
+   }
+  },
+  {
+   "seed": 21,
+   "train_rows": 150660,
+   "test_rows": 19065,
+   "test_positives": 1127,
+   "covered_test_rows": 19026,
+   "coverage": 0.998,
+   "copy_max_label": {
+    "tp": 870,
+    "fp": 15892,
+    "fn": 257,
+    "tn": 2046,
+    "precision": 0.0519,
+    "recall": 0.772,
+    "f1": 0.0973
+   },
+   "copy_majority_label": {
+    "tp": 92,
+    "fp": 71,
+    "fn": 1035,
+    "tn": 17867,
+    "precision": 0.5644,
+    "recall": 0.0816,
+    "f1": 0.1426
+   }
+  },
+  {
+   "seed": 42,
+   "train_rows": 150920,
+   "test_rows": 19018,
+   "test_positives": 1122,
+   "covered_test_rows": 18976,
+   "coverage": 0.9978,
+   "copy_max_label": {
+    "tp": 846,
+    "fp": 15851,
+    "fn": 276,
+    "tn": 2045,
+    "precision": 0.0507,
+    "recall": 0.754,
+    "f1": 0.095
+   },
+   "copy_majority_label": {
+    "tp": 98,
+    "fp": 87,
+    "fn": 1024,
+    "tn": 17809,
+    "precision": 0.5297,
+    "recall": 0.0873,
+    "f1": 0.15
+   }
+  },
+  {
+   "seed": 100,
+   "train_rows": 150978,
+   "test_rows": 18939,
+   "test_positives": 1104,
+   "covered_test_rows": 18894,
+   "coverage": 0.9976,
+   "copy_max_label": {
+    "tp": 859,
+    "fp": 15930,
+    "fn": 245,
+    "tn": 1905,
+    "precision": 0.0512,
+    "recall": 0.7781,
+    "f1": 0.096
+   },
+   "copy_majority_label": {
+    "tp": 99,
+    "fp": 74,
+    "fn": 1005,
+    "tn": 17761,
+    "precision": 0.5723,
+    "recall": 0.0897,
+    "f1": 0.1551
+   }
+  }
+ ]
+}

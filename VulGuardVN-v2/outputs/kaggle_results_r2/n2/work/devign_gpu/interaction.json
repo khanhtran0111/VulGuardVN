@@ -1,0 +1,301 @@
+{
+  "cohorts": {
+    "all_test": {
+      "arm_auc": {
+        "cx": {
+          "control": 0.5894194380231276,
+          "exposed": 0.6085763917923431
+        },
+        "cx_dao": {
+          "control": 0.5644466143550375,
+          "exposed": 0.5448912542113199
+        },
+        "raw": {
+          "control": 0.6259387635645637,
+          "exposed": 0.6482268623542391
+        }
+      },
+      "groups": 1899,
+      "metrics": {
+        "delta_cx": {
+          "ci95": [
+            0.009949850618597609,
+            0.029753093691016176
+          ],
+          "point": 0.019156953769215557,
+          "valid_draws": 1000
+        },
+        "delta_cx_dao": {
+          "ci95": [
+            -0.028500937581969112,
+            -0.010207779230465215
+          ],
+          "point": -0.019555360143717615,
+          "valid_draws": 1000
+        },
+        "delta_raw": {
+          "ci95": [
+            0.014582121688491618,
+            0.03000298438869671
+          ],
+          "point": 0.022288098789675415,
+          "valid_draws": 1000
+        },
+        "delta_raw_minus_delta_cx": {
+          "ci95": [
+            -0.006636976567629194,
+            0.012388648060296999
+          ],
+          "point": 0.003131145020459858,
+          "valid_draws": 1000
+        },
+        "interaction_cx_minus_cx_dao": {
+          "ci95": [
+            0.024036924449932225,
+            0.054445961923202627
+          ],
+          "point": 0.03871231391293317,
+          "valid_draws": 1000
+        },
+        "raw_minus_cx_control": {
+          "ci95": [
+            0.023114750712466523,
+            0.05051413489781215
+          ],
+          "point": 0.03651932554143611,
+          "valid_draws": 1000
+        },
+        "raw_minus_cx_exposed": {
+          "ci95": [
+            0.0262701992244792,
+            0.05210823432075966
+          ],
+          "point": 0.03965047056189597,
+          "valid_draws": 1000
+        }
+      },
+      "n": 2732,
+      "n_positive": 1255
+    },
+    "exposed_test": {
+      "arm_auc": {
+        "cx": {
+          "control": 0.5955235552837689,
+          "exposed": 0.6391502222640356
+        },
+        "cx_dao": {
+          "control": 0.5503401580544253,
+          "exposed": 0.49948549991768
+        },
+        "raw": {
+          "control": 0.6233330197332831,
+          "exposed": 0.6730366676858668
+        }
+      },
+      "groups": 907,
+      "metrics": {
+        "delta_cx": {
+          "ci95": [
+            0.023663863782466425,
+            0.06116293324519091
+          ],
+          "point": 0.04362666698026674,
+          "valid_draws": 1000
+        },
+        "delta_cx_dao": {
+          "ci95": [
+            -0.06788636436872358,
+            -0.03540425392652925
+          ],
+          "point": -0.05085465813674528,
+          "valid_draws": 1000
+        },
+        "delta_raw": {
+          "ci95": [
+            0.03645313393542303,
+            0.06330716008049496
+          ],
+          "point": 0.04970364795258364,
+          "valid_draws": 1000
+        },
+        "delta_raw_minus_delta_cx": {
+          "ci95": [
+            -0.010085527800078575,
+            0.023240079717387774
+          ],
+          "point": 0.006076980972316903,
+          "valid_draws": 1000
+        },
+        "interaction_cx_minus_cx_dao": {
+          "ci95": [
+            0.06436347195023837,
+            0.12161179360850584
+          ],
+          "point": 0.09448132511701202,
+          "valid_draws": 1000
+        },
+        "raw_minus_cx_control": {
+          "ci95": [
+            0.005613454549257444,
+            0.048971363149537754
+          ],
+          "point": 0.027809464449514265,
+          "valid_draws": 1000
+        },
+        "raw_minus_cx_exposed": {
+          "ci95": [
+            0.013118169117844048,
+            0.05593894207100598
+          ],
+          "point": 0.03388644542183117,
+          "valid_draws": 1000
+        }
+      },
+      "n": 1185,
+      "n_positive": 488
+    },
+    "unexposed_test": {
+      "arm_auc": {
+        "cx": {
+          "control": 0.5799827834052085,
+          "exposed": 0.5801399057266071
+        },
+        "cx_dao": {
+          "control": 0.5681133620833752,
+          "exposed": 0.5735240530872865
+        },
+        "raw": {
+          "control": 0.622578811887808,
+          "exposed": 0.625017550897603
+        }
+      },
+      "groups": 992,
+      "metrics": {
+        "delta_cx": {
+          "ci95": [
+            -0.01143573425743048,
+            0.010237619939882439
+          ],
+          "point": 0.00015712232139863946,
+          "valid_draws": 1000
+        },
+        "delta_cx_dao": {
+          "ci95": [
+            -0.005940864343236904,
+            0.019027474932973857
+          ],
+          "point": 0.005410691003911339,
+          "valid_draws": 1000
+        },
+        "delta_raw": {
+          "ci95": [
+            -0.008799585862545244,
+            0.012398687540387004
+          ],
+          "point": 0.0024387390097950767,
+          "valid_draws": 1000
+        },
+        "delta_raw_minus_delta_cx": {
+          "ci95": [
+            -0.010031247289941486,
+            0.014669739308882122
+          ],
+          "point": 0.0022816166883964373,
+          "valid_draws": 1000
+        },
+        "interaction_cx_minus_cx_dao": {
+          "ci95": [
+            -0.025214151899351625,
+            0.013081356380018921
+          ],
+          "point": -0.005253568682512699,
+          "valid_draws": 1000
+        },
+        "raw_minus_cx_control": {
+          "ci95": [
+            0.02239956850929537,
+            0.06231720776723397
+          ],
+          "point": 0.04259602848259947,
+          "valid_draws": 1000
+        },
+        "raw_minus_cx_exposed": {
+          "ci95": [
+            0.025624749668160213,
+            0.06341869666198531
+          ],
+          "point": 0.044877645170995906,
+          "valid_draws": 1000
+        }
+      },
+      "n": 1547,
+      "n_positive": 767
+    }
+  },
+  "lock_sha256": "f2c67bba458432dc4ea0c386f1f0d2c8e11b7e292dc52d07c3af8556b58f7dc4",
+  "meta": {
+    "cx": {
+      "scores_sha256": "4071ab6e7e60f2d426c76de71e337ae8b8c137c8c3289d4ede0fa87449ee39ea",
+      "versions": {
+        "device": "cuda",
+        "hardware": "Tesla T4",
+        "numpy": "2.1.3",
+        "python": "3.13.16",
+        "tokenizers": "0.23.3",
+        "torch": "2.11.0+cu130",
+        "torch_cuda": "13.0",
+        "transformers": "5.20.2"
+      }
+    },
+    "cx_dao": {
+      "scores_sha256": "f9d11e09b7525fd55959f306ecb188bad292b046208310a82cc7e0011060d122",
+      "versions": {
+        "device": "cuda",
+        "hardware": "Tesla T4",
+        "numpy": "2.1.3",
+        "python": "3.13.16",
+        "tokenizers": "0.23.3",
+        "torch": "2.11.0+cu130",
+        "torch_cuda": "13.0",
+        "transformers": "5.20.2"
+      }
+    },
+    "raw": {
+      "scores_sha256": "b59ea0502ae224ea554aa0fc3e43cf75c134d700ff54004015a2c280e18b0884",
+      "versions": {
+        "device": "cuda",
+        "hardware": "Tesla T4",
+        "numpy": "2.1.3",
+        "python": "3.13.16",
+        "tokenizers": "0.23.3",
+        "torch": "2.11.0+cu130",
+        "torch_cuda": "13.0",
+        "transformers": "5.20.2"
+      }
+    }
+  },
+  "model": "unixcoder",
+  "scope": "Paired 1000 group-bootstrap draws for all six columns, conditional on the fit, archived split and substitution design. Follow-up locus is exposed_test. cx deletes legitimate layout too. Flips change class composition and UniXcoder class weights; sign reversal is not required.",
+  "seed": 42,
+  "tfidf_cx_vs_raw": null,
+  "variants": {
+    "cx": {
+      "design_sha256": "f47fbb317258013dbceb93fb9c2ea768eb913a08070be248112e02585d1bd3e1",
+      "donor_negative": 517,
+      "donor_positive": 390,
+      "raw_sha256": "b238b4fc411509c4cec9c5c5ff004468787dae4d25074d478133527050562c08",
+      "train_negative_each_arm": 5347,
+      "train_positive_each_arm": 5945,
+      "unixcoder_positive_weight": 0.8994112699747687
+    },
+    "cx_dao": {
+      "design_sha256": "3d26d76501dd4949fffa0fb14ad5b1bd9e6649e8883f101de054b0a3bc2806b5",
+      "donor_negative": 390,
+      "donor_positive": 517,
+      "raw_sha256": "d1d213e19bd8052620edb384fcb0dfffb2d3d61b011deff07caaf9c40669a6da",
+      "train_negative_each_arm": 5220,
+      "train_positive_each_arm": 6072,
+      "unixcoder_positive_weight": 0.8596837944664032
+    }
+  }
+}

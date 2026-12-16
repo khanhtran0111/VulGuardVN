@@ -1,0 +1,15 @@
+{
+  "checkpoint_meta_sha256": null,
+  "end_utc": "2026-12-13T17:46:30+00:00",
+  "identity": {
+    "dataset": "bigvul",
+    "job": "cx",
+    "lock_sha256": "cf9bc6d0cfc1ced18036af856b9f539cf74ebb831edfb5b05a6201c36d6e87c8",
+    "seed": 43
+  },
+  "request_sha256": "3c911f98789fc14dd1a569ffd183f7bc9cd81caa8930b65a59bd805846afba50",
+  "resumed_checkpoint": false,
+  "scores_sha256": "d724ed389ce48bd4ef49842731011507855b5155eb00eb7f20be55a8cadcd694",
+  "seconds_this_attempt": 3331.623828903,
+  "start_utc": "2026-12-13T16:50:58+00:00"
+}

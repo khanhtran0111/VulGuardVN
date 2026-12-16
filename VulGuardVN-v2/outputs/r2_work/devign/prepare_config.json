@@ -1,0 +1,7 @@
+{
+ "PHASE": "prepare",
+ "KIT_DIR": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/advisor_kits/VulGuardVN_Devign_BigVul_R2",
+ "FUNCTIONS": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/vgp/data/devign/function.json",
+ "WORK": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/r2_work/devign",
+ "PREPARED": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/r2_work/devign/devign_variants"
+}

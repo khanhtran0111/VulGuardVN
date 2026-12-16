@@ -1,0 +1,18 @@
+{
+  "session": "20261208T033307Z",
+  "run_tag": "pipeline_split1",
+  "completed": [
+    "data",
+    "embeddings",
+    "twins",
+    "split",
+    "features",
+    "finetune",
+    "prefilter",
+    "scores",
+    "skip",
+    "cpg_dev"
+  ],
+  "stopped": "SessionBudgetExhausted: LLM dev: stopped at function 4192/6507; the next session resumes from the cache",
+  "error": null
+}

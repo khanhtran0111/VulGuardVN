@@ -1,0 +1,27 @@
+{
+  "source": "/tmp/vgp_cache/v2src_da7078e86cc4/khanhtran0111-VulGuardVN-da7078e/VulGuardVN-v2/v2",
+  "how": "github_zip",
+  "commit": "da7078e86cc4840e980dcb40473b05d26a561ef9",
+  "tree_sha256_before_patch": "343c02e381b9949ab54d993ce0e1e7a9b347bda5e07765a40963438e35eeb30c",
+  "precall_patch": "already_applied",
+  "configs": {
+    "prefilter": {
+      "folds": 5,
+      "epochs": 2,
+      "max_len": 512,
+      "batch_size": 16,
+      "grad_accum": 2,
+      "length_bucketing": true,
+      "lr": 2e-05,
+      "lr_schedule": "constant",
+      "warmup_ratio": 0.06,
+      "weight_decay": 0.01,
+      "max_neg": 30000,
+      "pos_weight_cap": 20.0,
+      "seed": 42,
+      "save_models": true
+    },
+    "cuda": true
+  },
+  "tree_sha256_after_patch": "9a763d68f4ac4d6ab08f8ed1cf3f3e5f861dffef2c85b8420573a1f73ffad50c"
+}

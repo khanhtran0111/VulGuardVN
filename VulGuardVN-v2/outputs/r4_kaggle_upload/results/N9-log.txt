@@ -1,0 +1,84 @@
+9.0s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.0s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.0s 3 0.00s - to python to disable frozen modules.
+9.0s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.7s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.7s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.7s 7 0.00s - to python to disable frozen modules.
+9.7s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+36.9s 9 function.json /kaggle/input/datasets/carlostran/vg-r2-dataset/data/devign/function.json
+36.9s 10 kit /kaggle/input/datasets/carlostran/vg-r4-dataset/Journal_R4
+37.2s 11 trainer /kaggle/input/datasets/carlostran/vg-r4-dataset/code/r4_train.py 939b9fd08dc422bbdbebf64cbd2b11b5b43865bcc0b7447e065a23fed3671bb6
+38.4s 12 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+38.4s 13 
+38.4s 14 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+45.7s 15 model /root/.cache/huggingface/hub/models--microsoft--codebert-base/snapshots/3b0952feddeffad0063f274080e3c23d75e7eb39
+63.3s 16 GPUs 2 ['Tesla T4', 'Tesla T4'] torch 2.11.0+cu130 transformers 5.20.2
+4944.1s 17 codebert_full_123456 exit 0 minutes 81.2
+4944.1s 18 8598129, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.46838092803955, "valid_acc": 0.6428}
+4944.1s 19 {"epoch": 3, "train_seconds": 918.689900636673, "mean_loss": 0.5357604558698255, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.371424198150635, "valid_acc": 0.631}
+4944.1s 20 {"epoch": 4, "train_seconds": 918.0638778209686, "mean_loss": 0.47461306424825117, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.457525968551636, "valid_acc": 0.66}
+4944.1s 21 {"epoch": 5, "train_seconds": 917.8267598152161, "mean_loss": 0.4277898027162077, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.50276160240173, "valid_acc": 0.6413}
+4944.1s 22 codebert_full_123456 VALIDATION_ONLY, best epoch 4
+4944.1s 23 DONE codebert_full_123456 best epoch 4
+4944.1s 24 
+7937.3s 25 codebert_matched_123456 exit 0 minutes 49.9
+7937.3s 26 "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.39313626289368, "valid_acc": 0.6025}
+7937.3s 27 {"epoch": 3, "train_seconds": 544.1562070846558, "mean_loss": 0.580890394322038, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.390029430389404, "valid_acc": 0.6116}
+7937.3s 28 {"epoch": 4, "train_seconds": 544.1487078666687, "mean_loss": 0.5137051783927321, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.34770917892456, "valid_acc": 0.6171}
+7937.3s 29 {"epoch": 5, "train_seconds": 544.5760872364044, "mean_loss": 0.4551520603836026, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.327824115753174, "valid_acc": 0.6124}
+7937.3s 30 codebert_matched_123456 VALIDATION_ONLY, best epoch 4
+7937.3s 31 DONE codebert_matched_123456 best epoch 4
+7937.3s 32 
+10928.2s 33 codebert_clean_123456 exit 0 minutes 49.8
+10928.2s 34 7831, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.37387728691101, "valid_acc": 0.597}
+10928.2s 35 {"epoch": 3, "train_seconds": 544.1300873756409, "mean_loss": 0.5884571655956155, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.38422775268555, "valid_acc": 0.5637}
+10928.2s 36 {"epoch": 4, "train_seconds": 544.1256074905396, "mean_loss": 0.5242330747709677, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.5746693611145, "valid_acc": 0.5794}
+10928.2s 37 {"epoch": 5, "train_seconds": 543.7471051216125, "mean_loss": 0.46811695496734257, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.577345848083496, "valid_acc": 0.5769}
+10928.2s 38 codebert_clean_123456 VALIDATION_ONLY, best epoch 2
+10928.2s 39 DONE codebert_clean_123456 best epoch 2
+10928.2s 40 
+13918.4s 41 codebert_matched_43 exit 0 minutes 49.8
+13918.4s 42 5482008061, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.46908187866211, "valid_acc": 0.6054}
+13918.4s 43 {"epoch": 3, "train_seconds": 544.4452040195465, "mean_loss": 0.5853970379894484, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.4458281993866, "valid_acc": 0.6277}
+13918.4s 44 {"epoch": 4, "train_seconds": 544.029426574707, "mean_loss": 0.5225287306101684, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.41983437538147, "valid_acc": 0.619}
+13918.4s 45 {"epoch": 5, "train_seconds": 543.5791440010071, "mean_loss": 0.47204263719080697, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.15711188316345, "valid_acc": 0.6234}
+13918.4s 46 codebert_matched_43 VALIDATION_ONLY, best epoch 3
+13918.4s 47 DONE codebert_matched_43 best epoch 3
+13918.4s 48 
+16909.7s 49 codebert_clean_43 exit 0 minutes 49.9
+16909.7s 50 2990613906614, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.38364553451538, "valid_acc": 0.5805}
+16909.7s 51 {"epoch": 3, "train_seconds": 544.262891292572, "mean_loss": 0.6207797661164854, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.47557878494263, "valid_acc": 0.5831}
+16909.7s 52 {"epoch": 4, "train_seconds": 544.2047452926636, "mean_loss": 0.5645662970637565, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.44964599609375, "valid_acc": 0.5816}
+16909.7s 53 {"epoch": 5, "train_seconds": 544.4242494106293, "mean_loss": 0.5147813611823335, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.44962739944458, "valid_acc": 0.5761}
+16909.7s 54 codebert_clean_43 VALIDATION_ONLY, best epoch 3
+16909.7s 55 DONE codebert_clean_43 best epoch 3
+16909.7s 56 
+19902.3s 57 codebert_matched_44 exit 0 minutes 49.9
+19902.3s 58 0377356, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.51259160041809, "valid_acc": 0.6018}
+19902.3s 59 {"epoch": 3, "train_seconds": 543.8593826293945, "mean_loss": 0.5778272626713546, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.46011424064636, "valid_acc": 0.6186}
+19902.3s 60 {"epoch": 4, "train_seconds": 544.4735887050629, "mean_loss": 0.5088947177229093, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.51759958267212, "valid_acc": 0.6266}
+19902.3s 61 {"epoch": 5, "train_seconds": 544.6644797325134, "mean_loss": 0.45847593266378267, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.51864767074585, "valid_acc": 0.6164}
+19902.3s 62 codebert_matched_44 VALIDATION_ONLY, best epoch 4
+19902.3s 63 DONE codebert_matched_44 best epoch 4
+19902.3s 64 
+22893.8s 65 codebert_clean_44 exit 0 minutes 49.9
+22893.8s 66 8205486751963, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.49190545082092, "valid_acc": 0.5582}
+22893.8s 67 {"epoch": 3, "train_seconds": 543.8951258659363, "mean_loss": 0.6074126476685403, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.51528334617615, "valid_acc": 0.5637}
+22893.8s 68 {"epoch": 4, "train_seconds": 543.756270647049, "mean_loss": 0.5419347775041613, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.52725434303284, "valid_acc": 0.5684}
+22893.8s 69 {"epoch": 5, "train_seconds": 543.4964385032654, "mean_loss": 0.4883867012655765, "max_memory_gb": [5.334035396575928, 4.333246231079102], "valid_seconds": 35.46380829811096, "valid_acc": 0.5461}
+22893.8s 70 codebert_clean_44 VALIDATION_ONLY, best epoch 4
+22893.8s 71 DONE codebert_clean_44 best epoch 4
+22893.8s 72 
+22902.2s 73 R4_TABLES_OK /kaggle/working/report
+22902.2s 74 
+22902.2s 75 
+22902.3s 76 zip ok
+22905.7s 77 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+22905.7s 78 cells[i][c] = re.sub('\\\\\|', '|', cell)
+22905.9s 79 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+22905.9s 80 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+22906.7s 81 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+22906.8s 82 [NbConvertApp] Writing 50613 bytes to __notebook__.ipynb
+22909.6s 83 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+22910.1s 84 [NbConvertApp] Writing 333227 bytes to __results__.html

@@ -1,0 +1,30 @@
+fold 0/5: fine-tune on 12562 (5569 positive), predict 3142 held-out + 11398 other on cuda (amp=True)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10995.33it/s]
+fold 0 epoch 1/2 step 200/786 loss 0.7760 | 56.0 samples/s | epoch ETA 3 min
+fold 0 epoch 1/2 step 400/786 loss 0.7569 | 55.8 samples/s | epoch ETA 2 min
+fold 0 epoch 1/2 step 600/786 loss 0.7415 | 54.8 samples/s | epoch ETA 1 min
+fold 0 epoch 1 done in 3.8 min
+fold 0 epoch 2/2 step 200/786 loss 0.6452 | 59.0 samples/s | epoch ETA 3 min
+fold 0 epoch 2/2 step 400/786 loss 0.6398 | 56.9 samples/s | epoch ETA 2 min
+fold 0 epoch 2/2 step 600/786 loss 0.6362 | 55.4 samples/s | epoch ETA 1 min
+fold 0 epoch 2 done in 3.8 min
+fold 2/5: fine-tune on 12564 (5570 positive), predict 3140 held-out + 11398 other on cuda (amp=True)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8516.48it/s]
+fold 2 epoch 1/2 step 200/786 loss 0.7771 | 54.0 samples/s | epoch ETA 3 min
+fold 2 epoch 1/2 step 400/786 loss 0.7607 | 54.9 samples/s | epoch ETA 2 min
+fold 2 epoch 1/2 step 600/786 loss 0.7489 | 54.4 samples/s | epoch ETA 1 min
+fold 2 epoch 1 done in 3.9 min
+fold 2 epoch 2/2 step 200/786 loss 0.6849 | 53.0 samples/s | epoch ETA 3 min
+fold 2 epoch 2/2 step 400/786 loss 0.6758 | 54.2 samples/s | epoch ETA 2 min
+fold 2 epoch 2/2 step 600/786 loss 0.6655 | 54.0 samples/s | epoch ETA 1 min
+fold 2 epoch 2 done in 3.9 min
+fold 4/5: fine-tune on 12564 (5570 positive), predict 3140 held-out + 11398 other on cuda (amp=True)
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10607.43it/s]
+fold 4 epoch 1/2 step 200/786 loss 0.7799 | 54.5 samples/s | epoch ETA 3 min
+fold 4 epoch 1/2 step 400/786 loss 0.7608 | 53.3 samples/s | epoch ETA 2 min
+fold 4 epoch 1/2 step 600/786 loss 0.7496 | 53.6 samples/s | epoch ETA 1 min
+fold 4 epoch 1 done in 3.9 min
+fold 4 epoch 2/2 step 200/786 loss 0.6602 | 55.1 samples/s | epoch ETA 3 min
+fold 4 epoch 2/2 step 400/786 loss 0.6522 | 55.3 samples/s | epoch ETA 2 min
+fold 4 epoch 2/2 step 600/786 loss 0.6434 | 55.1 samples/s | epoch ETA 1 min
+fold 4 epoch 2 done in 3.9 min

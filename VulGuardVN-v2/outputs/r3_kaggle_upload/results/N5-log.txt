@@ -1,0 +1,207 @@
+7.9s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.9s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.9s 3 0.00s - to python to disable frozen modules.
+7.9s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.4s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.4s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.4s 7 0.00s - to python to disable frozen modules.
+8.4s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+24.4s 9 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+24.4s 10 
+24.4s 11 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+36.9s 12 KIT /kaggle/input/datasets/carlostran/vg-r3-dataset/R3
+36.9s 13 LOCK /kaggle/input/datasets/carlostran/vg-r3-dataset/locks/devign.lock.json
+36.9s 14 MODEL /root/.cache/huggingface/hub/models--microsoft--unixcoder-base-nine/snapshots/5f0dc256eb0904af496d427451da5d7f90261676
+36.9s 15 GPU 2 ['Tesla T4', 'Tesla T4']
+37.0s 16 KIT /kaggle/input/datasets/carlostran/vg-r3-dataset/R3
+37.0s 17 WORK /kaggle/working/R3_work
+37.0s 18 PHASE gpu_check devign
+37.0s 19 > /usr/bin/python3 -B -u /kaggle/input/datasets/carlostran/vg-r3-dataset/R3/check_gpu.py --model /root/.cache/huggingface/hub/models--microsoft--unixcoder-base-nine/snapshots/5f0dc256eb0904af496d427451da5d7f90261676
+41.9s 20 Synthetic smoke check, no study fit: Tesla T4
+42.1s 21 Synthetic smoke check, no study fit: Tesla T4
+64.6s 22 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11595.01it/s]
+64.8s 23 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11595.01it/s]
+64.8s 24 
+64.8s 25 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11595.01it/s]
+65.0s 26 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+65.2s 27 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+65.2s 28 
+65.2s 29 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+66.1s 30 Finished epoch 1/2
+66.2s 31 Finished epoch 2/2
+66.3s 32 Finished epoch 1/2
+66.3s 33 Finished epoch 2/2
+68.2s 34 Saved fitted state: /tmp/r3-preflight-o21koan6/smoke_state
+68.4s 35 Saved fitted state: /tmp/r3-preflight-o21koan6/smoke_state
+69.4s 36 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7461.57it/s]
+69.6s 37 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7461.57it/s]
+69.6s 38 
+69.6s 39 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7461.57it/s]
+71.4s 40 Reused verified fitted state: /tmp/r3-preflight-o21koan6/smoke_state
+71.6s 41 Reused verified fitted state: /tmp/r3-preflight-o21koan6/smoke_state
+72.2s 42 GPU_CHECK_OK. Synthetic state discarded. No study data used.
+72.4s 43 GPU_CHECK_OK. Synthetic state discarded. No study data used.
+75.4s 44 > /usr/bin/python3 -B -u /kaggle/input/datasets/carlostran/vg-r3-dataset/R3/r3.py run devign --data /kaggle/input/datasets/carlostran/vg-r2-dataset/data/devign/function.json --model /root/.cache/huggingface/hub/models--microsoft--unixcoder-base-nine/snapshots/5f0dc256eb0904af496d427451da5d7f90261676 --lock /kaggle/input/datasets/carlostran/vg-r3-dataset/locks/devign.lock.json --out /kaggle/working/R3_work/runs --stage all --gpus 2 --seeds 43 44
+77.2s 45 10 requested tasks, 2 GPU worker(s).
+77.4s 46 10 requested tasks, 2 GPU worker(s).
+79.7s 47 Seed 44: {'python': '3.13.16', 'cuda': '13.0', 'hardware': 'Tesla T4', 'torch': '2.11.0+cu130', 'numpy': '2.1.3', 'transformers': '5.20.2', 'tokenizers': '0.23.3'}
+79.8s 48 Seed 43: {'python': '3.13.16', 'cuda': '13.0', 'hardware': 'Tesla T4', 'torch': '2.11.0+cu130', 'numpy': '2.1.3', 'transformers': '5.20.2', 'tokenizers': '0.23.3'}
+79.9s 49 Seed 44: {'python': '3.13.16', 'cuda': '13.0', 'hardware': 'Tesla T4', 'torch': '2.11.0+cu130', 'numpy': '2.1.3', 'transformers': '5.20.2', 'tokenizers': '0.23.3'}
+79.9s 50 Seed 43: {'python': '3.13.16', 'cuda': '13.0', 'hardware': 'Tesla T4', 'torch': '2.11.0+cu130', 'numpy': '2.1.3', 'transformers': '5.20.2', 'tokenizers': '0.23.3'}
+81.2s 51 2026-12-13T21:03:42+00:00: devign s44 raw, n=11292, resume_checkpoint=False
+81.3s 52 2026-12-13T21:03:42+00:00: devign s43 raw, n=11292, resume_checkpoint=False
+81.4s 53 2026-12-13T21:03:42+00:00: devign s44 raw, n=11292, resume_checkpoint=False
+81.4s 54 2026-12-13T21:03:42+00:00: devign s43 raw, n=11292, resume_checkpoint=False
+92.0s 55 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11398.19it/s]
+92.2s 56 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10670.76it/s]
+92.2s 57 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11398.19it/s]
+92.2s 58 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10670.76it/s]
+92.2s 59 
+92.2s 60 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11398.19it/s]
+92.2s 61 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10670.76it/s]
+92.6s 62 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+92.7s 63 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+92.8s 64 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+92.8s 65 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+92.8s 66 
+92.8s 67 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+92.8s 68 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+1653.2s 69 Finished epoch 1/2
+1653.4s 70 Finished epoch 1/2
+1763.5s 71 Finished epoch 1/2
+1763.9s 72 Finished epoch 1/2
+3218.9s 73 Finished epoch 2/2
+3219.1s 74 Finished epoch 2/2
+3221.1s 75 Saved fitted state: /kaggle/working/R3_work/runs/devign/s44/raw/state
+3221.3s 76 Saved fitted state: /kaggle/working/R3_work/runs/devign/s44/raw/state
+3415.3s 77 Finished 44/raw in 3334.0s. Scores saved, no endpoint selection.
+3415.5s 78 Finished 44/raw in 3334.0s. Scores saved, no endpoint selection.
+3416.4s 79 2026-12-13T21:59:17+00:00: devign s44 cx_e, n=11292, resume_checkpoint=False
+3416.5s 80 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9285.21it/s]
+3416.6s 81 2026-12-13T21:59:17+00:00: devign s44 cx_e, n=11292, resume_checkpoint=False
+3416.7s 82 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9285.21it/s]
+3416.7s 83 
+3416.7s 84 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9285.21it/s]
+3433.5s 85 Finished epoch 2/2
+3433.7s 86 Finished epoch 2/2
+3435.6s 87 Saved fitted state: /kaggle/working/R3_work/runs/devign/s43/raw/state
+3435.8s 88 Saved fitted state: /kaggle/working/R3_work/runs/devign/s43/raw/state
+3640.8s 89 Finished 43/raw in 3559.5s. Scores saved, no endpoint selection.
+3641.0s 90 Finished 43/raw in 3559.5s. Scores saved, no endpoint selection.
+3641.9s 91 2026-12-13T22:03:02+00:00: devign s43 cx_e, n=11292, resume_checkpoint=False
+3642.1s 92 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7775.77it/s]
+3642.1s 93 2026-12-13T22:03:02+00:00: devign s43 cx_e, n=11292, resume_checkpoint=False
+3642.3s 94 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7775.77it/s]
+3642.3s 95 
+3642.3s 96 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 7775.77it/s]
+4960.8s 97 Finished epoch 1/2
+4961.0s 98 Finished epoch 1/2
+5288.6s 99 Finished epoch 1/2
+5288.8s 100 Finished epoch 1/2
+6506.8s 101 Finished epoch 2/2
+6507.0s 102 Finished epoch 2/2
+6598.9s 103 Finished 44/cx_e in 3182.5s. Scores saved, no endpoint selection.
+6599.1s 104 Finished 44/cx_e in 3182.5s. Scores saved, no endpoint selection.
+6599.9s 105 2026-12-13T22:52:20+00:00: devign s44 cx_c, n=11292, resume_checkpoint=False
+6600.1s 106 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8275.74it/s]
+6600.2s 107 2026-12-13T22:52:20+00:00: devign s44 cx_c, n=11292, resume_checkpoint=False
+6600.3s 108 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8275.74it/s]
+6600.3s 109 
+6600.3s 110 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 8275.74it/s]
+6936.9s 111 Finished epoch 2/2
+6937.1s 112 Finished epoch 2/2
+7033.9s 113 Finished 43/cx_e in 3391.9s. Scores saved, no endpoint selection.
+7034.1s 114 Finished 43/cx_e in 3391.9s. Scores saved, no endpoint selection.
+7034.9s 115 2026-12-13T22:59:35+00:00: devign s43 cx_c, n=11292, resume_checkpoint=False
+7035.1s 116 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9451.55it/s]
+7035.1s 117 2026-12-13T22:59:35+00:00: devign s43 cx_c, n=11292, resume_checkpoint=False
+7035.3s 118 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9451.55it/s]
+7035.3s 119 
+7035.3s 120 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9451.55it/s]
+8147.0s 121 Finished epoch 1/2
+8147.2s 122 Finished epoch 1/2
+8683.0s 123 Finished epoch 1/2
+8683.2s 124 Finished epoch 1/2
+9694.7s 125 Finished epoch 2/2
+9694.9s 126 Finished epoch 2/2
+9787.3s 127 Finished 44/cx_c in 3187.4s. Scores saved, no endpoint selection.
+9787.6s 128 Finished 44/cx_c in 3187.4s. Scores saved, no endpoint selection.
+9788.5s 129 2026-12-13T23:45:29+00:00: devign s44 flip_e, n=11292, resume_checkpoint=False
+9788.6s 130 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11181.66it/s]
+9788.7s 131 2026-12-13T23:45:29+00:00: devign s44 flip_e, n=11292, resume_checkpoint=False
+9788.8s 132 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11181.66it/s]
+9788.8s 133 
+9788.8s 134 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11181.66it/s]
+10332.1s 135 Finished epoch 2/2
+10332.3s 136 Finished epoch 2/2
+10429.7s 137 Finished 43/cx_c in 3394.7s. Scores saved, no endpoint selection.
+10429.9s 138 Finished 43/cx_c in 3394.7s. Scores saved, no endpoint selection.
+10430.8s 139 2026-12-13T23:56:11+00:00: devign s43 flip_e, n=11292, resume_checkpoint=False
+10431.0s 140 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6381.29it/s]
+10431.0s 141 2026-12-13T23:56:11+00:00: devign s43 flip_e, n=11292, resume_checkpoint=False
+10431.1s 142 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6381.29it/s]
+10431.1s 143 
+10431.1s 144 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6381.29it/s]
+11333.6s 145 Finished epoch 1/2
+11333.9s 146 Finished epoch 1/2
+12077.4s 147 Finished epoch 1/2
+12077.6s 148 Finished epoch 1/2
+12880.2s 149 Finished epoch 2/2
+12880.4s 150 Finished epoch 2/2
+12972.3s 151 Finished 44/flip_e in 3183.9s. Scores saved, no endpoint selection.
+12972.6s 152 Finished 44/flip_e in 3183.9s. Scores saved, no endpoint selection.
+12973.4s 153 2026-12-14T00:38:34+00:00: devign s44 flip_c, n=11292, resume_checkpoint=False
+12973.6s 154 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9341.43it/s]
+12973.6s 155 2026-12-14T00:38:34+00:00: devign s44 flip_c, n=11292, resume_checkpoint=False
+12973.8s 156 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9341.43it/s]
+12973.8s 157 
+12973.8s 158 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9341.43it/s]
+13726.2s 159 Finished epoch 2/2
+13726.4s 160 Finished epoch 2/2
+13823.4s 161 Finished 43/flip_e in 3392.6s. Scores saved, no endpoint selection.
+13823.6s 162 Finished 43/flip_e in 3392.6s. Scores saved, no endpoint selection.
+13824.6s 163 2026-12-14T00:52:45+00:00: devign s43 flip_c, n=11292, resume_checkpoint=False
+13824.7s 164 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10500.01it/s]
+13824.8s 165 2026-12-14T00:52:45+00:00: devign s43 flip_c, n=11292, resume_checkpoint=False
+13824.9s 166 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10500.01it/s]
+13824.9s 167 
+13824.9s 168 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10500.01it/s]
+14519.0s 169 Finished epoch 1/2
+14519.2s 170 Finished epoch 1/2
+15470.6s 171 Finished epoch 1/2
+15470.8s 172 Finished epoch 1/2
+16064.4s 173 Finished epoch 2/2
+16064.6s 174 Finished epoch 2/2
+16156.7s 175 Finished 44/flip_c in 3183.3s. Scores saved, no endpoint selection.
+16156.9s 176 Finished 44/flip_c in 3183.3s. Scores saved, no endpoint selection.
+17152.2s 177 Finished epoch 2/2
+17152.4s 178 Finished epoch 2/2
+17253.3s 179 Finished 43/flip_c in 3428.8s. Scores saved, no endpoint selection.
+17253.5s 180 Finished 43/flip_c in 3428.8s. Scores saved, no endpoint selection.
+17255.1s 181 Lưu toàn bộ /kaggle/working/R3_work/runs trước khi kết thúc phiên. Chọn summarize khi đủ tác vụ.
+17255.1s 182 43 Đã có tệp hoàn tất ['raw', 'cx_e', 'cx_c', 'flip_e', 'flip_c'] Còn thiếu trong các thư mục đang xem []
+17255.1s 183 44 Đã có tệp hoàn tất ['raw', 'cx_e', 'cx_c', 'flip_e', 'flip_c'] Còn thiếu trong các thư mục đang xem []
+17255.2s 184 > /usr/bin/python3 -B -u /kaggle/input/datasets/carlostran/vg-r3-dataset/R3/r3.py summarize devign --lock /kaggle/input/datasets/carlostran/vg-r3-dataset/locks/devign.lock.json --runs /kaggle/working/R3_work/runs --out /kaggle/working/R3_work/reports
+17258.3s 185 Report /kaggle/working/R3_work/reports/devign/GUI_THAY_R3_devign.zip  SHA256 88e23960b60c6c5b78bef6667820c776ef48e6b457365a36e80d597844628d34
+17258.3s 186 Report /kaggle/working/R3_work/reports/devign/GUI_THAY_R3_devign.zip  SHA256 88e23960b60c6c5b78bef6667820c776ef48e6b457365a36e80d597844628d34
+17258.3s 187 Cảnh báo []
+17258.3s 188 Gửi tệp /kaggle/working/R3_work/reports/devign/GUI_THAY_R3_devign.zip
+17258.3s 189 43 Đã có tệp hoàn tất ['raw', 'cx_e', 'cx_c', 'flip_e', 'flip_c'] Còn thiếu trong các thư mục đang xem []
+17258.3s 190 44 Đã có tệp hoàn tất ['raw', 'cx_e', 'cx_c', 'flip_e', 'flip_c'] Còn thiếu trong các thư mục đang xem []
+17258.3s 191 all raw_minus_lf 0.030574519794889454 0.02200066725753583 0.03972371324276747
+17258.3s 192 donor delta_cx 0.034037855446056864 0.019577398594354284 0.048611259692109894
+17258.3s 193 donor delta_flip -0.04558764729402354 -0.06087194501414363 -0.030232758397263155
+17258.3s 194 donor D 0.0796255027400804 0.054529645527101996 0.10523933514530977
+17258.3s 195 no_donor delta_cx 0.006462073346036823 -0.0054560927441286156 0.01732522760322449
+17258.3s 196 no_donor delta_flip -0.001922241166048222 -0.012534351339434611 0.010885836083961528
+17258.3s 197 no_donor D 0.008384314512085045 -0.013114744936212088 0.026646133324387748
+17258.3s 198 all D_donor_minus_no_donor 0.07124118822799536 0.04034969190800313 0.10489782587583882
+17258.3s 199 GUI_THAY_R3_devign.zip 88e23960b60c6c5b78bef6667820c776ef48e6b457365a36e80d597844628d34
+17261.4s 200 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+17261.4s 201 cells[i][c] = re.sub('\\\\\|', '|', cell)
+17261.6s 202 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+17261.6s 203 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+17262.4s 204 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+17262.5s 205 [NbConvertApp] Writing 66736 bytes to __notebook__.ipynb
+17265.0s 206 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+17265.6s 207 [NbConvertApp] Writing 381622 bytes to __results__.html

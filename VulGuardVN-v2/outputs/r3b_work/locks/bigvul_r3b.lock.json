@@ -1,0 +1,96 @@
+{
+ "analysis": {
+  "bootstrap_seed": 42,
+  "draws": 2000,
+  "functions": "R3 analysis_r3._token_checks and _ranking with the R3b variants",
+  "tie_break": "sha256('42/{id}')",
+  "unit": "design group (cluster)"
+ },
+ "checkpoints": {
+  "43": {
+   "checkpoint_json_sha256": "2683000647f9254fe59c3d2bfbe1be77e141ea7f876a089616d51e2c7899ef16",
+   "checkpoint_pt_bytes": 503788378,
+   "checkpoint_pt_sha256": "ae457bf6ec025b534997ac68d2673b008dc8c005896f9ac91e4d92be5b2fc66c",
+   "n6_done_json_sha256": "b206996c4470afa8d21b882864de1051e5cba63147b9039eed51ba9ce5681669",
+   "n6_raw_scores_sha256": "513c2f906bdcadd1dab35d1e29617698662e81e046df26c83388e9ad36600afe"
+  },
+  "44": {
+   "checkpoint_json_sha256": "4d7f6bb41d76101a7a5bf818ffc096722530cbb879b46c6c5f1ec6506f07da71",
+   "checkpoint_pt_bytes": 503788378,
+   "checkpoint_pt_sha256": "b97f4c35cebc393da281ad91b329f84b1edf6cf8e79a3a4eeb75638359a98c0d",
+   "n6_done_json_sha256": "3b9e8477ecd5aa3416415e6e534d527be8c1c719a6c070bda67a00e3a9eb9d1f",
+   "n6_raw_scores_sha256": "c9bc0ff66416a35ff7fd4221ca994c2e11b6f8b380f52631fe7cdb745d51ecc5"
+  }
+ },
+ "created_utc": "2026-12-14T02:29:02+00:00",
+ "inputs": {
+  "analysis_r3_sha256": "8f701f4f959691db6e6cc0eca598f7a39f1e46639b9b9cabccd1de4caed319eb",
+  "design_sha256": "75f49855171542dd57aca4bbd340388cf9644a2e25898b924b7b5b7ec30e20b6",
+  "engine_sha256": "671470786da5f60799bbf6b6f9422f7aa225606c3800f75e10db5107193b3646",
+  "kit_manifest_sha256": "18b390452cb5fbd3ee963100cf9f5d25d1ea0e4883c16076a7edb87795b6322f",
+  "layout2.py": "d43985fe949cae00e5c631d1f2c54a332448adad6541342397e7b0a7fa97d6a5",
+  "layout_sha256": "b0b3021a75e1913fc911c784d300bba1cf7cac35c4814f33c9ac2b862ed7e457",
+  "pretrained_sha256": "e28385bb916434983692dfdd57f5c78c64f92d4a26614965d1e9d150b4a37145",
+  "r3_lock_sha256": "cf9bc6d0cfc1ced18036af856b9f539cf74ebb831edfb5b05a6201c36d6e87c8",
+  "records_sha256": "aa5f4fd783eb071cbe73fb6a2dfd3d39bed8eb3472548a074dc450a0d14479b6",
+  "revision": "5f0dc256eb0904af496d427451da5d7f90261676",
+  "score_layout2.py": "5a54df70f3eff0b09e71dfe4b7807ed93df2d38bda6f829abdea5649f656aa1f"
+ },
+ "interpretation_rule": "Report every contrast. Sensitivity, not mechanism. No variant is chosen or dropped after scoring.",
+ "known_at_lock": [
+  "All R2 results (seed 42) and all R3 results for seeds 43/44, including raw-minus-both near 0 and raw-minus-cx +0.206.",
+  "Single-feature AUCs on the test anchors: whitespace-only lines 0.777, share of indented body lines 0.825, trailing blanks on code lines 0.507.",
+  "Whitespace-only lines in vulnerable test functions are mostly a single space; vulnerable functions rarely have body lines at column 0.",
+  "Before this lock, a CPU smoke test scored only the first 16 test anchors (all non-vulnerable) with the seed-43 checkpoint to check the pipeline. No metric was computed and no other R3b score exists."
+ ],
+ "primary": "ROC-AUC, raw minus flat, all 20,271 anchors, mean of seeds 43 and 44, same weights within seed.",
+ "protected_by_layout_audit": {
+  "possible_line_splice": 73,
+  "possible_raw_literal": 6,
+  "unmatched_comment_end": 2
+ },
+ "raw_training": {
+  "ordered_slots_sha256": "dbdf722bda668e795d782e88ac237554edaa1bb2f9990cd0cafb53eb5d3ac634",
+  "train_n": 12246,
+  "train_pos": 775
+ },
+ "secondary": "raw minus wsline and raw minus dedent; AP and top-5/10% counts; never_cut subset; logit shift by label among token-changed functions.",
+ "study": "R3b: extra test-only Big-Vul layout edits on the saved R3 raw-control checkpoints (seeds 43, 44). No refit.",
+ "text_changes": {
+  "dedent": {
+   "positive_changed": 848,
+   "text_changed": 19960
+  },
+  "flat": {
+   "positive_changed": 848,
+   "text_changed": 19960
+  },
+  "wsline": {
+   "positive_changed": 478,
+   "text_changed": 722
+  }
+ },
+ "token_changes_first_512": {
+  "dedent": {
+   "positive_token_changed": 848,
+   "token_changed": 19960
+  },
+  "flat": {
+   "positive_token_changed": 848,
+   "token_changed": 19960
+  },
+  "never_cut": {
+   "n": 17923,
+   "positives": 544
+  },
+  "wsline": {
+   "positive_token_changed": 390,
+   "token_changed": 590
+  }
+ },
+ "variants": {
+  "dedent": "leading spaces/tabs removed on non-blank lines",
+  "flat": "leading and trailing spaces/tabs removed on every line",
+  "wsline": "whitespace-only lines become empty"
+ }
+}

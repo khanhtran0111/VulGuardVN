@@ -1,0 +1,79 @@
+{
+  "lock_sha256": "543af57871b73a1a74949fa13f4607ab898594c494245f61ff09e59f956a5cf3",
+  "protocol_file_sha256": "5a0d7c33b9ddb46576d0eedd712c2c9c33e5dcb5baaebea3d12a8cd06d87995b",
+  "manifest_sha256": "8ed82fa0c10d442d5ffc748bcdce98da3be2393e051543f98f41ba4041e65d33",
+  "training_receipt_sha256": "6c1e8fa3d173abe379ec31940312e8d3eece93b0832057b456d294d40647a7cd",
+  "native_file_sha256": {
+    "records.parquet": "1b73c0d0f6fdba0fca2838318275024628625030ba0964427a53b1fc9fbe111e",
+    "prefilter/prefilter_scores.parquet": "a04536ec2f2a1f2284ffba332e2d8186a0ee54402ed9f888f236fc9c4eaf0c29",
+    "prefilter/operating_points.json": "06af8f3c217d3f83c348f314fd6147820acc40dd182d52cefd4bd77dea3c3405",
+    "features/ids.parquet": "45fd29f465b1b655245b9762cbe78dc1ecc3ce0be901f4c8e6af8cb7e4804d4d",
+    "features/finetune_logit.npy": "8404505a4f6b3f2b6ddab98e30145e411165a7d235260aa0b847b6bc15b9e775",
+    "baselines/b7_unixcoder_ft.parquet": "bb5c3365dcfba89209ea8f90f030150ae2df24f5ae73c7f0f31af6bcea62bed7",
+    "baselines/b7_summary.json": "e3cff33b821cac9433741ce876ea9dbca7ca0e4d58169065d13727a70d416a07"
+  },
+  "n_test": 2709,
+  "n_positive": 1285,
+  "n_groups": 1192,
+  "n_train_fit": 13540,
+  "n_train_dev": 2164,
+  "pf_score": "p_hat_beta, repetition 1",
+  "b7_score": "raw native OOF/held-out fine-tune logit",
+  "tfidf": {
+    "status": "cpu_refit_journal_stage_baselines",
+    "features": 50000,
+    "f1_threshold_train_dev": 0.36846183528542675,
+    "sigmoid_calibrator_train_dev": {
+      "coef": 0.3584408805100709,
+      "intercept": -0.050408940922794895
+    }
+  },
+  "b7": {
+    "status": "additional_platt_calibration_train_dev_OOF",
+    "native_f1_threshold_logit": -1.045947265625,
+    "sigmoid_calibrator": {
+      "coef": 0.653233861955977,
+      "intercept": -0.1749170756928286
+    }
+  },
+  "pf_f1_threshold_train_dev": 0.35580621929988315,
+  "scikit_learn": "1.10.0",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "training_gpu": {
+    "timed_allocated_gpu_hours_by_stage": {
+      "features": 0.023248316936111103,
+      "finetune": 0.9532591736572223,
+      "prefilter": 0.031700181422777654,
+      "scores": 0.0005443036600000697
+    },
+    "timed_allocated_gpu_hours_total": 1.0087519756761112,
+    "untimed_stage_attempts": [],
+    "scope": "Sum of observed wall time multiplied by allocated GPUs per training stage, including timed retries. Excludes session setup and intervals without recorded duration; GPU utilization is not measured."
+  },
+  "cross_split_overlap_audited": true,
+  "primary": {
+    "contrast": "Prefilter minus standalone B7, Recall@10%",
+    "delta_recall": 0.0015564202334630295,
+    "ci95_recall": [
+      -0.0023642999820450697,
+      0.006019435914822663
+    ],
+    "delta_percentage_points": 0.15564202334630295,
+    "ci95_percentage_points": [
+      -0.23642999820450697,
+      0.6019435914822663
+    ],
+    "bootstrap_status": "descriptive_paired_group_percentile",
+    "bootstrap_valid": 1000,
+    "decision": "pf_superiority_not_established",
+    "confirmatory_rule": "PF superior if the paired 95% lower bound is strictly positive",
+    "equivalence_margin": null,
+    "reviewed_per_model": 270,
+    "positive_found": {
+      "pf": 201,
+      "b7": 199,
+      "tfidf": 158
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "1": {
+    "dev_cal_fit_guard": {
+      "n": 8677,
+      "positives": 4102,
+      "roc_auc": 0.6215755609019191,
+      "pr_auc": 0.6258446176898564,
+      "ece": 0.03766377149118259,
+      "brier": 0.23471619964005744,
+      "at_threshold_precision": 0.4876410191405755,
+      "at_threshold_recall": 0.9378352023403218,
+      "at_threshold_f1": 0.6416479025936119,
+      "at_threshold_mcc": 0.09441096072468677,
+      "at_threshold_f1_floor_flag_all": 0.6419907661006339
+    },
+    "ece_dev_by_calibrator": {
+      "beta": 0.03766377149118259,
+      "temp": 0.041270394105705786,
+      "iso": 0.030598029620883684
+    }
+  }
+}

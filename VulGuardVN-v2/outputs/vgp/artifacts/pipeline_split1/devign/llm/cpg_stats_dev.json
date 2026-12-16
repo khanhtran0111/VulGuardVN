@@ -1,0 +1,9 @@
+{
+  "targets": 6507,
+  "from_cache": 0,
+  "with_facts": 6507,
+  "ok": 6195,
+  "parse_rate": 0.9520516366989396,
+  "backend": "joern",
+  "cpu_seconds_per_function": 0.162850993889093
+}

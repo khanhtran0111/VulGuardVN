@@ -1,0 +1,88 @@
+13.0s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+13.0s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+13.0s 3 0.00s - to python to disable frozen modules.
+13.0s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+13.7s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+13.7s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+13.7s 7 0.00s - to python to disable frozen modules.
+13.7s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+33.6s 9 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+33.6s 10 
+33.6s 11 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+52.1s 12 LOCK /kaggle/input/datasets/carlostran/vg-r3b-dataset/locks/bigvul_r3b.lock.json
+52.1s 13 KIT /kaggle/input/datasets/carlostran/vg-r3-dataset/R3
+52.1s 14 STATE {'43': PosixPath('/kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'), '44': PosixPath('/kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state')}
+52.1s 15 N6_RUNS /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs
+52.1s 16 MODEL /root/.cache/huggingface/hub/models--microsoft--unixcoder-base-nine/snapshots/5f0dc256eb0904af496d427451da5d7f90261676
+52.1s 17 GPU 2
+172.3s 18 2 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+292.4s 19 4 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+412.4s 20 6 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+532.4s 21 8 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+652.4s 22 10 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+772.4s 23 12 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+892.4s 24 14 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+1012.4s 25 16 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+1132.4s 26 18 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+1252.4s 27 20 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+1372.4s 28 22 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+1492.4s 29 24 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+1612.4s 30 26 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+1732.4s 31 28 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+1852.4s 32 30 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+1972.4s 33 32 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+2092.4s 34 34 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+2212.4s 35 36 phút: {'43': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s43/raw/state'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+2332.4s 36 38 phút: {'43': ['Finished seed 43 in 2163s. scores sha eb564cf7224364c7b06e371d5b5838e645200cc6165dec4c4af8026a5104f119'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+2452.4s 37 40 phút: {'43': ['Finished seed 43 in 2163s. scores sha eb564cf7224364c7b06e371d5b5838e645200cc6165dec4c4af8026a5104f119'], '44': ['Reused verified fitted state: /kaggle/input/notebooks/carlostran/n6-notebook/R3_work/runs/bigvul/s44/raw/state']}
+2572.2s 38 42 phút: {'43': ['Finished seed 43 in 2163s. scores sha eb564cf7224364c7b06e371d5b5838e645200cc6165dec4c4af8026a5104f119'], '44': ['Finished seed 44 in 2432s. scores sha 12dfe7079bfb2030342a9815ea9d2188e38f93322e9ebf3dd9017093d2ef6722']}
+2572.2s 39 Xong cả hai seed.
+2578.7s 40 warnings []
+2578.7s 41 raw reproduction vs N6 {'43': {'max_abs': 0.0, 'n_exact': 20271, 'n': 20271}, '44': {'max_abs': 0.0, 'n_exact': 20271, 'n': 20271}}
+2578.7s 42 all raw_minus_wsline 43 0.0054 [0.0033, 0.0079]
+2578.7s 43 all raw_minus_wsline 44 0.0027 [0.001, 0.0047]
+2578.7s 44 all raw_minus_wsline mean_new 0.004 [0.0024, 0.0062]
+2578.7s 45 all raw_minus_dedent 43 0.2664 [0.2275, 0.301]
+2578.7s 46 all raw_minus_dedent 44 0.2781 [0.2433, 0.3119]
+2578.7s 47 all raw_minus_dedent mean_new 0.2722 [0.2364, 0.3042]
+2578.7s 48 all raw_minus_flat 43 0.2694 [0.2308, 0.304]
+2578.7s 49 all raw_minus_flat 44 0.2769 [0.2426, 0.3109]
+2578.7s 50 all raw_minus_flat mean_new 0.2732 [0.2377, 0.3055]
+2578.7s 51 never_cut raw_minus_wsline 43 0.0041 [0.0018, 0.0076]
+2578.7s 52 never_cut raw_minus_wsline 44 0.0027 [0.0007, 0.0057]
+2578.7s 53 never_cut raw_minus_wsline mean_new 0.0034 [0.0014, 0.0065]
+2578.7s 54 never_cut raw_minus_dedent 43 0.3501 [0.2939, 0.4033]
+2578.7s 55 never_cut raw_minus_dedent 44 0.3652 [0.3147, 0.4188]
+2578.7s 56 never_cut raw_minus_dedent mean_new 0.3576 [0.3078, 0.4098]
+2578.7s 57 never_cut raw_minus_flat 43 0.3527 [0.2972, 0.4064]
+2578.7s 58 never_cut raw_minus_flat 44 0.3625 [0.3119, 0.4167]
+2578.7s 59 never_cut raw_minus_flat mean_new 0.3576 [0.3078, 0.4093]
+2578.9s 60 warnings []
+2578.9s 61 raw reproduction vs N6 {'43': {'max_abs': 0.0, 'n_exact': 20271, 'n': 20271}, '44': {'max_abs': 0.0, 'n_exact': 20271, 'n': 20271}}
+2578.9s 62 all raw_minus_wsline 43 0.0054 [0.0033, 0.0079]
+2578.9s 63 all raw_minus_wsline 44 0.0027 [0.001, 0.0047]
+2578.9s 64 all raw_minus_wsline mean_new 0.004 [0.0024, 0.0062]
+2578.9s 65 all raw_minus_dedent 43 0.2664 [0.2275, 0.301]
+2578.9s 66 all raw_minus_dedent 44 0.2781 [0.2433, 0.3119]
+2578.9s 67 all raw_minus_dedent mean_new 0.2722 [0.2364, 0.3042]
+2578.9s 68 all raw_minus_flat 43 0.2694 [0.2308, 0.304]
+2578.9s 69 all raw_minus_flat 44 0.2769 [0.2426, 0.3109]
+2578.9s 70 all raw_minus_flat mean_new 0.2732 [0.2377, 0.3055]
+2578.9s 71 never_cut raw_minus_wsline 43 0.0041 [0.0018, 0.0076]
+2578.9s 72 never_cut raw_minus_wsline 44 0.0027 [0.0007, 0.0057]
+2578.9s 73 never_cut raw_minus_wsline mean_new 0.0034 [0.0014, 0.0065]
+2578.9s 74 never_cut raw_minus_dedent 43 0.3501 [0.2939, 0.4033]
+2578.9s 75 never_cut raw_minus_dedent 44 0.3652 [0.3147, 0.4188]
+2578.9s 76 never_cut raw_minus_dedent mean_new 0.3576 [0.3078, 0.4098]
+2578.9s 77 never_cut raw_minus_flat 43 0.3527 [0.2972, 0.4064]
+2578.9s 78 never_cut raw_minus_flat 44 0.3625 [0.3119, 0.4167]
+2578.9s 79 never_cut raw_minus_flat mean_new 0.3576 [0.3078, 0.4093]
+2579.1s 80 /kaggle/working/GUI_THAY_R3B_bigvul.zip 4b9b4408b5dd815365441da9f03028e516f12cb5f1ca2539df175306b54e7c44
+2582.6s 81 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+2582.6s 82 cells[i][c] = re.sub('\\\\\|', '|', cell)
+2582.9s 83 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+2582.9s 84 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+2583.7s 85 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+2583.8s 86 [NbConvertApp] Writing 52458 bytes to __notebook__.ipynb
+2586.4s 87 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+2587.0s 88 [NbConvertApp] Writing 340341 bytes to __results__.html

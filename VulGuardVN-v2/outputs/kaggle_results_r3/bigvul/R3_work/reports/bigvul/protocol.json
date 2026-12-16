@@ -1,0 +1,24 @@
+{
+  "study": "R3. Frozen held-out benchmark audit, following R2. No new split, model selection or threshold search.",
+  "known_before_plan": [
+    "All R2 results including seed 42, previous probes and layout cues.",
+    "Devign post-hoc donor gap and project breakdown; previous seed 42 results are historical."
+  ],
+  "reporting": "Report each seed, all planned contrasts including nulls, new-seed means and historical-inclusive summaries separately. No selection by outcome. CI conditional on the fixed fits. No equivalence margins.",
+  "devign": {
+    "primary": "D on exposed anchors for cx vs paired training-label flips. D=(E-C)_cx - (E-C)_flip, using ROC-AUC.",
+    "replication": "N1 raw minus test-only missing final LF correction on control with one weight state per new seed.",
+    "secondary": "D unexposed, direct gap and ranking metrics. No raw exposed arm for 43/44."
+  },
+  "bigvul": {
+    "primary": "Raw-control minus both, ROC-AUC on all held-out anchors. Same weights within each new seed. Interpretation limited to minimal protected edits.",
+    "replication": "Raw-control minus cx-control (both trained separately) ROC-AUC. Includes historical 42 separately.",
+    "secondary": "trail and lead, common never-truncated set, AP/top-k and token visibility. No donor fits or cx_dao for Big-Vul in this wave."
+  },
+  "resampling": "2000 paired group bootstrap draws, analysis seed 42, disjoint exposure strata for D gap, original test IDs and tie-break.",
+  "train_seeds": [
+    43,
+    44
+  ],
+  "training_order": "Devign raw, cx E/C, paired flip E/C; Big-Vul raw, cx control. Execution may be split by stage or device."
+}
