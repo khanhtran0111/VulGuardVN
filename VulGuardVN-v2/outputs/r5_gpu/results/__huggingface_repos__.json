@@ -1,0 +1,1 @@
+{"repos": [{"repoId": "microsoft/codebert-base", "repoType": "model", "commitHash": "3b0952feddeffad0063f274080e3c23d75e7eb39", "filePaths": ["merges.txt", "pytorch_model.bin", "config.json", "vocab.json", "tokenizer_config.json", "special_tokens_map.json"]}]}

@@ -1,0 +1,348 @@
+8.7s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.7s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.7s 3 0.00s - to python to disable frozen modules.
+8.7s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+9.3s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+9.3s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+9.3s 7 0.00s - to python to disable frozen modules.
+9.3s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+12.4s 9 Bộ mã /kaggle/input/datasets/carlostran/r5-2-dataset/VulGuardVN_R5_2_Khanh_six_orig/R5/six_orig
+13.4s 10 Dữ liệu /kaggle/input/datasets/carlostran/vg-r2-dataset/data/devign/function.json
+13.7s 11 Bản khóa /kaggle/input/datasets/carlostran/r5-2-dataset/R52_PLAN
+35.4s 12 GPU_ENV {'python': '3.13.16', 'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'numpy': '2.1.3'}
+35.6s 13 GPU_ENV {'python': '3.13.16', 'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'numpy': '2.1.3'}
+35.9s 14 Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+36.0s 15 Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  7.22it/s]Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+36.0s 16 Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  7.22it/s]
+36.0s 17 Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+40.1s 18 Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  7.22it/s]Fetching 6 files: 100%|██████████| 6/6 [00:04<00:00,  1.33it/s]Fetching 6 files: 100%|██████████| 6/6 [00:04<00:00,  1.38it/s]
+40.3s 19 Fetching 6 files: 100%|██████████| 6/6 [00:04<00:00,  1.33it/s]Fetching 6 files: 100%|██████████| 6/6 [00:04<00:00,  1.38it/s]
+40.3s 20 
+40.3s 21 Fetching 6 files: 100%|██████████| 6/6 [00:04<00:00,  1.33it/s]Fetching 6 files: 100%|██████████| 6/6 [00:04<00:00,  1.38it/s]
+55.1s 22 Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10856.36it/s]
+55.1s 23 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: /tmp/r52_snapshot_r6vf_1ei/model_links
+55.1s 24 Key                        | Status     |
+55.1s 25 ---------------------------+------------+-
+55.1s 26 pooler.dense.bias          | UNEXPECTED |
+55.1s 27 pooler.dense.weight        | UNEXPECTED |
+55.1s 28 classifier.out_proj.bias   | MISSING    |
+55.1s 29 classifier.dense.weight    | MISSING    |
+55.1s 30 classifier.dense.bias      | MISSING    |
+55.1s 31 classifier.out_proj.weight | MISSING    |
+55.1s 32 
+55.1s 33 Notes:
+55.1s 34 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+55.1s 35 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+55.2s 36 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (740 > 512). Running this sequence through the model will result in indexing errors
+55.3s 37 Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10856.36it/s]
+55.3s 38 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: /tmp/r52_snapshot_r6vf_1ei/model_links
+55.3s 39 Key                        | Status     |
+55.3s 40 ---------------------------+------------+-
+55.3s 41 pooler.dense.bias          | UNEXPECTED |
+55.3s 42 pooler.dense.weight        | UNEXPECTED |
+55.3s 43 classifier.out_proj.bias   | MISSING    |
+55.3s 44 classifier.dense.weight    | MISSING    |
+55.3s 45 classifier.dense.bias      | MISSING    |
+55.3s 46 classifier.out_proj.weight | MISSING    |
+55.3s 47 
+55.3s 48 Notes:
+55.3s 49 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+55.3s 50 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+55.3s 51 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (740 > 512). Running this sequence through the model will result in indexing errors
+55.3s 52 
+55.3s 53 Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 10856.36it/s]
+55.3s 54 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: /tmp/r52_snapshot_r6vf_1ei/model_links
+55.3s 55 Key                        | Status     |
+55.3s 56 ---------------------------+------------+-
+55.3s 57 pooler.dense.bias          | UNEXPECTED |
+55.3s 58 pooler.dense.weight        | UNEXPECTED |
+55.3s 59 classifier.out_proj.bias   | MISSING    |
+55.3s 60 classifier.dense.weight    | MISSING    |
+55.3s 61 classifier.dense.bias      | MISSING    |
+55.3s 62 classifier.out_proj.weight | MISSING    |
+55.3s 63 
+55.3s 64 Notes:
+55.3s 65 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+55.3s 66 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+55.3s 67 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (740 > 512). Running this sequence through the model will result in indexing errors
+58.8s 68 /usr/local/lib/python3.13/dist-packages/torch/autograd/function.py:596: UserWarning: Was asked to gather along dimension 0, but all input tensors were scalars; will instead unsqueeze and return a vector.
+58.8s 69 return super().apply(*args, **kwargs)  # type: ignore[misc]
+59.0s 70 /usr/local/lib/python3.13/dist-packages/torch/autograd/function.py:596: UserWarning: Was asked to gather along dimension 0, but all input tensors were scalars; will instead unsqueeze and return a vector.
+59.0s 71 return super().apply(*args, **kwargs)  # type: ignore[misc]
+59.0s 72 
+59.0s 73 /usr/local/lib/python3.13/dist-packages/torch/autograd/function.py:596: UserWarning: Was asked to gather along dimension 0, but all input tensors were scalars; will instead unsqueeze and return a vector.
+59.0s 74 return super().apply(*args, **kwargs)  # type: ignore[misc]
+78.5s 75 REHEARSAL_OK {'status': 'REHEARSAL_OK', 'steps': 10, 'original_valid_scored': 0, 'original_test_scored': 0, 'restored': True, 'partition': [64, 64, 64]}
+78.5s 76 GPU_CHECK_OK {'python': '3.13.16', 'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'numpy': '2.1.3'}
+78.7s 77 REHEARSAL_OK {'status': 'REHEARSAL_OK', 'steps': 10, 'original_valid_scored': 0, 'original_test_scored': 0, 'restored': True, 'partition': [64, 64, 64]}
+78.7s 78 GPU_CHECK_OK {'python': '3.13.16', 'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'numpy': '2.1.3'}
+88.4s 79 GPU_ENV {'python': '3.13.16', 'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'numpy': '2.1.3'}
+88.4s 80 Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 727.13it/s]
+88.6s 81 GPU_ENV {'python': '3.13.16', 'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'numpy': '2.1.3'}
+88.6s 82 Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 727.13it/s]
+88.6s 83 
+88.6s 84 Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 727.13it/s]
+99.8s 85 Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 18564.70it/s]
+99.8s 86 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: /tmp/r52_snapshot_756a8ml7/model_links
+99.8s 87 Key                        | Status     |
+99.8s 88 ---------------------------+------------+-
+99.8s 89 pooler.dense.weight        | UNEXPECTED |
+99.8s 90 pooler.dense.bias          | UNEXPECTED |
+99.8s 91 classifier.dense.bias      | MISSING    |
+99.8s 92 classifier.out_proj.bias   | MISSING    |
+99.8s 93 classifier.dense.weight    | MISSING    |
+99.8s 94 classifier.out_proj.weight | MISSING    |
+99.8s 95 
+99.8s 96 Notes:
+99.8s 97 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+99.8s 98 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+99.8s 99 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (740 > 512). Running this sequence through the model will result in indexing errors
+100.0s 100 Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 18564.70it/s]
+100.0s 101 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: /tmp/r52_snapshot_756a8ml7/model_links
+100.0s 102 Key                        | Status     |
+100.0s 103 ---------------------------+------------+-
+100.0s 104 pooler.dense.weight        | UNEXPECTED |
+100.0s 105 pooler.dense.bias          | UNEXPECTED |
+100.0s 106 classifier.dense.bias      | MISSING    |
+100.0s 107 classifier.out_proj.bias   | MISSING    |
+100.0s 108 classifier.dense.weight    | MISSING    |
+100.0s 109 classifier.out_proj.weight | MISSING    |
+100.0s 110 
+100.0s 111 Notes:
+100.0s 112 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+100.0s 113 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+100.0s 114 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (740 > 512). Running this sequence through the model will result in indexing errors
+100.0s 115 
+100.0s 116 Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 18564.70it/s]
+100.0s 117 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: /tmp/r52_snapshot_756a8ml7/model_links
+100.0s 118 Key                        | Status     |
+100.0s 119 ---------------------------+------------+-
+100.0s 120 pooler.dense.weight        | UNEXPECTED |
+100.0s 121 pooler.dense.bias          | UNEXPECTED |
+100.0s 122 classifier.dense.bias      | MISSING    |
+100.0s 123 classifier.out_proj.bias   | MISSING    |
+100.0s 124 classifier.dense.weight    | MISSING    |
+100.0s 125 classifier.out_proj.weight | MISSING    |
+100.0s 126 
+100.0s 127 Notes:
+100.0s 128 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+100.0s 129 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+100.0s 130 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (740 > 512). Running this sequence through the model will result in indexing errors
+124.3s 131 /usr/local/lib/python3.13/dist-packages/torch/autograd/function.py:596: UserWarning: Was asked to gather along dimension 0, but all input tensors were scalars; will instead unsqueeze and return a vector.
+124.3s 132 return super().apply(*args, **kwargs)  # type: ignore[misc]
+124.5s 133 /usr/local/lib/python3.13/dist-packages/torch/autograd/function.py:596: UserWarning: Was asked to gather along dimension 0, but all input tensors were scalars; will instead unsqueeze and return a vector.
+124.5s 134 return super().apply(*args, **kwargs)  # type: ignore[misc]
+124.5s 135 
+124.5s 136 /usr/local/lib/python3.13/dist-packages/torch/autograd/function.py:596: UserWarning: Was asked to gather along dimension 0, but all input tensors were scalars; will instead unsqueeze and return a vector.
+124.5s 137 return super().apply(*args, **kwargs)  # type: ignore[misc]
+691.4s 138 {"epoch": 1, "train_seconds": 531.8603084087372, "mean_loss": 0.6873236564785316, "max_memory_gb": [5.202566146850586, 4.211481094360352], "valid_seconds": 36.34303331375122, "valid_acc": 0.5194}
+691.6s 139 {"epoch": 1, "train_seconds": 531.8603084087372, "mean_loss": 0.6873236564785316, "max_memory_gb": [5.202566146850586, 4.211481094360352], "valid_seconds": 36.34303331375122, "valid_acc": 0.5194}
+1283.9s 140 {"epoch": 2, "train_seconds": 555.8642141819, "mean_loss": 0.6630644091305603, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.22605776786804, "valid_acc": 0.5974}
+1284.1s 141 {"epoch": 2, "train_seconds": 555.8642141819, "mean_loss": 0.6630644091305603, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.22605776786804, "valid_acc": 0.5974}
+1875.8s 142 {"epoch": 3, "train_seconds": 555.1025805473328, "mean_loss": 0.6218946658204271, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.40084195137024, "valid_acc": 0.6065}
+1876.0s 143 {"epoch": 3, "train_seconds": 555.1025805473328, "mean_loss": 0.6218946658204271, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.40084195137024, "valid_acc": 0.6065}
+2468.3s 144 {"epoch": 4, "train_seconds": 555.7264761924744, "mean_loss": 0.5662906706776868, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.8336455821991, "valid_acc": 0.5952}
+2468.5s 145 {"epoch": 4, "train_seconds": 555.7264761924744, "mean_loss": 0.5662906706776868, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.8336455821991, "valid_acc": 0.5952}
+3061.0s 146 {"epoch": 5, "train_seconds": 556.2885069847107, "mean_loss": 0.5125732342747246, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.39060664176941, "valid_acc": 0.593}
+3061.2s 147 {"epoch": 5, "train_seconds": 556.2885069847107, "mean_loss": 0.5125732342747246, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.39060664176941, "valid_acc": 0.593}
+3137.8s 148 RUN_OK 123456 /kaggle/working/r52_scores/codebert_six_orig_123456.zip
+3138.0s 149 RUN_OK 123456 /kaggle/working/r52_scores/codebert_six_orig_123456.zip
+3145.4s 150 GPU_ENV {'python': '3.13.16', 'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'numpy': '2.1.3'}
+3145.4s 151 Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 596.62it/s]
+3145.6s 152 Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 596.62it/s]
+3145.6s 153 GPU_ENV {'python': '3.13.16', 'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'numpy': '2.1.3'}
+3145.6s 154 
+3145.6s 155 Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 596.62it/s]
+3156.7s 156 Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 12719.21it/s]
+3156.7s 157 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: /tmp/r52_snapshot_duvewtrs/model_links
+3156.7s 158 Key                        | Status     |
+3156.7s 159 ---------------------------+------------+-
+3156.7s 160 pooler.dense.bias          | UNEXPECTED |
+3156.7s 161 pooler.dense.weight        | UNEXPECTED |
+3156.7s 162 classifier.out_proj.bias   | MISSING    |
+3156.7s 163 classifier.dense.weight    | MISSING    |
+3156.7s 164 classifier.out_proj.weight | MISSING    |
+3156.7s 165 classifier.dense.bias      | MISSING    |
+3156.7s 166 
+3156.7s 167 Notes:
+3156.7s 168 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+3156.7s 169 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+3156.7s 170 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (740 > 512). Running this sequence through the model will result in indexing errors
+3156.9s 171 Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 12719.21it/s]
+3156.9s 172 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: /tmp/r52_snapshot_duvewtrs/model_links
+3156.9s 173 Key                        | Status     |
+3156.9s 174 ---------------------------+------------+-
+3156.9s 175 pooler.dense.bias          | UNEXPECTED |
+3156.9s 176 pooler.dense.weight        | UNEXPECTED |
+3156.9s 177 classifier.out_proj.bias   | MISSING    |
+3156.9s 178 classifier.dense.weight    | MISSING    |
+3156.9s 179 classifier.out_proj.weight | MISSING    |
+3156.9s 180 classifier.dense.bias      | MISSING    |
+3156.9s 181 
+3156.9s 182 Notes:
+3156.9s 183 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+3156.9s 184 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+3156.9s 185 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (740 > 512). Running this sequence through the model will result in indexing errors
+3156.9s 186 
+3156.9s 187 Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 12719.21it/s]
+3156.9s 188 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: /tmp/r52_snapshot_duvewtrs/model_links
+3156.9s 189 Key                        | Status     |
+3156.9s 190 ---------------------------+------------+-
+3156.9s 191 pooler.dense.bias          | UNEXPECTED |
+3156.9s 192 pooler.dense.weight        | UNEXPECTED |
+3156.9s 193 classifier.out_proj.bias   | MISSING    |
+3156.9s 194 classifier.dense.weight    | MISSING    |
+3156.9s 195 classifier.out_proj.weight | MISSING    |
+3156.9s 196 classifier.dense.bias      | MISSING    |
+3156.9s 197 
+3156.9s 198 Notes:
+3156.9s 199 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+3156.9s 200 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+3156.9s 201 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (740 > 512). Running this sequence through the model will result in indexing errors
+3181.1s 202 /usr/local/lib/python3.13/dist-packages/torch/autograd/function.py:596: UserWarning: Was asked to gather along dimension 0, but all input tensors were scalars; will instead unsqueeze and return a vector.
+3181.1s 203 return super().apply(*args, **kwargs)  # type: ignore[misc]
+3181.3s 204 /usr/local/lib/python3.13/dist-packages/torch/autograd/function.py:596: UserWarning: Was asked to gather along dimension 0, but all input tensors were scalars; will instead unsqueeze and return a vector.
+3181.3s 205 return super().apply(*args, **kwargs)  # type: ignore[misc]
+3181.3s 206 
+3181.3s 207 /usr/local/lib/python3.13/dist-packages/torch/autograd/function.py:596: UserWarning: Was asked to gather along dimension 0, but all input tensors were scalars; will instead unsqueeze and return a vector.
+3181.3s 208 return super().apply(*args, **kwargs)  # type: ignore[misc]
+3752.1s 209 {"epoch": 1, "train_seconds": 535.7282295227051, "mean_loss": 0.6882882556016037, "max_memory_gb": [5.202566146850586, 4.211481094360352], "valid_seconds": 36.405357837677, "valid_acc": 0.5769}
+3752.3s 210 {"epoch": 1, "train_seconds": 535.7282295227051, "mean_loss": 0.6882882556016037, "max_memory_gb": [5.202566146850586, 4.211481094360352], "valid_seconds": 36.405357837677, "valid_acc": 0.5769}
+4345.9s 211 {"epoch": 2, "train_seconds": 556.8709166049957, "mean_loss": 0.6691796957115381, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.44201898574829, "valid_acc": 0.5886}
+4346.1s 212 {"epoch": 2, "train_seconds": 556.8709166049957, "mean_loss": 0.6691796957115381, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.44201898574829, "valid_acc": 0.5886}
+4939.5s 213 {"epoch": 3, "train_seconds": 556.8716645240784, "mean_loss": 0.6381701631818161, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.31777024269104, "valid_acc": 0.5889}
+4939.7s 214 {"epoch": 3, "train_seconds": 556.8716645240784, "mean_loss": 0.6381701631818161, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.31777024269104, "valid_acc": 0.5889}
+5533.2s 215 {"epoch": 4, "train_seconds": 556.8323593139648, "mean_loss": 0.5953881253231844, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.539543867111206, "valid_acc": 0.5926}
+5533.4s 216 {"epoch": 4, "train_seconds": 556.8323593139648, "mean_loss": 0.5953881253231844, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.539543867111206, "valid_acc": 0.5926}
+6126.2s 217 {"epoch": 5, "train_seconds": 556.3430254459381, "mean_loss": 0.5532006926039608, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.59341239929199, "valid_acc": 0.5878}
+6126.4s 218 {"epoch": 5, "train_seconds": 556.3430254459381, "mean_loss": 0.5532006926039608, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.59341239929199, "valid_acc": 0.5878}
+6202.9s 219 RUN_OK 43 /kaggle/working/r52_scores/codebert_six_orig_43.zip
+6203.1s 220 RUN_OK 43 /kaggle/working/r52_scores/codebert_six_orig_43.zip
+6210.4s 221 GPU_ENV {'python': '3.13.16', 'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'numpy': '2.1.3'}
+6210.4s 222 Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 648.19it/s]
+6210.6s 223 GPU_ENV {'python': '3.13.16', 'torch': '2.11.0+cu130', 'transformers': '5.20.2', 'numpy': '2.1.3'}
+6210.6s 224 Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 648.19it/s]
+6210.6s 225 
+6210.6s 226 Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Fetching 6 files: 100%|██████████| 6/6 [00:00<00:00, 648.19it/s]
+6221.8s 227 Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 21013.12it/s]
+6221.8s 228 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: /tmp/r52_snapshot_95xbiqbk/model_links
+6221.8s 229 Key                        | Status     |
+6221.8s 230 ---------------------------+------------+-
+6221.8s 231 pooler.dense.bias          | UNEXPECTED |
+6221.8s 232 pooler.dense.weight        | UNEXPECTED |
+6221.8s 233 classifier.dense.bias      | MISSING    |
+6221.8s 234 classifier.out_proj.bias   | MISSING    |
+6221.8s 235 classifier.out_proj.weight | MISSING    |
+6221.8s 236 classifier.dense.weight    | MISSING    |
+6221.8s 237 
+6221.8s 238 Notes:
+6221.8s 239 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+6221.8s 240 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+6221.8s 241 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (740 > 512). Running this sequence through the model will result in indexing errors
+6221.9s 242 Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 21013.12it/s]
+6221.9s 243 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: /tmp/r52_snapshot_95xbiqbk/model_links
+6221.9s 244 Key                        | Status     |
+6221.9s 245 ---------------------------+------------+-
+6221.9s 246 pooler.dense.bias          | UNEXPECTED |
+6221.9s 247 pooler.dense.weight        | UNEXPECTED |
+6221.9s 248 classifier.dense.bias      | MISSING    |
+6221.9s 249 classifier.out_proj.bias   | MISSING    |
+6221.9s 250 classifier.out_proj.weight | MISSING    |
+6221.9s 251 classifier.dense.weight    | MISSING    |
+6221.9s 252 
+6221.9s 253 Notes:
+6221.9s 254 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+6221.9s 255 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+6221.9s 256 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (740 > 512). Running this sequence through the model will result in indexing errors
+6221.9s 257 
+6221.9s 258 Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 21013.12it/s]
+6221.9s 259 [transformers] [1mRobertaForSequenceClassification LOAD REPORT[0m from: /tmp/r52_snapshot_95xbiqbk/model_links
+6221.9s 260 Key                        | Status     |
+6221.9s 261 ---------------------------+------------+-
+6221.9s 262 pooler.dense.bias          | UNEXPECTED |
+6221.9s 263 pooler.dense.weight        | UNEXPECTED |
+6221.9s 264 classifier.dense.bias      | MISSING    |
+6221.9s 265 classifier.out_proj.bias   | MISSING    |
+6221.9s 266 classifier.out_proj.weight | MISSING    |
+6221.9s 267 classifier.dense.weight    | MISSING    |
+6221.9s 268 
+6221.9s 269 Notes:
+6221.9s 270 - UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+6221.9s 271 - MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+6221.9s 272 [transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (740 > 512). Running this sequence through the model will result in indexing errors
+6246.0s 273 /usr/local/lib/python3.13/dist-packages/torch/autograd/function.py:596: UserWarning: Was asked to gather along dimension 0, but all input tensors were scalars; will instead unsqueeze and return a vector.
+6246.0s 274 return super().apply(*args, **kwargs)  # type: ignore[misc]
+6246.2s 275 /usr/local/lib/python3.13/dist-packages/torch/autograd/function.py:596: UserWarning: Was asked to gather along dimension 0, but all input tensors were scalars; will instead unsqueeze and return a vector.
+6246.2s 276 return super().apply(*args, **kwargs)  # type: ignore[misc]
+6246.2s 277 
+6246.2s 278 /usr/local/lib/python3.13/dist-packages/torch/autograd/function.py:596: UserWarning: Was asked to gather along dimension 0, but all input tensors were scalars; will instead unsqueeze and return a vector.
+6246.2s 279 return super().apply(*args, **kwargs)  # type: ignore[misc]
+6816.0s 280 {"epoch": 1, "train_seconds": 534.8186602592468, "mean_loss": 0.6850139847760165, "max_memory_gb": [5.202566146850586, 4.211481094360352], "valid_seconds": 36.34992814064026, "valid_acc": 0.563}
+6816.2s 281 {"epoch": 1, "train_seconds": 534.8186602592468, "mean_loss": 0.6850139847760165, "max_memory_gb": [5.202566146850586, 4.211481094360352], "valid_seconds": 36.34992814064026, "valid_acc": 0.563}
+7410.1s 282 {"epoch": 2, "train_seconds": 557.3010482788086, "mean_loss": 0.6630951866470555, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.31314301490784, "valid_acc": 0.5963}
+7410.3s 283 {"epoch": 2, "train_seconds": 557.3010482788086, "mean_loss": 0.6630951866470555, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.31314301490784, "valid_acc": 0.5963}
+8002.4s 284 {"epoch": 3, "train_seconds": 555.8277142047882, "mean_loss": 0.6323618039895524, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.47704362869263, "valid_acc": 0.571}
+8002.8s 285 {"epoch": 3, "train_seconds": 555.8277142047882, "mean_loss": 0.6323618039895524, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.47704362869263, "valid_acc": 0.571}
+8594.8s 286 {"epoch": 4, "train_seconds": 555.639347076416, "mean_loss": 0.5828584112393354, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.78239822387695, "valid_acc": 0.586}
+8595.1s 287 {"epoch": 4, "train_seconds": 555.639347076416, "mean_loss": 0.5828584112393354, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.78239822387695, "valid_acc": 0.586}
+9187.2s 288 {"epoch": 5, "train_seconds": 555.799355506897, "mean_loss": 0.5354060396071403, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.520617961883545, "valid_acc": 0.571}
+9187.4s 289 {"epoch": 5, "train_seconds": 555.799355506897, "mean_loss": 0.5354060396071403, "max_memory_gb": [5.334035873413086, 4.333246231079102], "valid_seconds": 36.520617961883545, "valid_acc": 0.571}
+9263.9s 290 RUN_OK 44 /kaggle/working/r52_scores/codebert_six_orig_44.zip
+9264.1s 291 RUN_OK 44 /kaggle/working/r52_scores/codebert_six_orig_44.zip
+9266.8s 292 REPORT_OK /kaggle/working/r52_report/GUI_THAY_R52.zip
+9266.9s 293 REPORT_OK /kaggle/working/r52_report/GUI_THAY_R52.zip
+9266.9s 294 # Kiểm tra độ nhạy khi cân thêm cỡ commit
+9266.9s 295 
+9266.9s 296 Chênh lệch accuracy trên 2.732 hàm test, tính bằng điểm phần trăm. Cột cuối là trung bình ba seed và khoảng tin cậy 95%.
+9266.9s 297 
+9266.9s 298 | Chọn epoch | Phép trừ | 123456 | 43 | 44 | Trung bình [KTC 95%] |
+9266.9s 299 |---|---|---:|---:|---:|---:|
+9266.9s 300 | Chọn theo validation | six_orig − clean | +2.20 | +1.46 | +3.04 | +2.23 [+0.46, +4.29] |
+9266.9s 301 | Chọn theo validation | matched − clean | +3.66 | +3.92 | +5.16 | +4.25 [+1.79, +6.66] |
+9266.9s 302 | Chọn theo validation | six_orig − matched | -1.46 | -2.45 | -2.12 | -2.01 [-3.69, -0.28] |
+9266.9s 303 | Cố định epoch 5 | six_orig − clean | +2.78 | +3.07 | +4.98 | +3.61 [+1.89, +5.32] |
+9266.9s 304 | Cố định epoch 5 | matched − clean | +4.47 | +5.20 | +7.03 | +5.56 [+2.90, +8.32] |
+9266.9s 305 | Cố định epoch 5 | six_orig − matched | -1.68 | -2.12 | -2.05 | -1.95 [-3.71, -0.09] |
+9266.9s 306 
+9266.9s 307 Phép so bổ sung chính là six_orig − clean với epoch chọn trên validation. Kết quả R4 vẫn là matched − clean. Hiệu giữa hai phép so là six_orig − matched. Khoảng tin cậy của hiệu này được tính trực tiếp trên cùng các lượt lấy mẫu.
+9266.9s 308 
+9266.9s 309 ## Phân tích bổ sung với epoch chọn theo validation
+9266.9s 310 
+9266.9s 311 Hai nhóm được xác định theo tập train ghi ở cột đầu. Mỗi Δ là accuracy bên trái trừ bên phải trên cùng các ID test. Hiệu giữa hai nhóm là Δ chung commit trừ Δ còn lại.
+9266.9s 312 
+9266.9s 313 | Tập train dùng chia nhóm | Phép trừ | Δ chung | Δ còn lại | Hiệu giữa nhóm [KTC 95%] |
+9266.9s 314 |---|---|---:|---:|---:|
+9266.9s 315 | full (1777/955) | six_orig − clean | +3.75 | -0.59 | +4.35 [+1.54, +7.38] |
+9266.9s 316 | full (1777/955) | matched − clean | +8.23 | -3.18 | +11.41 [+7.38, +15.01] |
+9266.9s 317 | six_orig (1589/1143) | six_orig − clean | +4.24 | -0.55 | +4.79 [+1.93, +7.69] |
+9266.9s 318 | matched (1554/1178) | matched − clean | +9.85 | -3.14 | +12.99 [+9.00, +16.84] |
+9266.9s 319 
+9266.9s 320 Dùng hai hàng full để so trên nhóm cố định. Hai hàng còn lại dùng các nhóm riêng của từng nhánh, có thành phần khác nhau. Hiệu +12,99 của R5 thuộc cách chia matched.
+9266.9s 321 
+9266.9s 322 Lọc 206 hàm có ít nhất một dấu vết (thiếu LF cuối hoặc ký tự cuối sau khi bỏ khoảng trắng khác dấu ngoặc nhọn đóng) còn 2.526 hàm test. Không huấn luyện lại khi lọc.
+9266.9s 323 
+9266.9s 324 - six_orig − clean đạt +2.60 [+0.88, +4.53] điểm phần trăm.
+9266.9s 325 - matched − clean đạt +4.12 [+1.72, +6.51] điểm phần trăm.
+9266.9s 326 - six_orig − matched đạt -1.52 [-3.26, +0.17] điểm phần trăm.
+9266.9s 327 
+9266.9s 328 ## Cách đọc
+9266.9s 329 
+9266.9s 330 Các phân tích theo nhóm là bổ sung, KTC riêng từng phép so chưa điều chỉnh đa so sánh. Để tính hiệu giữa nhóm trong interactions.csv, mỗi lượt bootstrap rút một lần từ 1.899 cụm của toàn test, dùng cùng trọng số cụm và chia theo mẫu số của từng nhóm trong lượt đó. Không trừ hai đầu KTC riêng.
+9266.9s 331 
+9266.9s 332 Với từng dòng contrasts.csv, bootstrap ghép cặp 2.000 lần, seed 42, lấy lại các cụm R3.1 có hoàn lại trong từng nhóm. Trên toàn test có 1.899 cụm. Mỗi lượt dùng cùng các cụm cho mọi nhánh và seed. KTC phân vị 2,5% và 97,5% mô tả bất định do lấy mẫu test với ba lượt huấn luyện đã có. KTC không bao quát biến thiên khi huấn luyện lại.
+9266.9s 333 
+9266.9s 334 Trong accuracy.csv và contrasts.csv, shared_full và unshared_full dùng tập train chính thức, còn shared_six và unshared_six dùng thành phần thực tế của six_orig. Mỗi phép trừ luôn giữ cùng nhóm test ở hai vế. Cân thêm cỡ commit có thể làm đổi số hàm cùng commit trong train và thành phần mẫu. Không quy toàn bộ thay đổi cho riêng cỡ commit. KTC chứa 0 chưa đủ để kết luận tương đương.
+9266.9s 335 
+9266.9s 336 Bốn phiên bản phần mềm được ghi trong biên nhận trùng R4 ở cả ba seed.
+9266.9s 337 
+9266.9s 338 Báo đủ cả ba lượt. Các phép so theo nhóm và epoch 5 là phân tích phụ, KTC chưa điều chỉnh cho nhiều phép so.
+9266.9s 339 
+9266.9s 340 Tệp gửi lại /kaggle/working/r52_report/GUI_THAY_R52.zip
+9269.4s 341 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+9269.4s 342 cells[i][c] = re.sub('\\\\\|', '|', cell)
+9269.6s 343 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+9269.6s 344 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+9270.4s 345 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+9270.5s 346 [NbConvertApp] Writing 29377 bytes to __notebook__.ipynb
+9273.2s 347 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+9273.8s 348 [NbConvertApp] Writing 323635 bytes to __results__.html

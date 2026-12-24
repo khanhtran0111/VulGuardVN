@@ -1,0 +1,115 @@
+{
+  "arm": "six_orig",
+  "batches_per_epoch": 403,
+  "best_epoch": 3,
+  "environment": {
+    "artifacts": {
+      "config.json": "742474d6148a061fa975dadc09ce93725fa9673c55421ed316ef75532cc6b7aa",
+      "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+      "pytorch_model.bin": "28b61fd8fa069f6bc966f4cb9572a4026ab2a784fca8fb224020d91b744e32d6",
+      "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+      "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+      "vocab.json": "06b4d46c8e752d410213d9548eb27a54db70fda0319b6271fb8d59dead5e1cab"
+    },
+    "gpu": [
+      "Tesla T4",
+      "Tesla T4"
+    ],
+    "note": "",
+    "revision": "3b0952feddeffad0063f274080e3c23d75e7eb39",
+    "versions": {
+      "numpy": "2.1.3",
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2"
+    }
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "max_memory_gb": [
+        5.202566146850586,
+        4.211481094360352
+      ],
+      "mean_loss": 0.6873236564785316,
+      "train_seconds": 531.8603084087372,
+      "valid_acc": 0.5194,
+      "valid_seconds": 36.34303331375122
+    },
+    {
+      "epoch": 2,
+      "max_memory_gb": [
+        5.334035873413086,
+        4.333246231079102
+      ],
+      "mean_loss": 0.6630644091305603,
+      "train_seconds": 555.8642141819,
+      "valid_acc": 0.5974,
+      "valid_seconds": 36.22605776786804
+    },
+    {
+      "epoch": 3,
+      "max_memory_gb": [
+        5.334035873413086,
+        4.333246231079102
+      ],
+      "mean_loss": 0.6218946658204271,
+      "train_seconds": 555.1025805473328,
+      "valid_acc": 0.6065,
+      "valid_seconds": 36.40084195137024
+    },
+    {
+      "epoch": 4,
+      "max_memory_gb": [
+        5.334035873413086,
+        4.333246231079102
+      ],
+      "mean_loss": 0.5662906706776868,
+      "train_seconds": 555.7264761924744,
+      "valid_acc": 0.5952,
+      "valid_seconds": 36.8336455821991
+    },
+    {
+      "epoch": 5,
+      "max_memory_gb": [
+        5.334035873413086,
+        4.333246231079102
+      ],
+      "mean_loss": 0.5125732342747246,
+      "train_seconds": 556.2885069847107,
+      "valid_acc": 0.593,
+      "valid_seconds": 36.39060664176941
+    }
+  ],
+  "files": {
+    "selection.json": "d9f2d348246c64d3c6c6abd4d6c6b154bd05bc9c9e0809ec4b56607b096dfe4e",
+    "test.csv": "4783226e82adfef364900e2bb7c0d55c9ad5c70fdacf7f4b7d7d858b19a47b29",
+    "train_ids.txt": "ff925d9aa8cdfbc066c8e3a53cb7325e8c04be38b9a07bc3f3f1656b5723e04f",
+    "valid.csv": "b6dc9f5c46fe857d4cebb2d97f99937a9b81fb71bf5aa8309543d82064e41a27"
+  },
+  "finished_utc": "2026-12-23T02:35:44.986852+00:00",
+  "global_batch": 32,
+  "gpu": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "grad_accum": 1,
+  "lock": "4c5a4d22a17a68c4db6b2299cf129fe2b3b4776e71b1716db9ea700027df575e",
+  "max_steps": 2015,
+  "micro_batch": 32,
+  "n_gpu": 2,
+  "n_train": 12896,
+  "run": "codebert_six_orig_123456",
+  "seed": 123456,
+  "test_seconds": 72.86683320999146,
+  "total_seconds": 3014.8188083171844,
+  "total_train_loop_seconds": 2938.290821313858,
+  "updates_per_epoch": 403,
+  "versions": {
+    "numpy": "2.1.3",
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2"
+  },
+  "warmup_steps": 201.5
+}

@@ -1,0 +1,20 @@
+{
+  "status": {
+    "unique": 292,
+    "no_post": 19,
+    "multiple_pre": 6,
+    "no_eligible_files": 4,
+    "different_files": 2,
+    "no_pre": 2,
+    "multiple_post": 1
+  },
+  "files_read": 1700,
+  "cache_digest": "d576a568d2ae80a31eca0501a99d9ddb7528b95845150b5d379290b16def4acd",
+  "conflicts": 0,
+  "selection": "Post hoc restriction to unique pre and post mappings in the same file, without rule fit.",
+  "inputs": {
+    "source_rule.json": "3791542e12759f95f04fa4fc1ad5a47c5293e4e3b86aaf5165b58902ffc8ad17",
+    "source_check.csv": "994f49494c7d9a740cae1e61679e482cd16c42db89812c3c2ffbda10bdc4bf4b",
+    "cues_filled.csv": "b49aa2a9436b357b3e985765af379da347528a3cf5345929cf483237220071c1"
+  }
+}

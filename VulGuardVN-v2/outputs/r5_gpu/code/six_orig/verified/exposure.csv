@@ -1,0 +1,4 @@
+arm,shared_commits,train_exposed,test_exposed,pairs,mean_train_per_exposed_test,median,max,distinct_count_ratio
+full,1135,7734,1777,50978,28.687676,5,461,4.352279
+matched,939,4137,1554,25357,16.317246,4.0,220,2.662162
+six_orig,1022,2014,1589,5552,3.494021,2,33,1.267464

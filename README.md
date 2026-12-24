@@ -4,22 +4,30 @@ VulGuardVN is a function-level C/C++ vulnerability-detection research pipeline. 
 
 The repository releases prediction-level artifacts for **Devign** and aggregate result summaries for **BigVul** and **ReVeal**. Record-level outputs for the latter two datasets are not committed because they are substantially larger.
 
-**Paper:** [Deep Learning-Assisted Pre-Filtering for Selective Graph-Structured LLM-Based Vulnerability Detection](1571309665.pdf)
+**Paper:** [Deep Learning-Assisted Pre-Filtering for Selective Graph-Structured LLM-Based Vulnerability Detection](VulGuardVN-v1/1571309665.pdf)
+
+## Repository Structure
+
+| Folder | Contents |
+| --- | --- |
+| [VulGuardVN-v1/](VulGuardVN-v1/) | Code, notebooks and released results of the paper above. The rest of this README describes this version. |
+| [VulGuardVN-v2/](VulGuardVN-v2/README.md) | The second pipeline and the study of data splits and formatting cues in Devign and Big-Vul, with the [code, locks, logs and per-function results of every experiment](VulGuardVN-v2/outputs/README.md). |
+| [GRACE-main/](GRACE-main/) | Upstream paper and retained reference implementation. |
 
 
 ## Public Artifacts
 
 | Artifact | Path | Role |
 | --- | --- | --- |
-| Main notebook | [full_pipeline.ipynb](full_pipeline.ipynb) | Canonical Kaggle-oriented pipeline; defaults to Devign and allows opt-in Big-Vul/ReVeal runs. |
-| Devign notebook | [GRACE-improve/grace-improve-devign.ipynb](GRACE-improve/grace-improve-devign.ipynb) | Devign-scoped copy of the pipeline with stage logging and prediction/evaluation export. |
-| Big-Vul notebook | [GRACE-improve/grace-improve-bigvul.ipynb](GRACE-improve/grace-improve-bigvul.ipynb) | Big-Vul-scoped copy of the pipeline with stage logging and prediction/evaluation export. |
-| ReVeal notebook | [GRACE-improve/grace-improve-reveal.ipynb](GRACE-improve/grace-improve-reveal.ipynb) | ReVeal-scoped copy of the pipeline with stage logging and prediction/evaluation export. |
-| Released results | [outputs/](outputs/) | Devign record-level predictions and run-state, plus summaries for all three datasets. |
-| Run-seed metrics | [outputs/runseed_metrics.csv](outputs/runseed_metrics.csv) | Historical per-run metrics for five repetitions, five seeds, and three datasets. |
-| BigVul summary | [outputs/bigvul_results_summary.json](outputs/bigvul_results_summary.json) | Aggregate metrics and routing counts. |
-| ReVeal summary | [outputs/reveal_results_summary.json](outputs/reveal_results_summary.json) | Aggregate metrics and routing counts. |
-| Stage scripts | [GRACE-improve/baseline/baseline2/](GRACE-improve/baseline/baseline2/) | Script implementation from asset verification through evaluation. |
+| Main notebook | [full_pipeline.ipynb](VulGuardVN-v1/full_pipeline.ipynb) | Canonical Kaggle-oriented pipeline; defaults to Devign and allows opt-in Big-Vul/ReVeal runs. |
+| Devign notebook | [VulGuardVN-v1/grace-improve-devign.ipynb](VulGuardVN-v1/grace-improve-devign.ipynb) | Devign-scoped copy of the pipeline with stage logging and prediction/evaluation export. |
+| Big-Vul notebook | [VulGuardVN-v1/grace-improve-bigvul.ipynb](VulGuardVN-v1/grace-improve-bigvul.ipynb) | Big-Vul-scoped copy of the pipeline with stage logging and prediction/evaluation export. |
+| ReVeal notebook | [VulGuardVN-v1/grace-improve-reveal.ipynb](VulGuardVN-v1/grace-improve-reveal.ipynb) | ReVeal-scoped copy of the pipeline with stage logging and prediction/evaluation export. |
+| Released results | [VulGuardVN-v1/outputs/](VulGuardVN-v1/outputs/) | Devign record-level predictions and run-state, plus summaries for all three datasets. |
+| Run-seed metrics | [VulGuardVN-v1/outputs/runseed_metrics.csv](VulGuardVN-v1/outputs/runseed_metrics.csv) | Historical per-run metrics for five repetitions, five seeds, and three datasets. |
+| BigVul summary | [VulGuardVN-v1/outputs/bigvul_results_summary.json](VulGuardVN-v1/outputs/bigvul_results_summary.json) | Aggregate metrics and routing counts. |
+| ReVeal summary | [VulGuardVN-v1/outputs/reveal_results_summary.json](VulGuardVN-v1/outputs/reveal_results_summary.json) | Aggregate metrics and routing counts. |
+| Stage scripts | [VulGuardVN-v1/baseline/baseline2/](VulGuardVN-v1/baseline/baseline2/) | Script implementation from asset verification through evaluation. |
 | Pipeline figure | [figures/pipeline_overview.png](figures/pipeline_overview.png) | Static pipeline overview. |
 | GRACE reference material | [GRACE-main/](GRACE-main/) | Upstream paper and retained reference implementation. |
 
@@ -39,7 +47,7 @@ The released run used isotonic calibration with `tau_low=0.130435` and `tau_high
 
 BigVul and ReVeal do not include record-level predictions, confusion counts, calibration diagnostics, timing details, or run signatures. Their JSON summaries mark these unavailable fields explicitly rather than estimating them.
 
-`outputs/runseed_metrics.csv` contains 75 rows = 5 repetitions × 5 seeds × 3 datasets. `dataset` identifies the evaluated dataset; `repetition` identifies the repeated experiment; `seed` is the run seed; and `test_samples` is the number of evaluated test records. `accuracy`, `precision`, `recall`, and `f1` describe the final pipeline decisions. `prefilter_roc_auc` and `prefilter_pr_auc` are ranking metrics computed from the calibrated prefilter probabilities, not from the final discrete pipeline decisions. `llm_call_ratio` is the fraction of test records routed to the local LLM.
+`VulGuardVN-v1/outputs/runseed_metrics.csv` contains 75 rows = 5 repetitions × 5 seeds × 3 datasets. `dataset` identifies the evaluated dataset; `repetition` identifies the repeated experiment; `seed` is the run seed; and `test_samples` is the number of evaluated test records. `accuracy`, `precision`, `recall`, and `f1` describe the final pipeline decisions. `prefilter_roc_auc` and `prefilter_pr_auc` are ranking metrics computed from the calibrated prefilter probabilities, not from the final discrete pipeline decisions. `llm_call_ratio` is the fraction of test records routed to the local LLM.
 
 ## Multi-Seed Robustness Check
 
@@ -56,7 +64,7 @@ In addition to the released Devign snapshot above, the full Devign pipeline was 
 
 Across the five runs, F1 remains within `0.6594-0.6716` and ROC-AUC within `0.6893-0.7038`. This suggests that the overall Devign result is not dependent on a single favorable seed, although recall and the proportion of samples routed to the LLM vary more noticeably. These values come from the execution logs in the multi-seed notebook and are reported separately from the committed Devign prediction snapshot.
 
-Complete BigVul and ReVeal run directories were not added to the repository because their prediction exports, feature stores, graph caches, and intermediate model artifacts are too large for practical Git hosting. To keep the repository lightweight and reviewable, the available aggregate summaries are retained under `outputs/`, while claims for those two datasets are deliberately limited to aggregate-level results. This packaging decision should not be interpreted as prediction-level reproducibility: independent per-record auditing would require the corresponding external artifacts.
+Complete BigVul and ReVeal run directories were not added to the repository because their prediction exports, feature stores, graph caches, and intermediate model artifacts are too large for practical Git hosting. To keep the repository lightweight and reviewable, the available aggregate summaries are retained under `VulGuardVN-v1/outputs/`, while claims for those two datasets are deliberately limited to aggregate-level results. This packaging decision should not be interpreted as prediction-level reproducibility: independent per-record auditing would require the corresponding external artifacts.
 
 ## Method Summary
 
@@ -120,7 +128,7 @@ The local verifier receives source code, suspicious slices, graph summaries, cal
 
 ## Run the Notebook
 
-The first configuration cell in [full_pipeline.ipynb](full_pipeline.ipynb) defaults to:
+The first configuration cell in [full_pipeline.ipynb](VulGuardVN-v1/full_pipeline.ipynb) defaults to:
 
 ```python
 DATASET_NAMES = ["devign"]
@@ -169,7 +177,7 @@ Because no aligned baseline predictions are released, the repository does not cu
 | Big-Vul | GRACE CSV source or Hugging Face parquet fallback |
 | ReVeal | Hugging Face parquet or supported local split directories |
 
-Raw datasets and generated splits are intentionally not committed. Consult `datasets.py` and the notebook configuration cell for accepted local paths.
+Raw datasets and generated splits are intentionally not committed. Consult `VulGuardVN-v1/baseline/baseline2/datasets.py` and the notebook configuration cell for accepted local paths.
 
 ## Models and Backends
 

@@ -89,8 +89,10 @@ vulnerable.
 
 **2. The cue comes from how part of Devign was rebuilt.** Positives with the cue are the pre-fix function with every
 line removed whose *content* equals a line the fix adds — so when a fix adds a `}` line, every `}` line disappears.
-A rule stated in advance reproduces 75 of 100 altered functions exactly (79 with a function-level variant), while no
-normal-format positive or negative in the sample is altered. Brace-only lines are missing in 714 of 720 functions with
+Among 203 cue functions with a unique upstream counterpart, 105 are altered, and a rule stated in advance reproduces
+75 of them exactly (79 with a function-level variant). None of the 89 located normal-format controls is altered, but the
+same rule would have removed lines from 36 of them (27 with the function-level variant), so it does not explain why
+only some functions were rebuilt this way. Brace-only lines are missing in 714 of 720 functions with
 the tail cue, all vulnerable. Devign's extraction code is not public, so this remains the explanation that fits the data
 rather than a confirmed mechanism.
 
@@ -121,7 +123,8 @@ whitespace-collapsed code gives about 0.70–0.75, roughly the level of TF-IDF (
 - **CodeBERT under the standard setup.** Trained on the full official set it reaches 63.54% accuracy, close to the
   published 62.08%. At equal training-set size, `matched` beats `clean` by +4.25 accuracy points [1.79, 6.66]; the
   gain lies in test functions that share a commit with training (+8.2 points), while unlinked functions do better
-  with `clean` (−3.2). On the cue-free functions, CodeBERT trained on `clean` is indistinguishable from TF-IDF
+  with `clean` (−3.2). When the subset is also matched on commit size, the difference from `clean` is +2.23 points
+  [0.46, 4.29], about half as large and positive in all three runs. On the cue-free functions, CodeBERT trained on `clean` is indistinguishable from TF-IDF
   (ΔAUC +0.008 [−0.012, 0.028]). Every run's F1 is below the 0.630 obtained by flagging every function as vulnerable.
 
 **Other datasets.** ReVeal and PrimeVul show no whitespace cue beyond what function length explains, but PrimeVul has

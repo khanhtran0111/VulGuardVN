@@ -1,0 +1,13 @@
+sample,group,rule,planned,located,unchanged,false_delete,changed,exact_changed,deletion_only,exact_deletion_only,other,denominator_2x2,pred_yes_deletion
+all,flagged,file,206,200,100,15,100,75,82,75,18,182,82
+all,flagged,function,206,200,100,1,100,79,82,79,18,182,82
+all,controls,file,120,115,115,45,0,0,0,0,0,115,0
+all,controls,function,120,115,115,27,0,0,0,0,0,115,0
+without_pilot_ids,flagged,file,188,182,98,15,84,61,67,61,17,165,67
+without_pilot_ids,flagged,function,188,182,98,1,84,64,67,64,17,165,67
+without_pilot_ids,controls,file,114,109,109,41,0,0,0,0,0,109,0
+without_pilot_ids,controls,function,114,109,109,24,0,0,0,0,0,109,0
+without_pilot_commits,flagged,file,187,181,97,15,84,61,67,61,17,164,67
+without_pilot_commits,flagged,function,187,181,97,1,84,64,67,64,17,164,67
+without_pilot_commits,controls,file,114,109,109,41,0,0,0,0,0,109,0
+without_pilot_commits,controls,function,114,109,109,24,0,0,0,0,0,109,0
