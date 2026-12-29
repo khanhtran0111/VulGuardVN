@@ -1,0 +1,143 @@
+{
+  "created_utc": "2026-12-13T14:35:08+00:00",
+  "plan": {
+    "bootstrap_seed": 42,
+    "dataset": "bigvul",
+    "files": {
+      "analysis_r3.py": "8f701f4f959691db6e6cc0eca598f7a39f1e46639b9b9cabccd1de4caed319eb",
+      "check_gpu.py": "8a29820fff26703be246ffd027125c3ba05ecc1d17ae0ac0c03cc631781d66d2",
+      "cpu/__init__.py": "5d55b6f49ef625d30571fa5459adee4cc6433af88a043a084e51ffffba6b9635",
+      "cpu/kiem_chung.py": "0712e659a7a37d42e594ac65b7c39024f6ddaebac9d4624e6cfda3c3819d55d1",
+      "engine.py": "671470786da5f60799bbf6b6f9422f7aa225606c3800f75e10db5107193b3646",
+      "frozen/__init__.py": "1d7007ba273b7246e54481aac2ddea19f197ffd0c737e6a57528dc2753402571",
+      "frozen/bv_reader.py": "d808c22168437df84c02d0cf949faee60ab83db1e59da9122d70ace1d6f291ec",
+      "frozen/design.json": "25d1aaf55fc9d99fade4e714e312e5a4c4c741b19da2f6b38d1017cb983742ec",
+      "frozen/fit.py": "35d1ec41dfd4268544e200cebf44bcd1229ad54ff7803afe49148d5f2a15ac16",
+      "frozen/seed42.r2": "eb6648bd229ef2cd7573997320ee6bb2ea11d9b7544bcbe97bcc2f3c26b787c7",
+      "layout.py": "b0b3021a75e1913fc911c784d300bba1cf7cac35c4814f33c9ac2b862ed7e457",
+      "protocol.json": "7b7e6924618cc52cd95bf07def431a635d5c64e33f5f2e4d9cb1bb694dc9cc51",
+      "r3.py": "5dda804135333ba50fad4f7890c21ed3c61d0061088e169540b2fd8b7680a754",
+      "study.py": "8983db31d3cbd16586f409a017a97af4d7c60cbba92f595280c00727d4dac2b0"
+    },
+    "inputs_sha256": [
+      "aa5f4fd783eb071cbe73fb6a2dfd3d39bed8eb3472548a074dc450a0d14479b6",
+      "75f49855171542dd57aca4bbd340388cf9644a2e25898b924b7b5b7ec30e20b6"
+    ],
+    "jobs": {
+      "cx": {
+        "ordered_slots_sha256": "dbdf722bda668e795d782e88ac237554edaa1bb2f9990cd0cafb53eb5d3ac634",
+        "train_n": 12246,
+        "train_pos": 775
+      },
+      "raw": {
+        "ordered_slots_sha256": "dbdf722bda668e795d782e88ac237554edaa1bb2f9990cd0cafb53eb5d3ac634",
+        "train_n": 12246,
+        "train_pos": 775
+      }
+    },
+    "layout": {
+      "changes": {
+        "both": {
+          "positive_changed": 238,
+          "text_changed": 1788
+        },
+        "lead": {
+          "positive_changed": 221,
+          "text_changed": 1588
+        },
+        "trail": {
+          "positive_changed": 21,
+          "text_changed": 204
+        }
+      },
+      "check_ids": {
+        "both": [
+          "bigvul_128918",
+          "bigvul_48252",
+          "bigvul_5410",
+          "bigvul_5386",
+          "bigvul_129199",
+          "bigvul_130080",
+          "bigvul_145433",
+          "bigvul_98904",
+          "bigvul_130084",
+          "bigvul_10058"
+        ],
+        "lead": [
+          "bigvul_128918",
+          "bigvul_5410",
+          "bigvul_5386",
+          "bigvul_129199",
+          "bigvul_130080",
+          "bigvul_145433",
+          "bigvul_98904",
+          "bigvul_130084",
+          "bigvul_10058",
+          "bigvul_10001"
+        ],
+        "trail": [
+          "bigvul_48252",
+          "bigvul_73941",
+          "bigvul_104973",
+          "bigvul_48266",
+          "bigvul_48248",
+          "bigvul_5217",
+          "bigvul_88773",
+          "bigvul_74228",
+          "bigvul_5204",
+          "bigvul_182754"
+        ],
+        "unchanged": [
+          "bigvul_11736",
+          "bigvul_35603",
+          "bigvul_36378",
+          "bigvul_104381",
+          "bigvul_153179",
+          "bigvul_116245",
+          "bigvul_89467",
+          "bigvul_130864",
+          "bigvul_129316",
+          "bigvul_43407"
+        ]
+      },
+      "protected_fragments": {
+        "possible_line_splice": 73,
+        "possible_raw_literal": 6,
+        "unmatched_comment_end": 2
+      }
+    },
+    "minimal_edits": [
+      "trail",
+      "lead",
+      "both"
+    ],
+    "model": {
+      "batch_size": 8,
+      "dropout": 0.1,
+      "epochs": 2,
+      "grad_accum": 4,
+      "grad_checkpointing": true,
+      "grad_clip": 1.0,
+      "lr": 2e-05,
+      "max_len": 512,
+      "pooling": "masked_mean",
+      "pos_weight_cap": 20,
+      "precision": "fp32",
+      "schedule": "constant",
+      "shuffle": "paired slot permutation",
+      "validation_selection": false,
+      "weight_decay": 0.01
+    },
+    "paired_draws": 2000,
+    "pretrained": "e28385bb916434983692dfdd57f5c78c64f92d4a26614965d1e9d150b4a37145",
+    "reference_seed": 42,
+    "revision": "5f0dc256eb0904af496d427451da5d7f90261676",
+    "study": "R3-v1",
+    "test_n": 20271,
+    "test_order_sha256": "eb54890ab03279298ea08d59dff07b3c543a043e87e4fbfb9d5ce5fa05be75f9",
+    "training_seeds": [
+      43,
+      44
+    ]
+  }
+}

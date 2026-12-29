@@ -1,0 +1,24 @@
+
+$ /usr/bin/python3 /kaggle/working/vgp/q1/skip_gate.py --cal /kaggle/working/vgp/artifacts/pipeline_split1/devign/skip/rep1/cal.csv --score s --alpha 0.01 --delta 0.05 --cal-unit group-min --bootstrap 2000 --seed 2026 --out /kaggle/working/vgp/artifacts/pipeline_split1/devign/frozen/skip/rep1/alpha0.01
+Calibration only. Marginal k=5. High-confidence k=2. See /kaggle/working/vgp/artifacts/pipeline_split1/devign/frozen/skip/rep1/alpha0.01/skip_thresholds.json
+
+$ /usr/bin/python3 /kaggle/working/vgp/q1/skip_gate.py --cal /kaggle/working/vgp/artifacts/pipeline_split1/devign/skip/rep1/cal.csv --score s --alpha 0.01 --delta 0.05 --cal-unit group-min --bootstrap 2000 --seed 2026 --frozen /kaggle/working/vgp/artifacts/pipeline_split1/devign/frozen/skip/rep1/alpha0.01/skip_thresholds.json --test /kaggle/working/vgp/artifacts/pipeline_split1/devign/skip/rep1/dev.csv --out /kaggle/working/vgp/artifacts/pipeline_split1/devign/skip/rep1/dev_eval/alpha0.01
+Calibration units: 539. Marginal k=5. High-confidence k=2. See /kaggle/working/vgp/artifacts/pipeline_split1/devign/skip/rep1/dev_eval/alpha0.01/skip_summary.json
+
+$ /usr/bin/python3 /kaggle/working/vgp/artifacts/pipeline_split1/devign/q1_patched/route_offline_gw.py --input /kaggle/working/vgp/artifacts/pipeline_split1/devign/routing/dev.csv --out /kaggle/working/vgp/artifacts/pipeline_split1/devign/frozen/router --ratio 5.0 --call-cost 0.000345428696656 --budget 0.2 --bins 5 --pool 8.0 --delta 0.05 --bootstrap 2000 --seed 42 --freeze-only --max-unit-cost 0.1512
+wrote /kaggle/working/vgp/artifacts/pipeline_split1/devign/frozen/router; guard point=False, LCB=False
+
+$ /usr/bin/python3 /kaggle/working/vgp/q1/apply_frozen.py --model /kaggle/working/vgp/artifacts/pipeline_split1/devign/frozen/router/run.json --input /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_run/plan_input.csv --output /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_run/plan_pipeline.csv --plan-only
+wrote /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_run/plan_pipeline.csv (2714 IDs)
+
+$ /usr/bin/python3 /kaggle/working/vgp/q1/apply_frozen.py --model /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_run/forced_open_run.json --input /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_run/plan_input.csv --output /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_run/plan_forced_open.csv --plan-only
+wrote /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_run/plan_forced_open.csv (2714 IDs)
+
+$ /usr/bin/python3 /kaggle/working/vgp/q1/apply_frozen.py --model /kaggle/working/vgp/artifacts/pipeline_split1/devign/frozen/router/run.json --input /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_eval/decide_input.csv --output /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_eval/decisions_pipeline.csv
+wrote /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_eval/decisions_pipeline.csv (2714 IDs)
+
+$ /usr/bin/python3 /kaggle/working/vgp/q1/apply_frozen.py --model /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_run/forced_open_run.json --input /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_eval/decide_input.csv --output /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_eval/decisions_no_guard.csv
+wrote /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_eval/decisions_no_guard.csv (2714 IDs)
+
+$ /usr/bin/python3 /kaggle/working/vgp/q1/skip_gate.py --cal /kaggle/working/vgp/artifacts/pipeline_split1/devign/skip/rep1/cal.csv --score s --alpha 0.01 --delta 0.05 --cal-unit group-min --bootstrap 2000 --seed 2026 --frozen /kaggle/working/vgp/artifacts/pipeline_split1/devign/frozen/skip/rep1/alpha0.01/skip_thresholds.json --test /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_eval/skip_test_input.csv --out /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_eval/skip
+Calibration units: 539. Marginal k=5. High-confidence k=2. See /kaggle/working/vgp/artifacts/pipeline_split1/devign/test_eval/skip/skip_summary.json

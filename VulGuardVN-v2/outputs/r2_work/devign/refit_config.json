@@ -1,0 +1,11 @@
+{
+ "PHASE": "cpu",
+ "KIT_DIR": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/advisor_kits/VulGuardVN_Devign_BigVul_R2",
+ "WORK": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/r2_work/devign",
+ "VARIANTS": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/r2_work/devign/devign_variants",
+ "EXPECTED_LOCK_SHA256": "f2c67bba458432dc4ea0c386f1f0d2c8e11b7e292dc52d07c3af8556b58f7dc4",
+ "CPU_ACTION": "refit",
+ "RAW_CPU_REPLAY": true,
+ "FUNCTIONS": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/vgp/data/devign/function.json",
+ "CPU_OUT": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/r2_work/devign/devign_cpu_local"
+}

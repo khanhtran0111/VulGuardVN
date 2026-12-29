@@ -1,0 +1,25 @@
+{
+  "session": "20261208T211557Z",
+  "run_tag": "pipeline_split1",
+  "completed": [
+    "data",
+    "embeddings",
+    "twins",
+    "split",
+    "features",
+    "finetune",
+    "prefilter",
+    "scores",
+    "skip",
+    "cpg_dev",
+    "llm_dev",
+    "decisions_dev",
+    "router",
+    "lock",
+    "test_plan",
+    "test_llm",
+    "test_eval"
+  ],
+  "stopped": null,
+  "error": null
+}

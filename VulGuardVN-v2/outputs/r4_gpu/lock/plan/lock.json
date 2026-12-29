@@ -1,0 +1,93 @@
+{
+  "bootstrap": {
+    "draws": 2000,
+    "seed": 42,
+    "unit": "1899 R3.1 clusters"
+  },
+  "exports": {
+    "clean.txt": "d77b0a9a03fcd29fce6d9bc0fa4e5c85df49a216c73055859a13fda30581a398",
+    "full.txt": "acacfb5deface7a990f4d03210c4575a64b2e3044b5fa67a4ffb480c90775562",
+    "matched.txt": "02789a9a668ff128200d0121af52ef1176b356b26e88045b514a93ab0076f3d4",
+    "runs.csv": "60527ee84031a7985311ee4cd558fcb924bc6b21b6f733a1ad66091706c1f879",
+    "test.txt": "66a29df0b5bfcb338879f6e5e69e0f19a84b2ea50ec1b155b3d69bb45c9872ce",
+    "valid.txt": "5b87421566f4d312ef5d137d3318ab786bc7f87b26b5aa68f303f3298b695edc"
+  },
+  "functions_sha256": "0a3b2d561dc6280e53795886ede727d0045c016d083905ba3e9ce384a7eab246",
+  "ids_sha256": "9a1f6d71d6909c48ae01fd99a62e49574b6a7e5ea0fe6629f2cab435d714e79e",
+  "inputs": {
+    "files": {
+      "r4_train.py": "939b9fd08dc422bbdbebf64cbd2b11b5b43865bcc0b7447e065a23fed3671bb6"
+    },
+    "settings": {
+      "batch_policy": "global train batch 32 split by torch DataParallel over 2 GPUs (16 per GPU), grad_accum=1 ; eval batch 64 ; updates per epoch = ceil(N/32) (683 full, 403 matched/clean) ; linear schedule over 5 epochs x updates, 10% warmup ; last partial batch kept",
+      "codebert_revision": "microsoft/codebert-base @ 3b0952feddeffad0063f274080e3c23d75e7eb39 (RobertaForSequenceClassification, num_labels=1)",
+      "decision": "core7 chosen on 2026-12-15 from the timing estimate and the Kaggle weekly quota only, before any R4 validation or test score existed. Timing run (codebert_full_123456, one epoch, seed 123456) is not reused. If a technical failure leaves runs missing, keep this lock and report the deviation.",
+      "deviations": "Adapted from CodeXGLUE run.py/model.py ac74a628: data read from function.json with the R3.1 plan IDs in plan order (same preprocessing ' '.join(func.split()), 398 tokens + CLS/SEP, pad 400) instead of prepared JSONL; torch.optim.AdamW (lr 2e-5, eps 1e-8, wd 0) instead of the removed transformers.AdamW; RandomSampler with its own generator seeded by the run seed (paired positions for matched/clean) instead of the global RNG; selection uses validation accuracy rounded to 4 digits, earliest on ties (as reference); checkpoints kept outside outputs; test scored only for the selected and epoch-5 checkpoints.",
+      "environment": "Kaggle, 2 x Tesla T4, fp32, Python 3.13.16, torch 2.11.0+cu130, transformers 5.20.2, numpy 2.1.3 (as measured in the timing run N8)",
+      "gpu_budget": "core7 estimated 15.4 T4 GPU-hours (7.7 h wall on T4 x2) from one timed full epoch (949 s) and one timed validation pass (39 s); no test scores used",
+      "profile": "core7",
+      "training_source": "CodeXGLUE ac74a628, Code-Code/Defect-detection, and frozen local adaptations",
+      "unixcoder_revision": "5f0dc256eb0904af496d427451da5d7f90261676"
+    },
+    "settings_sha256": "c0d934f662d51854b0fde5aa4be2bbe1ac553016dda781055dcf11c5f0a20676"
+  },
+  "known": "DEMO 14/12, R2 through R3b, R3.1 three TF-IDF runs, upstream sample, CodeXGLUE 62.08%, validation overlap.",
+  "packages": {
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "primary": "CodeBERT mean paired matched minus clean accuracy on 2732 test IDs for all planned paired seeds",
+  "reference_sha256": "b49bde108442a34b6a048a0476e43e3b5f260208d9eaf4474b4dda09a49c56e0",
+  "runs": [
+    {
+      "arm": "full",
+      "model": "codebert",
+      "run": "codebert_full_123456",
+      "seed": 123456
+    },
+    {
+      "arm": "matched",
+      "model": "codebert",
+      "run": "codebert_matched_123456",
+      "seed": 123456
+    },
+    {
+      "arm": "clean",
+      "model": "codebert",
+      "run": "codebert_clean_123456",
+      "seed": 123456
+    },
+    {
+      "arm": "matched",
+      "model": "codebert",
+      "run": "codebert_matched_43",
+      "seed": 43
+    },
+    {
+      "arm": "clean",
+      "model": "codebert",
+      "run": "codebert_clean_43",
+      "seed": 43
+    },
+    {
+      "arm": "matched",
+      "model": "codebert",
+      "run": "codebert_matched_44",
+      "seed": 44
+    },
+    {
+      "arm": "clean",
+      "model": "codebert",
+      "run": "codebert_clean_44",
+      "seed": 44
+    }
+  ],
+  "scripts": {
+    "PROTOCOL.md": "a3ed2237e62f832381a52914553b4d848446f4e29b223a0b369eb7d1a212bd49",
+    "export_scores.py": "910993d5e2c8714d4f7814ff6f862a26c325f51f07389935c061c013fd63a55e",
+    "paired.py": "17ee196af1906243ec1ea0edc9d4521c9adbbd558e455d42ab97d0a5a32e2f37",
+    "r4.py": "8715a04f64619985de01b1f0a37da038de7c418849aa3b09a7da0d23950a4ff1",
+    "tfidf_summary.json": "d8eeb8ac08537e812cbd4445e31efc4cab0552243199b1bc7c88213cbd9039e6"
+  },
+  "utc": "2026-12-15T12:04:24.199273+00:00"
+}

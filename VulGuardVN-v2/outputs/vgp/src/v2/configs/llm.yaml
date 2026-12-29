@@ -1,0 +1,48 @@
+model: qwen3.5-35b-a3b-q4_k_m
+models:
+  qwen3.5-35b-a3b-q4_k_m:
+    file: unset.gguf
+    repo: unsloth/Qwen3.5-35B-A3B-GGUF
+base_url: http://127.0.0.1:8091/v1
+thinking: false
+temperature: 0.0
+seed: 42
+max_tokens: 1024
+response_format: json_schema
+invalid_retries: 2
+concurrency: 4
+timeout_s: 900
+max_retries: 3
+seconds_per_function: 52
+prompt_hashes:
+  pass1: d144fce8337cdb65
+  pass2_neutral: 3524c214d50c8a93
+  pass2_refute: 3506d008bbfd671a
+  zeroshot: 0b234000d8b1465a
+frozen_with_model: qwen3.5-35b-a3b-q4_k_m
+server:
+  binary: see notebook
+  slots: 4
+  ctx_size: 49152
+  cache_type: f16
+  n_gpu_layers: 999
+rq5_model: qwen3.5-2b-q4_k_m
+rq5_max_tokens: 2048
+rq5_response_format: json_schema
+prompt:
+  max_code_lines: 400
+  max_code_chars: 24000
+  max_sinks_shown: 12
+  max_slices_shown: 3
+  max_slice_lines: 40
+  max_suspicious_lines: 4
+retrieval:
+  top_k_pairs: 2
+  cwe_bonus: 0.15
+  sink_bonus: 0.1
+  context_lines: 3
+  max_demo_lines: 30
+subsets:
+  api_subset_random: 2000
+  uncertainty_n: 200
+  uncertainty_repeats: 3

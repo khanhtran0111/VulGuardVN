@@ -1,0 +1,33 @@
+{
+  "session": "20261208T211557Z",
+  "checks": {
+    "pass1": {
+      "valid": true,
+      "error": null,
+      "latency_s": 3.92,
+      "thinking_text_present": false,
+      "tokens": 501
+    },
+    "pass2_neutral": {
+      "valid": true,
+      "error": null,
+      "latency_s": 1.92,
+      "thinking_text_present": false,
+      "tokens": 591
+    },
+    "pass2_refute": {
+      "valid": true,
+      "error": null,
+      "latency_s": 2.11,
+      "thinking_text_present": false,
+      "tokens": 632
+    }
+  },
+  "server": {
+    "model_path": "/tmp/vgp_cache/gguf/Qwen3.5-35B-A3B-Q4_K_M.gguf",
+    "n_ctx_slot": 12288,
+    "total_slots": 4,
+    "build_info": "b1-6657ded",
+    "chat_template_sha256": "e60df41481b6ad20571cda7e2e1290cfee25670f1b50973f74576c9354c66336"
+  }
+}

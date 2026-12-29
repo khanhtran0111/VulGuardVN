@@ -1,0 +1,27 @@
+{
+  "stages": {
+    "data": {
+      "session": "20261208T033307Z",
+      "at": "2026-12-08T03:33:29",
+      "functions": 27102,
+      "sha256": "0a3b2d561dc6280e53795886ede727d0045c016d083905ba3e9ce384a7eab246",
+      "seconds": 10.2,
+      "version": 1
+    },
+    "embeddings": {
+      "session": "20261208T033307Z",
+      "at": "2026-12-08T03:36:13",
+      "rows": 27102,
+      "seconds": 164.6,
+      "version": 1
+    },
+    "twins": {
+      "session": "20261208T033307Z",
+      "at": "2026-12-08T03:36:39",
+      "pairs": 696823,
+      "groups_primary": 8340,
+      "seconds": 26.1,
+      "version": 1
+    }
+  }
+}

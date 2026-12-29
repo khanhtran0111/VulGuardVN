@@ -1,0 +1,8 @@
+{
+  "functions": 2714,
+  "groups": 1077,
+  "bootstrap": 1000,
+  "seed": 42,
+  "interpretation": "Held-out observations and descriptive uncertainty. Group-min calibration targets the last row.",
+  "input_sha256": "4a865072a155cc371d174170f9432957c5868c01500846d629be32d54bd6e77e"
+}

@@ -1,0 +1,16 @@
+sample sizes Counter({'flagged': 206, 'other_pos': 60, 'neg': 60})
+0 25828 flagged found
+25 13437 flagged found
+50 11712 flagged found
+75 12785 flagged found
+100 12814 flagged found
+125 22655 flagged found
+150 17329 flagged found
+175 9150 flagged found
+200 21007 flagged found
+225 3227 other_pos found
+250 24009 other_pos found
+275 23145 neg found
+300 19129 neg found
+325 6408 neg found
+done Counter({'found': 315, 'not_found': 6, 'found_post_only': 5})

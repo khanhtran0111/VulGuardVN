@@ -1,0 +1,8 @@
+run,model,arm,seed
+codebert_full_123456,codebert,full,123456
+codebert_matched_123456,codebert,matched,123456
+codebert_clean_123456,codebert,clean,123456
+codebert_matched_43,codebert,matched,43
+codebert_clean_43,codebert,clean,43
+codebert_matched_44,codebert,matched,44
+codebert_clean_44,codebert,clean,44

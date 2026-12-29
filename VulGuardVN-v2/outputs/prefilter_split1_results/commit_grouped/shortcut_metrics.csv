@@ -1,0 +1,4 @@
+subset,n,tp,fp,fn,tn,precision,recall,f1,accuracy
+all,2714,0,0,1288,1426,,0.0,0.0,0.5254237288135594
+covered,0,0,0,0,0,,,,
+uncovered,2714,0,0,1288,1426,,0.0,0.0,0.5254237288135594

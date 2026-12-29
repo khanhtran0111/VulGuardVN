@@ -1,0 +1,6 @@
+Fitting unixcoder / cx / exposed on 12246 rows, scoring 20271
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 12738.33it/s]
+[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+Finished epoch 1/2
+Finished epoch 2/2
+Wrote /kaggle/working/bv_r2/cx/exposed.json in 3487 s

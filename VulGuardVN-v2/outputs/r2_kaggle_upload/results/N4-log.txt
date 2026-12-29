@@ -1,0 +1,52 @@
+7.4s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.4s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.4s 3 0.00s - to python to disable frozen modules.
+7.4s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+7.9s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.9s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.9s 7 0.00s - to python to disable frozen modules.
+7.9s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+32.9s 9 Khớp bản khóa: ['design', 'records', 'runner', 'raw', 'base/fit.py', 'base/evaluate.py', 'bigvul/score_cpu.py', 'bigvul/protocol.json', 'devign/variants_run.py', 'devign/tao_bien_the_pilot.py']
+36.7s 10 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+36.7s 11 
+36.7s 12 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+51.2s 13 Checkpoint: /root/.cache/huggingface/hub/models--microsoft--unixcoder-base-nine/snapshots/5f0dc256eb0904af496d427451da5d7f90261676 | GPU: 2
+351.4s 14 cx 5 phút: {'exposed': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.'], 'control': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.']}
+651.4s 15 cx 10 phút: {'exposed': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.'], 'control': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.']}
+951.4s 16 cx 15 phút: {'exposed': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.'], 'control': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.']}
+1251.4s 17 cx 20 phút: {'exposed': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.'], 'control': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.']}
+1551.4s 18 cx 25 phút: {'exposed': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.'], 'control': ['Finished epoch 1/2']}
+1851.4s 19 cx 30 phút: {'exposed': ['Finished epoch 1/2'], 'control': ['Finished epoch 1/2']}
+2151.4s 20 cx 35 phút: {'exposed': ['Finished epoch 1/2'], 'control': ['Finished epoch 1/2']}
+2451.4s 21 cx 40 phút: {'exposed': ['Finished epoch 1/2'], 'control': ['Finished epoch 1/2']}
+2751.4s 22 cx 45 phút: {'exposed': ['Finished epoch 1/2'], 'control': ['Finished epoch 1/2']}
+3051.4s 23 cx 50 phút: {'exposed': ['Finished epoch 1/2'], 'control': ['Finished epoch 2/2']}
+3351.4s 24 cx 55 phút: {'exposed': ['Finished epoch 2/2'], 'control': ['Finished epoch 2/2']}
+3651.2s 25 cx 60 phút: {'exposed': ['Wrote /kaggle/working/bv_r2/cx/exposed.json in 3487 s'], 'control': ['Wrote /kaggle/working/bv_r2/cx/control.json in 3379 s']}
+3651.2s 26 cx xong.
+3951.4s 27 cx_dao 5 phút: {'exposed': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.'], 'control': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.']}
+4251.4s 28 cx_dao 10 phút: {'exposed': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.'], 'control': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.']}
+4551.6s 29 cx_dao 15 phút: {'exposed': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.'], 'control': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.']}
+4851.4s 30 cx_dao 20 phút: {'exposed': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.'], 'control': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.']}
+5151.4s 31 cx_dao 25 phút: {'exposed': ['[transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.'], 'control': ['Finished epoch 1/2']}
+5451.4s 32 cx_dao 30 phút: {'exposed': ['Finished epoch 1/2'], 'control': ['Finished epoch 1/2']}
+5751.4s 33 cx_dao 35 phút: {'exposed': ['Finished epoch 1/2'], 'control': ['Finished epoch 1/2']}
+6051.4s 34 cx_dao 40 phút: {'exposed': ['Finished epoch 1/2'], 'control': ['Finished epoch 1/2']}
+6351.4s 35 cx_dao 45 phút: {'exposed': ['Finished epoch 1/2'], 'control': ['Finished epoch 1/2']}
+6651.4s 36 cx_dao 50 phút: {'exposed': ['Finished epoch 1/2'], 'control': ['Finished epoch 2/2']}
+6951.4s 37 cx_dao 55 phút: {'exposed': ['Finished epoch 2/2'], 'control': ['Finished epoch 2/2']}
+7251.2s 38 cx_dao 60 phút: {'exposed': ['Wrote /kaggle/working/bv_r2/cx_dao/exposed.json in 3473 s'], 'control': ['Wrote /kaggle/working/bv_r2/cx_dao/control.json in 3354 s']}
+7251.2s 39 cx_dao xong.
+7299.0s 40 exposed {'delta_raw': (-0.0095, [-0.016579232476223463, -0.0032185045673015253]), 'delta_cx': (0.0099, [-0.0009231663753202194, 0.020747312515288302]), 'delta_cx_dao': (-0.0166, [-0.05319065821556872, 0.022987325579887825]), 'interaction_cx_minus_cx_dao': (0.0265, [-0.015074937936564467, 0.06605381395886128])}
+7299.0s 41 all {'delta_raw': (-0.0079, [-0.01275584309755685, -0.0032551154540648255]), 'delta_cx': (0.0061, [-0.0023359677866104794, 0.01398113217959593]), 'delta_cx_dao': (-0.0159, [-0.040949187929968135, 0.012363840154238793]), 'interaction_cx_minus_cx_dao': (0.022, [-0.006809228373976952, 0.04769603460735566])}
+7299.2s 42 exposed {'delta_raw': (-0.0095, [-0.016579232476223463, -0.0032185045673015253]), 'delta_cx': (0.0099, [-0.0009231663753202194, 0.020747312515288302]), 'delta_cx_dao': (-0.0166, [-0.05319065821556872, 0.022987325579887825]), 'interaction_cx_minus_cx_dao': (0.0265, [-0.015074937936564467, 0.06605381395886128])}
+7299.2s 43 all {'delta_raw': (-0.0079, [-0.01275584309755685, -0.0032551154540648255]), 'delta_cx': (0.0061, [-0.0023359677866104794, 0.01398113217959593]), 'delta_cx_dao': (-0.0159, [-0.040949187929968135, 0.012363840154238793]), 'interaction_cx_minus_cx_dao': (0.022, [-0.006809228373976952, 0.04769603460735566])}
+7299.4s 44 Tải về: /kaggle/working/ket_qua_bigvul_r2.zip
+7302.6s 45 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+7302.6s 46 cells[i][c] = re.sub('\\\\\|', '|', cell)
+7302.8s 47 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+7302.8s 48 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+7303.6s 49 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+7303.7s 50 [NbConvertApp] Writing 50781 bytes to __notebook__.ipynb
+7306.5s 51 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+7307.0s 52 [NbConvertApp] Writing 334760 bytes to __results__.html

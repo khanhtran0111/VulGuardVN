@@ -1,0 +1,8 @@
+{
+  "model_dir": "/kaggle/working/vgp/models/unixcoder-base-nine",
+  "max_length": 512,
+  "encoder_only_prefix": true,
+  "dtype": "torch.float16",
+  "pooling": "mean",
+  "normalize": true
+}

@@ -1,0 +1,12 @@
+{
+  "model": "tfidf",
+  "request_sha256": "6f64c93bdc789eed59df34299d2cb2e5214dcc7d67628a68b8466615ad063e13",
+  "schema": 1,
+  "scope": "Elapsed fitting and predicting per arm, including model initialization. Excludes download/checks. Not billed GPU hours.",
+  "scores_sha256": "4edbd395b80b39d6b33306dbb73874786106120668293109d99f1e02c8035b7e",
+  "seed": 42,
+  "wall_seconds": {
+    "control": 11.082685000000083,
+    "exposed": 16.172468999999865
+  }
+}

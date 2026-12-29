@@ -1,0 +1,24 @@
+{
+  "manifest_sha256": {
+    "split1": "db30894b821c3a5641cb2b7a993a2ac35f291d5b39958a946835526a8edb9b53",
+    "split2": "8ed82fa0c10d442d5ffc748bcdce98da3be2393e051543f98f41ba4041e65d33"
+  },
+  "population_functions": 27102,
+  "population_groups": 8340,
+  "functions": {
+    "test_split1": 2714,
+    "test_split2": 2709,
+    "shared": 417,
+    "only_split1": 2297,
+    "only_split2": 2292,
+    "fraction_of_split2_also_in_split1_test": 0.1539313399778516
+  },
+  "groups": {
+    "test_split1": 1077,
+    "test_split2": 1192,
+    "shared": 164,
+    "only_split1": 913,
+    "only_split2": 1028,
+    "fraction_of_split2_also_in_split1_test": 0.13758389261744966
+  }
+}

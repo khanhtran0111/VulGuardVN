@@ -1,0 +1,30 @@
+{
+  "config": {
+    "C": 1.0,
+    "lowercase": false,
+    "max_features": 50000,
+    "max_iter": 1000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "solver": "liblinear",
+    "sublinear_tf": true,
+    "token_pattern": "[A-Za-z_]\\w*|\\d+|[^\\w\\s]"
+  },
+  "design_sha256": "f47fbb317258013dbceb93fb9c2ea768eb913a08070be248112e02585d1bd3e1",
+  "fit_sha256": "35d1ec41dfd4268544e200cebf44bcd1229ad54ff7803afe49148d5f2a15ac16",
+  "model": "tfidf",
+  "model_source": {
+    "implementation": "sklearn"
+  },
+  "raw_sha256": "b238b4fc411509c4cec9c5c5ff004468787dae4d25074d478133527050562c08",
+  "schema": 1,
+  "seed": 42,
+  "versions": {
+    "numpy": "2.3.5",
+    "python": "3.12.16",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1"
+  }
+}

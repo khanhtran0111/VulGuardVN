@@ -1,0 +1,126 @@
+{
+  "k_top5": 136,
+  "top5_same_set_both_arms": 136,
+  "first_negative_rank_exposed_arm": 147,
+  "precision_at": {
+    "50": 1.0,
+    "100": 1.0,
+    "136": 1.0,
+    "200": 0.915,
+    "273": 0.8498,
+    "500": 0.712
+  },
+  "groups": [
+    {
+      "group": "top 5% UniXcoder (exposed arm)",
+      "n": 136,
+      "positives": 136,
+      "precision": 1.0,
+      "median_tokens": 147.5,
+      "qemu_share": 0.5588,
+      "median_nn_jaccard": 0.1221,
+      "share_nn_jaccard_ge_0.5": 0.2206,
+      "share_nn_jaccard_ge_0.7": 0.0809,
+      "nn_label_positive_share": 0.4779,
+      "same_name_in_core_share": 0.3309,
+      "same_name_core_all_positive_share": 0.0294
+    },
+    {
+      "group": "top 5% UniXcoder (control arm)",
+      "n": 136,
+      "positives": 136,
+      "precision": 1.0,
+      "median_tokens": 147.5,
+      "qemu_share": 0.5588,
+      "median_nn_jaccard": 0.1221,
+      "share_nn_jaccard_ge_0.5": 0.2206,
+      "share_nn_jaccard_ge_0.7": 0.0809,
+      "nn_label_positive_share": 0.4779,
+      "same_name_in_core_share": 0.3309,
+      "same_name_core_all_positive_share": 0.0294
+    },
+    {
+      "group": "top 5% TF-IDF (exposed arm)",
+      "n": 136,
+      "positives": 86,
+      "precision": 0.6324,
+      "median_tokens": 204.5,
+      "qemu_share": 0.5074,
+      "median_nn_jaccard": 0.1358,
+      "share_nn_jaccard_ge_0.5": 0.2574,
+      "share_nn_jaccard_ge_0.7": 0.0956,
+      "nn_label_positive_share": 0.8162,
+      "same_name_in_core_share": 0.2941,
+      "same_name_core_all_positive_share": 0.1985
+    },
+    {
+      "group": "all test positives",
+      "n": 1255,
+      "positives": 1255,
+      "precision": 1.0,
+      "median_tokens": 196.0,
+      "qemu_share": 0.592,
+      "median_nn_jaccard": 0.0918,
+      "share_nn_jaccard_ge_0.5": 0.1506,
+      "share_nn_jaccard_ge_0.7": 0.0566,
+      "nn_label_positive_share": 0.5124,
+      "same_name_in_core_share": 0.2956,
+      "same_name_core_all_positive_share": 0.0661
+    },
+    {
+      "group": "all test negatives",
+      "n": 1477,
+      "positives": 0,
+      "precision": 0.0,
+      "median_tokens": 185.0,
+      "qemu_share": 0.6858,
+      "median_nn_jaccard": 0.0862,
+      "share_nn_jaccard_ge_0.5": 0.1483,
+      "share_nn_jaccard_ge_0.7": 0.0548,
+      "nn_label_positive_share": 0.5125,
+      "same_name_in_core_share": 0.2932,
+      "same_name_core_all_positive_share": 0.1381
+    },
+    {
+      "group": "all test",
+      "n": 2732,
+      "positives": 1255,
+      "precision": 0.4594,
+      "median_tokens": 190.5,
+      "qemu_share": 0.6428,
+      "median_nn_jaccard": 0.0889,
+      "share_nn_jaccard_ge_0.5": 0.1493,
+      "share_nn_jaccard_ge_0.7": 0.0556,
+      "nn_label_positive_share": 0.5124,
+      "same_name_in_core_share": 0.2943,
+      "same_name_core_all_positive_share": 0.1051
+    }
+  ],
+  "shortcut_rules": {
+    "nn_jaccard>=0.7 and nn_label=1": {
+      "flagged": 91,
+      "positives": 27,
+      "precision": 0.2967,
+      "overlap_with_top5_exposed": 4
+    },
+    "nn_jaccard>=0.5 and nn_label=1": {
+      "flagged": 233,
+      "positives": 75,
+      "precision": 0.3219,
+      "overlap_with_top5_exposed": 10
+    },
+    "same name in core, all those labels positive": {
+      "flagged": 287,
+      "positives": 83,
+      "precision": 0.2892,
+      "overlap_with_top5_exposed": 4
+    },
+    "same name in core, any label positive": {
+      "flagged": 568,
+      "positives": 232,
+      "precision": 0.4085,
+      "overlap_with_top5_exposed": 24
+    }
+  },
+  "note": "Exploratory post hoc diagnostics on the opened pilot test. Nearest neighbour computed against the 10,385 training rows shared by both arms, Jaccard on 5-token shingles with the pilot lexer."
+}

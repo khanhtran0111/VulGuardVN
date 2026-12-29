@@ -1,0 +1,9 @@
+{
+ "PHASE": "score",
+ "KIT_DIR": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/advisor_kits/VulGuardVN_Devign_BigVul_R2",
+ "RECORDS": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/r2_work/bigvul/source/records.csv",
+ "LOCKED_MANIFEST": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/r2_work/bigvul/bv_plan/design.json",
+ "EXPECTED_DESIGN_SHA256": "75f49855171542dd57aca4bbd340388cf9644a2e25898b924b7b5b7ec30e20b6",
+ "WORK": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/r2_work/bigvul",
+ "SCORE_DIR": "d:/Code/UET/VulGuardVN/VulGuardVN-v2/outputs/r2_work/bigvul/bv_cpu"
+}

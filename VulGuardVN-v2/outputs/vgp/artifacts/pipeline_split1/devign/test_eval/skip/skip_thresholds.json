@@ -1,0 +1,36 @@
+{
+  "alpha": 0.01,
+  "delta": 0.05,
+  "ci_test": 0.95,
+  "score": "s",
+  "rule": "skip iff score is strictly below threshold",
+  "cal_unit": "group-min",
+  "cal_rows": 2170,
+  "cal_positive_functions": 1025,
+  "cal_positive_groups": 539,
+  "cal_units": 539,
+  "repeated_unit_scores": 0,
+  "min_units_for_rank_one": 299,
+  "bootstrap_seed": 2026,
+  "bootstrap_repetitions": 2000,
+  "input_sha256": {
+    "cal": "344d1ed0e49cc1f873d37370c2e45fdb567abca22ffaf4693ab86762b610b9f6"
+  },
+  "script_sha256": "167034dcb7b1cf01a3cde33b6b53240b1a97be070a01adf9fbd4aad960a194d3",
+  "policies": {
+    "marginal": {
+      "rank": 5,
+      "threshold": -2.050843960759688,
+      "status": "enabled",
+      "marginal_risk_bound": 0.009259259259259259,
+      "calibration_exceedance_bound": 0.37379184949911526
+    },
+    "high_confidence": {
+      "rank": 2,
+      "threshold": -2.4106841642615957,
+      "status": "enabled",
+      "marginal_risk_bound": 0.003703703703703704,
+      "calibration_exceedance_bound": 0.02861247144120203
+    }
+  }
+}

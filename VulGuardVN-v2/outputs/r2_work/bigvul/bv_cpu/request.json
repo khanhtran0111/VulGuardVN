@@ -1,0 +1,29 @@
+{
+  "bootstrap_draws": 1000,
+  "config": {
+    "C": 1.0,
+    "lowercase": false,
+    "max_features": 50000,
+    "max_iter": 1000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "solver": "liblinear",
+    "sublinear_tf": true,
+    "token_pattern": "[A-Za-z_]\\w*|\\d+|[^\\w\\s]"
+  },
+  "design_sha256": "75f49855171542dd57aca4bbd340388cf9644a2e25898b924b7b5b7ec30e20b6",
+  "fit_sha256": "35d1ec41dfd4268544e200cebf44bcd1229ad54ff7803afe49148d5f2a15ac16",
+  "protocol_sha256": "2d6583a3c5ad648a7a1a60bb0fb728b71e3b892173e42f4fdbc730ec63f94432",
+  "python": "3.12.16",
+  "rank_code_sha256": "9c0cda58df6d942ecd71bb30bc51653d90f596ab9bb7110bb1b962b1eb09548d",
+  "records_sha256": "aa5f4fd783eb071cbe73fb6a2dfd3d39bed8eb3472548a074dc450a0d14479b6",
+  "score_code_sha256": "17918a6f5d500a1382f46894c4ccbebed7ac96a4b604b13c23a45c7cf572fc54",
+  "seed": 42,
+  "software": {
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1"
+  }
+}

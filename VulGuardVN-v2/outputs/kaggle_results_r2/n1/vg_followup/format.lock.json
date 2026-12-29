@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-12T02:44:49.922300+00:00",
+  "files": {
+    "CHAY_TIEP.ipynb": "4a1b2b7dd3327b99edc5aff9543117be65cb4800b121cd3c1ae41680296f2fed",
+    "base/design.json": "25d1aaf55fc9d99fade4e714e312e5a4c4c741b19da2f6b38d1017cb983742ec",
+    "base/evaluate.py": "9c0cda58df6d942ecd71bb30bc51653d90f596ab9bb7110bb1b962b1eb09548d",
+    "base/fit.py": "35d1ec41dfd4268544e200cebf44bcd1229ad54ff7803afe49148d5f2a15ac16",
+    "base/grouped_ranks.py": "4f6e8e0e1cf4189596250544598c87db4a609b101d789d84f141847b94e6b0dd",
+    "base/primevul_pairs.py": "6ee767de8358a4a272abfa90cf38a2707891be6468169d5fd0c2fac99ee7d152",
+    "dose.py": "a1aa370ee03d87df1d9bf0ec02ce0798ae78c728944908bfe378ed5114dc0f4e",
+    "evaluate_format.py": "a46a85d616cf7ba94583f5bb12b38208c87a86cbb8a48fd53727c01b4123e424",
+    "fit_format.py": "7983d1425ffe69edc7cba33e5229bdd777e92cdd23f3d6e46db2f84ced0e3c5a",
+    "followup.py": "5ee0567572f79cf66158e5aad5090a0f9183af50c0af3f4bb5b1e8899c12e407",
+    "grouped_cache.py": "a25a39bab674acbe6dbeaeb424e25258cf207cc66a6d226e96f1f4ce1e934406",
+    "high_group.py": "4f76c6f3259f3bf25a8ef9940866a4aebb67ea864629384c54fc03dc33c66154",
+    "primevul_check.py": "9e4c2dc45d35ea89accc7ae80c6f147f01283f5b79fe41efdd48c69438c06526",
+    "protocol.json": "3a66e20bd3ef7e8e81ba354d24acbf8d64dbafb280f8a3f0fde977ac8bdfabb5",
+    "raw_control.py": "34ebb457441d63277f0f6d5c911a181eb1c2eed7998db23fc370da0d6715ec7e",
+    "reference/high146.csv": "4c539e98280a795f1c5296f6fa927b96179bdf8278d777501094d95cf81af80f",
+    "reference/indices/test.txt": "b5336b337170ea1edf0570b69edb5a90e3c99bf41cd92909795f5fe32d376d52",
+    "reference/indices/train.txt": "f0a25410594302a9f0e542a393ad82ad479308a8aa471f4d6cf61b91d6d572bf",
+    "reference/indices/valid.txt": "9f2fa1e108955f197d4a7fa2aa2c7f5e542457b51e0eb1f6e890172d6f700a6e",
+    "reference/pilot_original.zip": "833a6f7c3c150c35096df3d733b4ed11518a9d56820a3f785994b85ee5af31de",
+    "surface.py": "78db010afb5ff498bfc9714a84b0892f1bf9dee5437da6f4060aabf606ec9ffd"
+  },
+  "schema": 1
+}

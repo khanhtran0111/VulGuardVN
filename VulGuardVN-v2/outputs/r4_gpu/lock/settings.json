@@ -1,0 +1,11 @@
+{
+  "profile": "core7",
+  "codebert_revision": "microsoft/codebert-base @ 3b0952feddeffad0063f274080e3c23d75e7eb39 (RobertaForSequenceClassification, num_labels=1)",
+  "unixcoder_revision": "5f0dc256eb0904af496d427451da5d7f90261676",
+  "environment": "Kaggle, 2 x Tesla T4, fp32, Python 3.13.16, torch 2.11.0+cu130, transformers 5.20.2, numpy 2.1.3 (as measured in the timing run N8)",
+  "batch_policy": "global train batch 32 split by torch DataParallel over 2 GPUs (16 per GPU), grad_accum=1 ; eval batch 64 ; updates per epoch = ceil(N/32) (683 full, 403 matched/clean) ; linear schedule over 5 epochs x updates, 10% warmup ; last partial batch kept",
+  "gpu_budget": "core7 estimated 15.4 T4 GPU-hours (7.7 h wall on T4 x2) from one timed full epoch (949 s) and one timed validation pass (39 s); no test scores used",
+  "decision": "core7 chosen on 2026-12-15 from the timing estimate and the Kaggle weekly quota only, before any R4 validation or test score existed. Timing run (codebert_full_123456, one epoch, seed 123456) is not reused. If a technical failure leaves runs missing, keep this lock and report the deviation.",
+  "deviations": "Adapted from CodeXGLUE run.py/model.py ac74a628: data read from function.json with the R3.1 plan IDs in plan order (same preprocessing ' '.join(func.split()), 398 tokens + CLS/SEP, pad 400) instead of prepared JSONL; torch.optim.AdamW (lr 2e-5, eps 1e-8, wd 0) instead of the removed transformers.AdamW; RandomSampler with its own generator seeded by the run seed (paired positions for matched/clean) instead of the global RNG; selection uses validation accuracy rounded to 4 digits, earliest on ties (as reference); checkpoints kept outside outputs; test scored only for the selected and epoch-5 checkpoints.",
+  "training_source": "CodeXGLUE ac74a628, Code-Code/Defect-detection, and frozen local adaptations"
+}

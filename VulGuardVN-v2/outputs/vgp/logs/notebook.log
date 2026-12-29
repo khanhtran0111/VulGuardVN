@@ -1,0 +1,317 @@
+20261208T033307Z [03:33:07 +   0.1m] Downloading the v2 source at commit da7078e86cc4 from GitHub
+20261208T033307Z [03:33:18 +   0.3m] [start] data (11.60 h left)
+20261208T033307Z [03:33:19 +   0.3m] Downloading Devign from https://drive.google.com/file/d/1x6hoF7G-tSYxg8AFybggypLZgMGDNHfF/view?usp=sharing
+20261208T033307Z [03:33:29 +   0.5m] Devign after deduplication: 27,102 functions, 12,349 positive, 12,226 commits
+20261208T033307Z [03:33:29 +   0.5m] [done] data in 0.2 min
+20261208T033307Z [03:33:29 +   0.5m] [start] embeddings (11.59 h left)
+20261208T033307Z [03:33:29 +   0.5m] Downloading microsoft/unixcoder-base-nine
+20261208T033307Z [03:34:18 +   1.3m] UniXcoder chunk 1/7: 198 functions/s
+20261208T033307Z [03:34:38 +   1.6m] UniXcoder chunk 2/7: 203 functions/s
+20261208T033307Z [03:34:58 +   1.9m] UniXcoder chunk 3/7: 207 functions/s
+20261208T033307Z [03:35:18 +   2.3m] UniXcoder chunk 4/7: 204 functions/s
+20261208T033307Z [03:35:39 +   2.6m] UniXcoder chunk 5/7: 194 functions/s
+20261208T033307Z [03:36:00 +   3.0m] UniXcoder chunk 6/7: 195 functions/s
+20261208T033307Z [03:36:13 +   3.2m] UniXcoder chunk 7/7: 195 functions/s
+20261208T033307Z [03:36:13 +   3.2m] [done] embeddings in 2.7 min
+20261208T033307Z [03:36:13 +   3.2m] [start] twins (11.55 h left)
+20261208T033307Z [03:36:37 +   3.6m] Twin candidates: 696,823 pairs, token check in 23 s
+20261208T033307Z [03:36:39 +   3.6m] Original v2 split audit: test functions with a train twin 34.6% (token) / 16.5% (cosine); label-flip rule F1 0.259 / 0.192; test functions with a train commit 66.7%, commit label-copy rule F1 0.744
+20261208T033307Z [03:36:39 +   3.6m] [done] twins in 0.4 min
+20261208T033307Z [03:36:39 +   3.6m] [start] split (11.54 h left)
+20261208T033307Z [03:36:41 +   3.7m] [done] split in 0.0 min
+20261208T033307Z [03:36:41 +   3.7m] [start] features (11.54 h left)
+20261208T033307Z [03:37:27 +   4.4m] [done] features in 0.8 min
+20261208T033307Z [03:37:27 +   4.4m] [start] finetune (11.53 h left)
+20261208T033307Z [03:37:27 +   4.4m] fine-tune worker 0: folds [0, 2, 4] on GPU 0 -> finetune_pipeline_split1_w0.log
+20261208T033307Z [03:37:27 +   4.4m] fine-tune worker 1: folds [1, 3] on GPU 1 -> finetune_pipeline_split1_w1.log
+20261208T033307Z [03:37:42 +   4.7m]   finetune_pipeline_split1_w0.log: Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11739.50it/s]
+20261208T033307Z [03:37:42 +   4.7m]   finetune_pipeline_split1_w1.log: Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11960.71it/s]
+20261208T033307Z [03:42:42 +   9.7m]   finetune_pipeline_split1_w0.log: fold 0 epoch 2/2 step 200/786 loss 0.6762 | 54.0 samples/s | epoch ETA 3 min
+20261208T033307Z [03:42:42 +   9.7m]   finetune_pipeline_split1_w1.log: fold 1 epoch 1 done in 4.3 min
+20261208T033307Z [03:47:42 +  14.7m]   finetune_pipeline_split1_w0.log: Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9770.07it/s]
+20261208T033307Z [03:47:42 +  14.7m]   finetune_pipeline_split1_w1.log: fold 1 epoch 2 done in 4.5 min
+20261208T033307Z [03:52:42 +  19.7m]   finetune_pipeline_split1_w0.log: fold 2 epoch 2/2 step 400/786 loss 0.6725 | 55.1 samples/s | epoch ETA 2 min
+20261208T033307Z [03:52:42 +  19.7m]   finetune_pipeline_split1_w1.log: fold 3 epoch 1/2 step 600/786 loss 0.7469 | 46.8 samples/s | epoch ETA 1 min
+20261208T033307Z [03:57:42 +  24.7m]   finetune_pipeline_split1_w0.log: fold 4 epoch 1/2 step 200/786 loss 0.7820 | 54.4 samples/s | epoch ETA 3 min
+20261208T033307Z [03:57:42 +  24.7m]   finetune_pipeline_split1_w1.log: fold 3 epoch 2 done in 4.5 min
+20261208T033307Z [04:02:42 +  29.7m]   finetune_pipeline_split1_w0.log: fold 4 epoch 2/2 step 600/786 loss 0.6483 | 56.1 samples/s | epoch ETA 1 min
+20261208T033307Z [04:02:42 +  29.7m]   finetune_pipeline_split1_w1.log: fold 3 epoch 2 done in 4.5 min
+20261208T033307Z [04:05:13 +  32.2m] B7: threshold -0.9231 (train_dev); dev F1 0.6459, AUC 0.6328
+20261208T033307Z [04:05:13 +  32.2m] [done] finetune in 27.8 min
+20261208T033307Z [04:05:13 +  32.2m] [start] prefilter (11.06 h left)
+20261208T033307Z [04:05:14 +  32.2m] prefilter: train_fit=13,546 train_dev=2,165 views=('token', 'ast', 'semantic', 'numeric') device=cuda
+20261208T033307Z [04:07:08 +  34.1m] [done] prefilter in 1.9 min
+20261208T033307Z [04:07:08 +  34.1m] [start] scores (11.03 h left)
+20261208T033307Z [04:07:09 +  34.1m] [done] scores in 0.0 min
+20261208T033307Z [04:07:09 +  34.1m] [start] skip (11.03 h left)
+20261208T033307Z [04:07:10 +  34.1m] [done] skip in 0.0 min
+20261208T033307Z [04:07:10 +  34.1m] [start] cpg_dev (11.03 h left)
+20261208T033307Z [04:07:10 +  34.1m] Downloading https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jdk/hotspot/normal/eclipse
+20261208T033307Z [04:07:14 +  34.2m] Downloading https://github.com/joernio/joern/releases/download/v4.0.674/joern-cli-linux-x86_64.zip
+20261208T033307Z [04:08:36 +  35.6m] Java: openjdk version "21.0.13.1" 2026-11-17 LTS; Joern v4.0.674: /tmp/vgp_cache/tools/joern-cli
+20261208T033307Z [04:16:03 +  43.0m] CPG (dev): 6195/6507 functions parsed (95.2%), 0 from cache, 0.163 CPU-seconds per function
+20261208T033307Z [04:16:03 +  43.0m] [done] cpg_dev in 8.9 min
+20261208T033307Z [04:16:03 +  43.0m] [start] llm_dev (10.88 h left)
+20261208T033307Z [04:16:03 +  43.0m] $ git clone --depth 1 --branch b10590 https://github.com/ggml-org/llama.cpp /tmp/vgp_cache/llama.cpp-b10590
+20261208T033307Z [04:16:08 +  43.1m] Build environment: {'cmake': 'cmake version 3.31.10', 'nvcc': 'Build cuda_13.0.r13.0/compiler.36424714_0', 'gcc': 'gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0', 'g++': 'g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0', 'nvidia-smi': 'Tesla T4, 580.178.04'}
+20261208T033307Z [04:16:08 +  43.1m] libcuda used for linking: /usr/local/nvidia/lib64/libcuda.so (driver libcuda.so)
+20261208T033307Z [04:16:08 +  43.1m] $ /usr/local/bin/cmake -S /tmp/vgp_cache/llama.cpp-b10590 -B /tmp/vgp_cache/llama.cpp-b10590/build -DGGML_CUDA=ON -DCMAKE_CUDA_ARCHITECTURES=75 -DCMAKE_CUDA_COMPILER=/usr/local/cuda/bin/nvcc -DGGML_NATIVE=OFF -DGGML_CUDA_NCCL=OFF -DBUILD_SHARED_LIBS=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_UI=OFF -DLLAMA_USE_PREBUILT_UI=OFF -DLLAMA_OPENSSL=OFF -DCMAKE_BUILD_TYPE=Release -DCUDA_cuda_driver_LIBRARY=/usr/local/nvidia/lib64/libcuda.so
+20261208T033307Z [04:16:14 +  43.2m] Configure succeeded (VMM + explicit libcuda); building llama-server, about 20-40 minutes (once; the binary is kept in the checkpoint)
+20261208T033307Z [04:16:14 +  43.2m] $ /usr/local/bin/cmake --build /tmp/vgp_cache/llama.cpp-b10590/build --config Release --target llama-server -j 4
+20261208T033307Z [04:42:30 +  69.5m] llama-server built (VMM + explicit libcuda, 26.3 min)
+20261208T033307Z [04:42:30 +  69.5m] Downloading ['Qwen3.5-35B-A3B-Q4_K_M.gguf'] (22.0 GB) from unsloth/Qwen3.5-35B-A3B-GGUF
+20261208T033307Z [04:45:49 +  72.8m] SHA-256 of Qwen3.5-35B-A3B-Q4_K_M.gguf: 3b46d1066bc91cc2... (95 s)
+20261208T033307Z [04:45:49 +  72.8m] Starting llama-server (Qwen3.5-35B-A3B-Q4_K_M.gguf); loading the model...
+20261208T033307Z [04:47:24 +  74.4m] llama-server ready: context per slot = 12288, slots = 4
+20261208T033307Z [04:47:33 +  74.5m] preflight: {'pass1': {'valid': True, 'error': None, 'latency_s': 4.02, 'thinking_text_present': False, 'tokens': 501}, 'pass2_neutral': {'valid': True, 'error': None, 'latency_s': 1.9, 'thinking_text_present': False, 'tokens': 591}, 'pass2_refute': {'valid': True, 'error': None, 'latency_s': 2.1, 'thinking_text_present': False, 'tokens': 632}}
+20261208T033307Z [04:47:56 +  74.9m] LLM dev: 6507/6507 functions remaining
+20261208T033307Z [04:53:13 +  80.2m]   dev 32/6507: 63 new calls in 317 s {'ok': 63}
+20261208T033307Z [04:58:46 +  85.7m]   dev 64/6507: 64 new calls in 333 s {'ok': 64}
+20261208T033307Z [05:03:13 +  90.2m]   dev 96/6507: 58 new calls in 267 s {'ok': 58}
+20261208T033307Z [05:07:53 +  94.9m]   dev 128/6507: 63 new calls in 280 s {'ok': 63}
+20261208T033307Z [05:11:59 +  99.0m]   dev 160/6507: 59 new calls in 246 s {'ok': 59}
+20261208T033307Z [05:16:44 + 103.7m]   dev 192/6507: 60 new calls in 284 s {'ok': 60}
+20261208T033307Z [05:21:37 + 108.6m]   dev 224/6507: 62 new calls in 294 s {'ok': 62}
+20261208T033307Z [05:26:23 + 113.4m]   dev 256/6507: 62 new calls in 286 s {'ok': 62}
+20261208T033307Z [05:29:59 + 117.0m]   dev 288/6507: 64 new calls in 216 s {'ok': 64}
+20261208T033307Z [05:34:55 + 121.9m]   dev 320/6507: 63 new calls in 296 s {'ok': 63}
+20261208T033307Z [05:39:53 + 126.9m]   dev 352/6507: 64 new calls in 298 s {'ok': 64}
+20261208T033307Z [05:44:47 + 131.8m]   dev 384/6507: 64 new calls in 294 s {'ok': 64}
+20261208T033307Z [05:49:21 + 136.3m]   dev 416/6507: 63 new calls in 275 s {'ok': 63}
+20261208T033307Z [05:54:14 + 141.2m]   dev 448/6507: 63 new calls in 293 s {'ok': 63}
+20261208T033307Z [05:59:17 + 146.3m]   dev 480/6507: 63 new calls in 302 s {'ok': 63}
+20261208T033307Z [06:03:14 + 150.2m]   dev 512/6507: 56 new calls in 237 s {'ok': 56}
+20261208T033307Z [06:07:46 + 154.7m]   dev 544/6507: 61 new calls in 271 s {'ok': 60, 'invalid_json': 1}
+20261208T033307Z [06:11:51 + 158.8m]   dev 576/6507: 57 new calls in 245 s {'ok': 57}
+20261208T033307Z [06:16:21 + 163.3m]   dev 608/6507: 61 new calls in 270 s {'ok': 61}
+20261208T033307Z [06:21:22 + 168.3m]   dev 640/6507: 61 new calls in 301 s {'ok': 61}
+20261208T033307Z [06:26:11 + 173.2m]   dev 672/6507: 59 new calls in 288 s {'ok': 59}
+20261208T033307Z [06:30:57 + 177.9m]   dev 704/6507: 61 new calls in 286 s {'ok': 61}
+20261208T033307Z [06:35:05 + 182.1m]   dev 736/6507: 60 new calls in 248 s {'ok': 60}
+20261208T033307Z [06:39:13 + 186.2m]   dev 768/6507: 60 new calls in 248 s {'ok': 60}
+20261208T033307Z [06:44:30 + 191.5m]   dev 800/6507: 63 new calls in 316 s {'ok': 63}
+20261208T033307Z [06:48:45 + 195.7m]   dev 832/6507: 62 new calls in 255 s {'ok': 62}
+20261208T033307Z [06:53:00 + 200.0m]   dev 864/6507: 63 new calls in 255 s {'ok': 63}
+20261208T033307Z [06:57:29 + 204.5m]   dev 896/6507: 57 new calls in 269 s {'ok': 57}
+20261208T033307Z [07:02:11 + 209.2m]   dev 928/6507: 61 new calls in 283 s {'ok': 61}
+20261208T033307Z [07:07:11 + 214.2m]   dev 960/6507: 60 new calls in 300 s {'ok': 60}
+20261208T033307Z [07:12:25 + 219.4m]   dev 992/6507: 62 new calls in 313 s {'ok': 62}
+20261208T033307Z [07:17:35 + 224.6m]   dev 1024/6507: 64 new calls in 310 s {'ok': 64}
+20261208T033307Z [07:22:06 + 229.1m]   dev 1056/6507: 59 new calls in 271 s {'ok': 59}
+20261208T033307Z [07:26:49 + 233.8m]   dev 1088/6507: 60 new calls in 283 s {'ok': 60}
+20261208T033307Z [07:31:28 + 238.4m]   dev 1120/6507: 62 new calls in 279 s {'ok': 62}
+20261208T033307Z [07:36:16 + 243.2m]   dev 1152/6507: 60 new calls in 288 s {'ok': 60}
+20261208T033307Z [07:39:38 + 246.6m]   dev 1184/6507: 63 new calls in 202 s {'ok': 63}
+20261208T033307Z [07:42:35 + 249.6m]   dev 1216/6507: 55 new calls in 177 s {'ok': 55}
+20261208T033307Z [07:45:58 + 252.9m]   dev 1248/6507: 61 new calls in 203 s {'ok': 61}
+20261208T033307Z [07:49:30 + 256.5m]   dev 1280/6507: 59 new calls in 211 s {'ok': 59}
+20261208T033307Z [07:53:20 + 260.3m]   dev 1312/6507: 60 new calls in 230 s {'ok': 60}
+20261208T033307Z [07:56:55 + 263.9m]   dev 1344/6507: 63 new calls in 214 s {'ok': 63}
+20261208T033307Z [08:01:26 + 268.4m]   dev 1376/6507: 60 new calls in 271 s {'ok': 60}
+20261208T033307Z [08:06:19 + 273.3m]   dev 1408/6507: 62 new calls in 293 s {'ok': 62}
+20261208T033307Z [08:11:20 + 278.3m]   dev 1440/6507: 63 new calls in 301 s {'ok': 63}
+20261208T033307Z [08:15:59 + 283.0m]   dev 1472/6507: 60 new calls in 278 s {'ok': 60}
+20261208T033307Z [08:20:43 + 287.7m]   dev 1504/6507: 61 new calls in 284 s {'ok': 61}
+20261208T033307Z [08:25:56 + 292.9m]   dev 1536/6507: 63 new calls in 313 s {'ok': 63}
+20261208T033307Z [08:31:50 + 298.8m]   dev 1568/6507: 63 new calls in 354 s {'ok': 63}
+20261208T033307Z [08:36:01 + 303.0m]   dev 1600/6507: 56 new calls in 251 s {'ok': 56}
+20261208T033307Z [08:38:19 + 305.3m]   dev 1632/6507: 49 new calls in 138 s {'ok': 49}
+20261208T033307Z [08:42:15 + 309.2m]   dev 1664/6507: 59 new calls in 237 s {'ok': 59}
+20261208T033307Z [08:47:21 + 314.3m]   dev 1696/6507: 62 new calls in 306 s {'ok': 62}
+20261208T033307Z [08:51:58 + 318.9m]   dev 1728/6507: 60 new calls in 276 s {'ok': 60}
+20261208T033307Z [08:56:38 + 323.6m]   dev 1760/6507: 60 new calls in 280 s {'ok': 60}
+20261208T033307Z [09:00:04 + 327.0m]   dev 1792/6507: 56 new calls in 206 s {'ok': 56}
+20261208T033307Z [09:05:11 + 332.2m]   dev 1824/6507: 63 new calls in 307 s {'ok': 63}
+20261208T033307Z [09:10:26 + 337.4m]   dev 1856/6507: 63 new calls in 315 s {'ok': 63}
+20261208T033307Z [09:15:19 + 342.3m]   dev 1888/6507: 62 new calls in 293 s {'ok': 62}
+20261208T033307Z [09:20:30 + 347.5m]   dev 1920/6507: 62 new calls in 311 s {'ok': 62}
+20261208T033307Z [09:25:32 + 352.5m]   dev 1952/6507: 57 new calls in 301 s {'ok': 57}
+20261208T033307Z [09:30:23 + 357.4m]   dev 1984/6507: 62 new calls in 291 s {'ok': 62}
+20261208T033307Z [09:34:45 + 361.7m]   dev 2016/6507: 61 new calls in 262 s {'ok': 61}
+20261208T033307Z [09:39:00 + 366.0m]   dev 2048/6507: 62 new calls in 255 s {'ok': 62}
+20261208T033307Z [09:42:48 + 369.8m]   dev 2080/6507: 61 new calls in 228 s {'ok': 61}
+20261208T033307Z [09:46:57 + 373.9m]   dev 2112/6507: 61 new calls in 249 s {'ok': 61}
+20261208T033307Z [09:52:09 + 379.1m]   dev 2144/6507: 62 new calls in 312 s {'ok': 62}
+20261208T033307Z [09:57:10 + 384.2m]   dev 2176/6507: 63 new calls in 301 s {'ok': 63}
+20261208T033307Z [10:02:11 + 389.2m]   dev 2208/6507: 64 new calls in 300 s {'ok': 64}
+20261208T033307Z [10:06:37 + 393.6m]   dev 2240/6507: 61 new calls in 266 s {'ok': 61}
+20261208T033307Z [10:11:52 + 398.9m]   dev 2272/6507: 64 new calls in 315 s {'ok': 64}
+20261208T033307Z [10:16:09 + 403.1m]   dev 2304/6507: 60 new calls in 256 s {'ok': 60}
+20261208T033307Z [10:20:23 + 407.4m]   dev 2336/6507: 58 new calls in 254 s {'ok': 58}
+20261208T033307Z [10:25:28 + 412.5m]   dev 2368/6507: 62 new calls in 306 s {'ok': 62}
+20261208T033307Z [10:29:02 + 416.0m]   dev 2400/6507: 63 new calls in 214 s {'ok': 63}
+20261208T033307Z [10:33:12 + 420.2m]   dev 2432/6507: 64 new calls in 249 s {'ok': 64}
+20261208T033307Z [10:38:32 + 425.5m]   dev 2464/6507: 63 new calls in 320 s {'ok': 63}
+20261208T033307Z [10:43:49 + 430.8m]   dev 2496/6507: 64 new calls in 316 s {'ok': 64}
+20261208T033307Z [10:48:29 + 435.5m]   dev 2528/6507: 63 new calls in 280 s {'ok': 63}
+20261208T033307Z [10:53:38 + 440.6m]   dev 2560/6507: 63 new calls in 309 s {'ok': 63}
+20261208T033307Z [10:59:09 + 446.1m]   dev 2592/6507: 62 new calls in 330 s {'ok': 62}
+20261208T033307Z [11:03:46 + 450.7m]   dev 2624/6507: 62 new calls in 277 s {'ok': 62}
+20261208T033307Z [11:08:20 + 455.3m]   dev 2656/6507: 64 new calls in 274 s {'ok': 64}
+20261208T033307Z [11:12:49 + 459.8m]   dev 2688/6507: 62 new calls in 269 s {'ok': 62}
+20261208T033307Z [11:18:57 + 465.9m]   dev 2720/6507: 59 new calls in 369 s {'ok': 57, 'invalid_json': 2}
+20261208T033307Z [11:23:34 + 470.5m]   dev 2752/6507: 63 new calls in 276 s {'ok': 63}
+20261208T033307Z [11:28:39 + 475.6m]   dev 2784/6507: 57 new calls in 305 s {'ok': 57}
+20261208T033307Z [11:32:31 + 479.5m]   dev 2816/6507: 60 new calls in 232 s {'ok': 60}
+20261208T033307Z [11:37:23 + 484.4m]   dev 2848/6507: 63 new calls in 292 s {'ok': 63}
+20261208T033307Z [11:42:32 + 489.5m]   dev 2880/6507: 63 new calls in 308 s {'ok': 63}
+20261208T033307Z [11:47:01 + 494.0m]   dev 2912/6507: 59 new calls in 269 s {'ok': 59}
+20261208T033307Z [11:51:21 + 498.3m]   dev 2944/6507: 60 new calls in 260 s {'ok': 60}
+20261208T033307Z [11:56:45 + 503.7m]   dev 2976/6507: 64 new calls in 324 s {'ok': 64}
+20261208T033307Z [12:01:59 + 509.0m]   dev 3008/6507: 64 new calls in 314 s {'ok': 64}
+20261208T033307Z [12:06:53 + 513.9m]   dev 3040/6507: 64 new calls in 294 s {'ok': 64}
+20261208T033307Z [12:12:45 + 519.7m]   dev 3072/6507: 62 new calls in 352 s {'ok': 62}
+20261208T033307Z [12:17:06 + 524.1m]   dev 3104/6507: 62 new calls in 261 s {'ok': 62}
+20261208T033307Z [12:22:41 + 529.7m]   dev 3136/6507: 62 new calls in 335 s {'ok': 62}
+20261208T033307Z [12:28:27 + 535.4m]   dev 3168/6507: 61 new calls in 346 s {'ok': 61}
+20261208T033307Z [12:33:45 + 540.7m]   dev 3200/6507: 63 new calls in 318 s {'ok': 63}
+20261208T033307Z [12:39:26 + 546.4m]   dev 3232/6507: 62 new calls in 342 s {'ok': 62}
+20261208T033307Z [12:43:20 + 550.3m]   dev 3264/6507: 59 new calls in 233 s {'ok': 59}
+20261208T033307Z [12:47:17 + 554.3m]   dev 3296/6507: 58 new calls in 237 s {'ok': 58}
+20261208T033307Z [12:50:41 + 557.7m]   dev 3328/6507: 54 new calls in 204 s {'ok': 54}
+20261208T033307Z [12:55:46 + 562.7m]   dev 3360/6507: 62 new calls in 305 s {'ok': 62}
+20261208T033307Z [12:59:36 + 566.6m]   dev 3392/6507: 55 new calls in 230 s {'ok': 55}
+20261208T033307Z [13:04:18 + 571.3m]   dev 3424/6507: 61 new calls in 281 s {'ok': 61}
+20261208T033307Z [13:08:52 + 575.8m]   dev 3456/6507: 62 new calls in 274 s {'ok': 62}
+20261208T033307Z [13:14:11 + 581.2m]   dev 3488/6507: 63 new calls in 319 s {'ok': 63}
+20261208T033307Z [13:19:45 + 586.7m]   dev 3520/6507: 64 new calls in 334 s {'ok': 64}
+20261208T033307Z [13:24:51 + 591.8m]   dev 3552/6507: 60 new calls in 306 s {'ok': 60}
+20261208T033307Z [13:29:05 + 596.1m]   dev 3584/6507: 61 new calls in 254 s {'ok': 61}
+20261208T033307Z [13:33:45 + 600.7m]   dev 3616/6507: 63 new calls in 280 s {'ok': 63}
+20261208T033307Z [13:36:36 + 603.6m]   dev 3648/6507: 60 new calls in 170 s {'ok': 60}
+20261208T033307Z [13:42:03 + 609.0m]   dev 3680/6507: 61 new calls in 327 s {'ok': 61}
+20261208T033307Z [13:47:18 + 614.3m]   dev 3712/6507: 59 new calls in 314 s {'ok': 59}
+20261208T033307Z [13:52:55 + 619.9m]   dev 3744/6507: 64 new calls in 337 s {'ok': 64}
+20261208T033307Z [13:57:51 + 624.8m]   dev 3776/6507: 60 new calls in 296 s {'ok': 60}
+20261208T033307Z [14:03:29 + 630.5m]   dev 3808/6507: 64 new calls in 338 s {'ok': 64}
+20261208T033307Z [14:09:03 + 636.0m]   dev 3840/6507: 62 new calls in 334 s {'ok': 62}
+20261208T033307Z [14:14:19 + 641.3m]   dev 3872/6507: 63 new calls in 315 s {'ok': 62, 'invalid_json': 1}
+20261208T033307Z [14:19:13 + 646.2m]   dev 3904/6507: 64 new calls in 294 s {'ok': 64}
+20261208T033307Z [14:23:40 + 650.6m]   dev 3936/6507: 63 new calls in 267 s {'ok': 63}
+20261208T033307Z [14:28:45 + 655.7m]   dev 3968/6507: 61 new calls in 305 s {'ok': 60, 'invalid_json': 1}
+20261208T033307Z [14:34:14 + 661.2m]   dev 4000/6507: 61 new calls in 329 s {'ok': 61}
+20261208T033307Z [14:40:07 + 667.1m]   dev 4032/6507: 60 new calls in 353 s {'ok': 59, 'invalid_json': 1}
+20261208T033307Z [14:42:26 + 669.4m]   dev 4064/6507: 46 new calls in 139 s {'ok': 46}
+20261208T033307Z [14:47:28 + 674.5m]   dev 4096/6507: 63 new calls in 303 s {'ok': 63}
+20261208T033307Z [14:51:31 + 678.5m]   dev 4128/6507: 63 new calls in 243 s {'ok': 63}
+20261208T033307Z [14:55:55 + 682.9m]   dev 4160/6507: 59 new calls in 264 s {'ok': 59}
+20261208T033307Z [15:00:23 + 687.4m]   dev 4192/6507: 60 new calls in 268 s {'ok': 60}
+20261208T033307Z [15:00:26 + 687.4m] Session stopped: LLM dev: stopped at function 4192/6507; the next session resumes from the cache
+20261208T211557Z [21:16:14 +   0.4m] [skip] data: completed in session 20261208T033307Z
+20261208T211557Z [21:16:14 +   0.4m] [skip] embeddings: completed in session 20261208T033307Z
+20261208T211557Z [21:16:14 +   0.4m] [skip] twins: completed in session 20261208T033307Z
+20261208T211557Z [21:16:14 +   0.4m] [skip] split: completed in session 20261208T033307Z
+20261208T211557Z [21:16:14 +   0.4m] [skip] features: completed in session 20261208T033307Z
+20261208T211557Z [21:16:14 +   0.4m] [skip] finetune: completed in session 20261208T033307Z
+20261208T211557Z [21:16:14 +   0.4m] [skip] prefilter: completed in session 20261208T033307Z
+20261208T211557Z [21:16:14 +   0.4m] [skip] scores: completed in session 20261208T033307Z
+20261208T211557Z [21:16:14 +   0.4m] [skip] skip: completed in session 20261208T033307Z
+20261208T211557Z [21:16:14 +   0.4m] [skip] cpg_dev: completed in session 20261208T033307Z
+20261208T211557Z [21:16:14 +   0.4m] [start] llm_dev (11.59 h left)
+20261208T211557Z [21:16:17 +   0.4m] Downloading ['Qwen3.5-35B-A3B-Q4_K_M.gguf'] (22.0 GB) from unsloth/Qwen3.5-35B-A3B-GGUF
+20261208T211557Z [21:18:06 +   2.2m] Starting llama-server (Qwen3.5-35B-A3B-Q4_K_M.gguf); loading the model...
+20261208T211557Z [21:19:47 +   3.9m] llama-server ready: context per slot = 12288, slots = 4
+20261208T211557Z [21:19:55 +   4.1m] preflight: {'pass1': {'valid': True, 'error': None, 'latency_s': 3.99, 'thinking_text_present': False, 'tokens': 501}, 'pass2_neutral': {'valid': True, 'error': None, 'latency_s': 1.89, 'thinking_text_present': False, 'tokens': 591}, 'pass2_refute': {'valid': True, 'error': None, 'latency_s': 2.07, 'thinking_text_present': False, 'tokens': 632}}
+20261208T211557Z [21:19:59 +   4.1m] LLM dev: 2315/6507 functions remaining
+20261208T211557Z [21:24:01 +   8.1m]   dev 32/2315: 59 new calls in 241 s {'ok': 59}
+20261208T211557Z [21:29:04 +  13.2m]   dev 64/2315: 63 new calls in 303 s {'ok': 63}
+20261208T211557Z [21:33:44 +  17.9m]   dev 96/2315: 61 new calls in 280 s {'ok': 61}
+20261208T211557Z [21:38:19 +  22.5m]   dev 128/2315: 61 new calls in 275 s {'ok': 61}
+20261208T211557Z [21:43:24 +  27.5m]   dev 160/2315: 63 new calls in 304 s {'ok': 63}
+20261208T211557Z [21:49:24 +  33.5m]   dev 192/2315: 64 new calls in 360 s {'ok': 64}
+20261208T211557Z [21:53:50 +  38.0m]   dev 224/2315: 60 new calls in 266 s {'ok': 60}
+20261208T211557Z [21:58:35 +  42.7m]   dev 256/2315: 63 new calls in 285 s {'ok': 63}
+20261208T211557Z [22:02:52 +  47.0m]   dev 288/2315: 62 new calls in 257 s {'ok': 62}
+20261208T211557Z [22:08:51 +  53.0m]   dev 320/2315: 64 new calls in 359 s {'ok': 64}
+20261208T211557Z [22:13:39 +  57.8m]   dev 352/2315: 64 new calls in 287 s {'ok': 64}
+20261208T211557Z [22:19:28 +  63.6m]   dev 384/2315: 63 new calls in 349 s {'ok': 63}
+20261208T211557Z [22:25:17 +  69.4m]   dev 416/2315: 64 new calls in 349 s {'ok': 64}
+20261208T211557Z [22:29:32 +  73.7m]   dev 448/2315: 54 new calls in 254 s {'ok': 54}
+20261208T211557Z [22:34:15 +  78.4m]   dev 480/2315: 61 new calls in 283 s {'ok': 61}
+20261208T211557Z [22:38:09 +  82.3m]   dev 512/2315: 59 new calls in 233 s {'ok': 59}
+20261208T211557Z [22:44:07 +  88.2m]   dev 544/2315: 64 new calls in 358 s {'ok': 64}
+20261208T211557Z [22:48:55 +  93.0m]   dev 576/2315: 64 new calls in 288 s {'ok': 64}
+20261208T211557Z [22:53:50 +  98.0m]   dev 608/2315: 64 new calls in 295 s {'ok': 64}
+20261208T211557Z [22:58:19 + 102.4m]   dev 640/2315: 61 new calls in 269 s {'ok': 61}
+20261208T211557Z [23:03:57 + 108.1m]   dev 672/2315: 64 new calls in 338 s {'ok': 64}
+20261208T211557Z [23:09:02 + 113.2m]   dev 704/2315: 60 new calls in 305 s {'ok': 60}
+20261208T211557Z [23:13:53 + 118.0m]   dev 736/2315: 62 new calls in 291 s {'ok': 62}
+20261208T211557Z [23:18:53 + 123.0m]   dev 768/2315: 64 new calls in 300 s {'ok': 64}
+20261208T211557Z [23:23:26 + 127.6m]   dev 800/2315: 64 new calls in 273 s {'ok': 64}
+20261208T211557Z [23:28:31 + 132.6m]   dev 832/2315: 64 new calls in 304 s {'ok': 64}
+20261208T211557Z [23:33:25 + 137.6m]   dev 864/2315: 63 new calls in 294 s {'ok': 63}
+20261208T211557Z [23:37:35 + 141.7m]   dev 896/2315: 63 new calls in 250 s {'ok': 63}
+20261208T211557Z [23:41:46 + 145.9m]   dev 928/2315: 61 new calls in 250 s {'ok': 61}
+20261208T211557Z [23:47:39 + 151.8m]   dev 960/2315: 63 new calls in 353 s {'ok': 63}
+20261208T211557Z [23:52:55 + 157.1m]   dev 992/2315: 64 new calls in 316 s {'ok': 64}
+20261208T211557Z [23:57:14 + 161.4m]   dev 1024/2315: 64 new calls in 258 s {'ok': 64}
+20261208T211557Z [00:02:38 + 166.8m]   dev 1056/2315: 62 new calls in 324 s {'ok': 62}
+20261208T211557Z [00:07:54 + 172.0m]   dev 1088/2315: 64 new calls in 316 s {'ok': 64}
+20261208T211557Z [00:13:33 + 177.7m]   dev 1120/2315: 62 new calls in 339 s {'ok': 62}
+20261208T211557Z [00:18:18 + 182.4m]   dev 1152/2315: 58 new calls in 284 s {'ok': 58}
+20261208T211557Z [00:22:53 + 187.0m]   dev 1184/2315: 61 new calls in 275 s {'ok': 61}
+20261208T211557Z [00:27:54 + 192.0m]   dev 1216/2315: 57 new calls in 301 s {'ok': 57}
+20261208T211557Z [00:32:14 + 196.4m]   dev 1248/2315: 57 new calls in 259 s {'ok': 59}
+20261208T211557Z [00:36:41 + 200.8m]   dev 1280/2315: 62 new calls in 267 s {'ok': 62}
+20261208T211557Z [00:41:43 + 205.8m]   dev 1312/2315: 63 new calls in 302 s {'ok': 63}
+20261208T211557Z [00:47:24 + 211.5m]   dev 1344/2315: 64 new calls in 341 s {'ok': 64}
+20261208T211557Z [00:51:30 + 215.6m]   dev 1376/2315: 62 new calls in 246 s {'ok': 62}
+20261208T211557Z [00:56:09 + 220.3m]   dev 1408/2315: 61 new calls in 279 s {'ok': 61}
+20261208T211557Z [01:00:55 + 225.0m]   dev 1440/2315: 62 new calls in 286 s {'ok': 62}
+20261208T211557Z [01:06:36 + 230.7m]   dev 1472/2315: 63 new calls in 341 s {'ok': 63}
+20261208T211557Z [01:11:31 + 235.6m]   dev 1504/2315: 62 new calls in 294 s {'ok': 62}
+20261208T211557Z [01:16:19 + 240.4m]   dev 1536/2315: 62 new calls in 288 s {'ok': 62}
+20261208T211557Z [01:20:52 + 245.0m]   dev 1568/2315: 63 new calls in 273 s {'ok': 63}
+20261208T211557Z [01:25:42 + 249.8m]   dev 1600/2315: 64 new calls in 290 s {'ok': 64}
+20261208T211557Z [01:30:53 + 255.0m]   dev 1632/2315: 63 new calls in 311 s {'ok': 63}
+20261208T211557Z [01:35:31 + 259.7m]   dev 1664/2315: 63 new calls in 278 s {'ok': 63}
+20261208T211557Z [01:40:13 + 264.3m]   dev 1696/2315: 64 new calls in 281 s {'ok': 64}
+20261208T211557Z [01:44:54 + 269.0m]   dev 1728/2315: 63 new calls in 281 s {'ok': 63}
+20261208T211557Z [01:49:51 + 274.0m]   dev 1760/2315: 63 new calls in 298 s {'ok': 63}
+20261208T211557Z [01:55:03 + 279.2m]   dev 1792/2315: 63 new calls in 311 s {'ok': 63}
+20261208T211557Z [01:59:05 + 283.2m]   dev 1824/2315: 59 new calls in 242 s {'ok': 59}
+20261208T211557Z [02:02:54 + 287.0m]   dev 1856/2315: 56 new calls in 228 s {'ok': 56}
+20261208T211557Z [02:06:50 + 291.0m]   dev 1888/2315: 60 new calls in 236 s {'ok': 60}
+20261208T211557Z [02:08:57 + 293.1m]   dev 1920/2315: 47 new calls in 127 s {'ok': 47}
+20261208T211557Z [02:15:27 + 299.6m]   dev 1952/2315: 64 new calls in 390 s {'ok': 64}
+20261208T211557Z [02:21:10 + 305.3m]   dev 1984/2315: 63 new calls in 342 s {'ok': 63}
+20261208T211557Z [02:26:24 + 310.5m]   dev 2016/2315: 62 new calls in 314 s {'ok': 62}
+20261208T211557Z [02:30:55 + 315.1m]   dev 2048/2315: 62 new calls in 271 s {'ok': 62}
+20261208T211557Z [02:34:04 + 318.2m]   dev 2080/2315: 54 new calls in 188 s {'ok': 54}
+20261208T211557Z [02:38:22 + 322.5m]   dev 2112/2315: 60 new calls in 258 s {'ok': 60}
+20261208T211557Z [02:41:58 + 326.1m]   dev 2144/2315: 58 new calls in 216 s {'ok': 58}
+20261208T211557Z [02:46:41 + 330.8m]   dev 2176/2315: 63 new calls in 283 s {'ok': 63}
+20261208T211557Z [02:51:34 + 335.7m]   dev 2208/2315: 64 new calls in 293 s {'ok': 64}
+20261208T211557Z [02:56:02 + 340.2m]   dev 2240/2315: 56 new calls in 268 s {'ok': 55, 'invalid_json': 1}
+20261208T211557Z [02:59:26 + 343.6m]   dev 2272/2315: 51 new calls in 204 s {'ok': 51}
+20261208T211557Z [03:02:13 + 346.4m]   dev 2304/2315: 50 new calls in 167 s {'ok': 50}
+20261208T211557Z [03:03:47 + 347.9m]   dev 2315/2315: 22 new calls in 94 s {'ok': 22}
+20261208T211557Z [03:03:50 + 348.0m] LLM on dev: 6507 functions, 12435 calls, valid JSON 99.9%, 17.6 GPU-seconds per function
+20261208T211557Z [03:03:50 + 348.0m] [done] llm_dev in 347.6 min
+20261208T211557Z [03:03:50 + 348.0m] [start] decisions_dev (5.80 h left)
+20261208T211557Z [03:03:54 + 348.0m] [done] decisions_dev in 0.1 min
+20261208T211557Z [03:03:54 + 348.0m] [start] router (5.80 h left)
+20261208T211557Z [03:03:55 + 348.0m] Router on dev: routes 52/3790 guard functions, observed gain -0.0057 per group, LCB -0.0665 → guard CLOSED. Tier 2 is right on 30.5% where the prefilter is wrong, flags 70.3% (positive rate 47.3%), abstains 4.9%
+20261208T211557Z [03:03:55 + 348.0m] [done] router in 0.0 min
+20261208T211557Z [03:03:55 + 348.0m] [start] lock (5.80 h left)
+20261208T211557Z [03:03:55 + 348.0m] Design locked: /kaggle/working/vgp/artifacts/pipeline_split1/devign/prereg/lock.json (SHA-256 6062c65c44fc8760).
+20261208T211557Z [03:03:55 + 348.0m] [done] lock in 0.0 min
+20261208T211557Z [03:03:55 + 348.0m] [start] test_plan (5.80 h left)
+20261208T211557Z [03:03:55 + 348.1m] Test routing plan: {'test_functions': 2714, 'skipped': 11, 'routed_pipeline': 0, 'routed_point_guard': 0, 'routed_no_guard': 93, 'tier2_calls_needed': 93}
+20261208T211557Z [03:03:55 + 348.1m] [done] test_plan in 0.0 min
+20261208T211557Z [03:03:55 + 348.1m] [start] test_llm (5.80 h left)
+20261208T211557Z [03:03:57 + 348.1m] Downloading https://api.adoptium.net/v3/binary/latest/21/ga/linux/x64/jdk/hotspot/normal/eclipse
+20261208T211557Z [03:04:00 + 348.1m] Downloading https://github.com/joernio/joern/releases/download/v4.0.674/joern-cli-linux-x86_64.zip
+20261208T211557Z [03:04:53 + 349.0m] Java: openjdk version "21.0.13.1" 2026-11-17 LTS; Joern v4.0.674: /tmp/vgp_cache/tools/joern-cli
+20261208T211557Z [03:05:30 + 349.6m] CPG (test): 91/93 functions parsed (97.8%), 0 from cache, 0.189 CPU-seconds per function
+20261208T211557Z [03:05:33 + 349.7m] Starting llama-server (Qwen3.5-35B-A3B-Q4_K_M.gguf); loading the model...
+20261208T211557Z [03:06:08 + 350.3m] llama-server ready: context per slot = 12288, slots = 4
+20261208T211557Z [03:06:16 + 350.4m] preflight: {'pass1': {'valid': True, 'error': None, 'latency_s': 3.92, 'thinking_text_present': False, 'tokens': 501}, 'pass2_neutral': {'valid': True, 'error': None, 'latency_s': 1.92, 'thinking_text_present': False, 'tokens': 591}, 'pass2_refute': {'valid': True, 'error': None, 'latency_s': 2.11, 'thinking_text_present': False, 'tokens': 632}}
+20261208T211557Z [03:06:20 + 350.5m] LLM test: 93/93 functions remaining
+20261208T211557Z [03:09:03 + 353.2m]   test 32/93: 60 new calls in 162 s {'ok': 60}
+20261208T211557Z [03:11:54 + 356.0m]   test 64/93: 63 new calls in 171 s {'ok': 63}
+20261208T211557Z [03:14:35 + 358.7m]   test 93/93: 55 new calls in 161 s {'ok': 55}
+20261208T211557Z [03:14:39 + 358.8m] [done] test_llm in 10.7 min
+20261208T211557Z [03:14:39 + 358.8m] [start] test_eval (5.62 h left)
+20261208T211557Z [03:14:43 + 358.8m] [done] test_eval in 0.1 min
+20261208T211557Z [03:14:52 + 359.0m] Checkpoint: {'checkpoint': '/kaggle/working/vgp_resume_checkpoint.tar', 'size_mb': 1718.4, 'seconds': 1.6}

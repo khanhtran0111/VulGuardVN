@@ -1,0 +1,17 @@
+{
+  "sha256": "8ed82fa0c10d442d5ffc748bcdce98da3be2393e051543f98f41ba4041e65d33",
+  "locked_at": "2026-12-11T02:06:42",
+  "session": "2026-12-11T02:06:42+00:00",
+  "split_mode": "grouped",
+  "split_seed": 2,
+  "role_fractions": {
+    "train_fit": 0.5,
+    "train_dev": 0.08,
+    "cal": 0.08,
+    "fit": 0.1,
+    "guard": 0.14,
+    "test": 0.1
+  },
+  "twin_tau": 0.85,
+  "twin_use_commit": true
+}

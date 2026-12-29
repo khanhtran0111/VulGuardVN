@@ -1,0 +1,9 @@
+{
+  "arm": "control",
+  "cuda_visible_devices": "1",
+  "device": "cuda",
+  "hardware": "Tesla T4",
+  "logits_sha256": "8c215781e3bc9a1929f1a3114e353aebb30fb3539a1210cc563f37f879f1e5cf",
+  "request_sha256": "db71e3e16f10fb9172c38ce953e19a4801ba438c01d897ab5e096e55d75801c9",
+  "wall_seconds": 3353.7045140400005
+}

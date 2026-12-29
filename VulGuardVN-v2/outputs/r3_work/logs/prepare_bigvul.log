@@ -1,0 +1,75 @@
+Verified pretrained weights e28385bb916434983692dfdd57f5c78c64f92d4a26614965d1e9d150b4a37145
+{
+  "changes": {
+    "trail": {
+      "text_changed": 204,
+      "positive_changed": 21
+    },
+    "lead": {
+      "text_changed": 1588,
+      "positive_changed": 221
+    },
+    "both": {
+      "text_changed": 1788,
+      "positive_changed": 238
+    }
+  },
+  "protected_fragments": {
+    "possible_line_splice": 73,
+    "possible_raw_literal": 6,
+    "unmatched_comment_end": 2
+  },
+  "check_ids": {
+    "trail": [
+      "bigvul_48252",
+      "bigvul_73941",
+      "bigvul_104973",
+      "bigvul_48266",
+      "bigvul_48248",
+      "bigvul_5217",
+      "bigvul_88773",
+      "bigvul_74228",
+      "bigvul_5204",
+      "bigvul_182754"
+    ],
+    "lead": [
+      "bigvul_128918",
+      "bigvul_5410",
+      "bigvul_5386",
+      "bigvul_129199",
+      "bigvul_130080",
+      "bigvul_145433",
+      "bigvul_98904",
+      "bigvul_130084",
+      "bigvul_10058",
+      "bigvul_10001"
+    ],
+    "both": [
+      "bigvul_128918",
+      "bigvul_48252",
+      "bigvul_5410",
+      "bigvul_5386",
+      "bigvul_129199",
+      "bigvul_130080",
+      "bigvul_145433",
+      "bigvul_98904",
+      "bigvul_130084",
+      "bigvul_10058"
+    ],
+    "unchanged": [
+      "bigvul_11736",
+      "bigvul_35603",
+      "bigvul_36378",
+      "bigvul_104381",
+      "bigvul_153179",
+      "bigvul_116245",
+      "bigvul_89467",
+      "bigvul_130864",
+      "bigvul_129316",
+      "bigvul_43407"
+    ]
+  }
+}
+CPU checks passed. 4 fits. Lock d:\Code\UET\VulGuardVN\VulGuardVN-v2\outputs\r3_work\locks\bigvul.lock.json
+SHA256 cf9bc6d0cfc1ced18036af856b9f539cf74ebb831edfb5b05a6201c36d6e87c8
+Archive the exact lock externally before any new fits. No GPU work has started.

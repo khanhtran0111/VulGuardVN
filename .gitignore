@@ -92,12 +92,45 @@ func/game
 dataset/
 research/
 
-GRACE-improve/data/
-GRACE-improve/eval/
-GRACE-improve/index/
-GRACE-improve/model/
-GRACE-improve/work/
-GRACE-improve/tools/
-GRACE-improve/baseline/artifacts
-GRACE-improve/baseline/artifacts
-GRACE-improve/baseline2/artifacts
+# Raw datasets at repo root (devign, bigvul, reveal, primevul).
+# Anchored with a leading slash so code folders like VulGuardVN-v2/**/data/ (loaders) are NOT ignored.
+/data/
+
+# VulGuardVN-v1 (formerly GRACE-improve) generated outputs
+VulGuardVN-v1/data/
+VulGuardVN-v1/eval/
+VulGuardVN-v1/index/
+VulGuardVN-v1/model/
+VulGuardVN-v1/work/
+VulGuardVN-v1/tools/
+VulGuardVN-v1/vulguardvn-final/
+VulGuardVN-v1/**/_downloads/
+VulGuardVN-v1/**/joern-cli/
+VulGuardVN-v1/baseline/**/artifacts/
+
+# VulGuardVN-v2 generated outputs (features, cpg_cache, llm_cache.jsonl, predictions, figures)
+VulGuardVN-v2/**/artifacts/
+VulGuardVN-v2/tools/
+VulGuardVN-v2/models/
+VulGuardVN-v2/v2/artifacts_smoke/
+VulGuardVN-v2/v2/artifacts_*/
+VulGuardVN-v2/VulGuard_v2_implementation_plan.md
+
+# Internal research notes and reports (not published)
+VulGuardVN-v2/reports/
+VulGuardVN-v2/research_notes/
+
+# Experiment outputs: code, locks, logs, notebooks and per-ID results are published.
+# Re-include what the generic rules above would hide.
+!VulGuardVN-v2/outputs/**/*.log
+!VulGuardVN-v2/outputs/**/artifacts/
+# Kept local: dataset copies, feature caches, model weights, upstream source cache.
+VulGuardVN-v2/outputs/vgp/data/
+VulGuardVN-v2/outputs/vgp/shared/devign/cpg_cache/
+VulGuardVN-v2/outputs/vgp/shared/devign/base_records.parquet
+VulGuardVN-v2/outputs/r2_work/bigvul/source/
+VulGuardVN-v2/outputs/r2_work/devign/devign_variants/
+VulGuardVN-v2/outputs/r3_work/duoi52/cache/
+VulGuardVN-v2/outputs/**/records.parquet
+VulGuardVN-v2/outputs/**/*.npy
+VulGuardVN-v2/outputs/**/*.pt

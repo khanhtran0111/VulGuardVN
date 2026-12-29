@@ -1,0 +1,110 @@
+{
+  "composition": {
+    "n": 12896,
+    "no_lf": 1222,
+    "non_close": 523,
+    "positive": 6544,
+    "replaced": 2724,
+    "same": 10172,
+    "size": [
+      6841,
+      2302,
+      2018,
+      1309,
+      426
+    ],
+    "test_touches_train": 1589,
+    "train_touches_test": 2014
+  },
+  "cpu_environment": {
+    "actual": {
+      "huggingface_hub": "not installed",
+      "numpy": "2.5.5",
+      "python": "3.12.10",
+      "tokenizers": "not installed",
+      "torch": "not installed",
+      "transformers": "not installed"
+    },
+    "differences": [
+      "python",
+      "torch",
+      "transformers",
+      "numpy"
+    ],
+    "reference": {
+      "numpy": "2.1.3",
+      "python": "3.13.16",
+      "torch": "2.11.0+cu130",
+      "transformers": "5.20.2"
+    }
+  },
+  "created_utc": "2026-12-23T01:35:24.538924+00:00",
+  "files": {
+    "pairs.csv": "854c0cce03aec55da08701705a4c0fab48aef5b8f10c5cf7d58512a32784f73e",
+    "six_orig_ref.txt": "1e5fdcf6bf8b1eba6fd749b73e1b0b5f7742c896f263fc4f55efd58451480da9",
+    "six_orig_train.txt": "ff925d9aa8cdfbc066c8e3a53cb7325e8c04be38b9a07bc3f3f1656b5723e04f",
+    "test_groups.csv": "6213e03e363a9afbba0101dbb02d16ef1538fa0c2954b83fbe9ca269cb0178d1"
+  },
+  "policy": {
+    "arm": "six_orig",
+    "batch": 32,
+    "bootstrap": {
+      "draws": 2000,
+      "seed": 42,
+      "unit": "R3.1 clusters, paired seeds fixed"
+    },
+    "budget_estimate_T4_gpu_hours": 4.93,
+    "codebert_revision": "3b0952feddeffad0063f274080e3c23d75e7eb39",
+    "design": "supplementary sensitivity analysis after R4, no resampling of train",
+    "epochs": 5,
+    "eval_batch": 64,
+    "exposure_csv": "8d1382202e73ee0acc168a384269d7b19bac292a23ace243a2a895e214ced933",
+    "functions_sha256": "0a3b2d561dc6280e53795886ede727d0045c016d083905ba3e9ce384a7eab246",
+    "gpu": "2 x T4",
+    "grad_accum": 1,
+    "interpretation": "R4 remains primary. Descriptive 95% intervals, not multiplicity-adjusted. Report all seeds including null/negative outcomes. No causal attribution to size alone.",
+    "lr": 2e-05,
+    "precision": "fp32",
+    "primary": "mean paired accuracy six_orig minus clean, all 2732, selected epoch",
+    "prior": "R4 core7, R5 TF-IDF and both CPU checks known",
+    "r4": {
+      "../paired/membership.csv": "0d3195567cb093bd1302516e8a312a9e741205ab6fecbe1309213034c269a805",
+      "plan_r4.json": "9a1f6d71d6909c48ae01fd99a62e49574b6a7e5ea0fe6629f2cab435d714e79e",
+      "r4_correct.json": "75353c77e48db6300ee38fae1ee8eb3004254b242a73293d09f1de43982b0bc3",
+      "r4_lock.json": "8c059cb6a16ab7200905f2c0f1081a19180fa79ddb412f97e9ad692e6985c18c"
+    },
+    "ref_order_sha256": "1e5fdcf6bf8b1eba6fd749b73e1b0b5f7742c896f263fc4f55efd58451480da9",
+    "rehearsal": {
+      "epochs": 5,
+      "expected_steps": 10,
+      "groups": "first 64/next 64/next 64 IDs from ordered train, disjoint",
+      "ignored": true
+    },
+    "release": "R5.2",
+    "secondary": [
+      "six_orig minus matched",
+      "matched minus clean R4 reference",
+      "selected epoch and epoch 5",
+      "no_cue: neither missing LF nor final non-close (2526)",
+      "subgroup differences of paired accuracy contrasts, same groups on each side",
+      "fixed full 1777/955; matched 1554/1178; six_orig 1589/1143",
+      "all subgroup, no-cue and between-group contrasts are secondary",
+      "no selection of seeds or endpoints by sign, significance or effect magnitude"
+    ],
+    "seeds": [
+      123456,
+      43,
+      44
+    ],
+    "selection": "highest validation accuracy rounded to 4 decimals, first on ties, p > 0.5",
+    "updates_per_epoch": 403,
+    "warmup": 0.1
+  },
+  "programs": {
+    "design6.py": "bb38691d7dd49796c53e8c3dd6184086fd2b3257dad8809382cd792d9acba2d8",
+    "run6.py": "906a668a93bb4ca07acfc4c0bca9968c396d50ee502bab21bb5cc8667c05872c",
+    "stats6.py": "8750e911fd5dda2e38f709680c3a0b4c97419811ed69e75b67b9a19edefb7fa5",
+    "train6.py": "8aa78a15d89dedb56ad059188763e715e5eb844c007b74d5bc5beb09c0ca31e1"
+  },
+  "python": "3.12.10"
+}

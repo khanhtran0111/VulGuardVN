@@ -1,0 +1,315 @@
+{
+  "scope": "Post hoc; conditional on split, donor assignment and fitted seed 42. No GPU.",
+  "seed_bootstrap": 42,
+  "draws_D": 10000,
+  "draws_ranking": 2000,
+  "numpy": "2.3.5",
+  "zip_sha256": "eb6648bd229ef2cd7573997320ee6bb2ea11d9b7544bcbe97bcc2f3c26b787c7",
+  "devign": {
+    "checked_data_sha256": "88b99df3901d9d2a378031325dc3f4edef413d6b5f658528ec391698cd8443f3",
+    "n": 2732,
+    "positives": 1255,
+    "groups": 1899,
+    "posthoc_D": {
+      "donor": {
+        "n": 1185,
+        "positives": 488,
+        "groups": 907,
+        "D": {
+          "point": 0.09448132511701202,
+          "valid_draws": 10000,
+          "ci95": [
+            0.06728437096415542,
+            0.12214749622139033
+          ]
+        }
+      },
+      "no_donor": {
+        "n": 1547,
+        "positives": 767,
+        "groups": 992,
+        "D": {
+          "point": -0.005253568682512699,
+          "valid_draws": 10000,
+          "ci95": [
+            -0.026290602073790907,
+            0.013910794854482406
+          ]
+        }
+      },
+      "D_donor_minus_no_donor": {
+        "point": 0.09973489379952472,
+        "valid_draws": 10000,
+        "ci95": [
+          0.06604240163471202,
+          0.134918935181752
+        ]
+      }
+    },
+    "control_arm_all": {
+      "roc_auc": {
+        "raw": 0.6259387635645637,
+        "lf": 0.5959657645653,
+        "raw_minus_variant": {
+          "point": 0.029972998999263645,
+          "valid_draws": 2000,
+          "ci95": [
+            0.02142382225919128,
+            0.039302487367067665
+          ]
+        }
+      },
+      "average_precision": {
+        "raw": 0.6323034138007828,
+        "lf": 0.5881670468500498,
+        "raw_minus_variant": {
+          "point": 0.044136366950732975,
+          "valid_draws": 2000,
+          "ci95": [
+            0.03225979237341023,
+            0.05604373833957057
+          ]
+        }
+      },
+      "positive_functions_top_5pct": {
+        "raw": 136.0,
+        "lf": 118.0,
+        "raw_minus_variant": {
+          "point": 18.0,
+          "valid_draws": 2000,
+          "ci95": [
+            8.0,
+            35.0
+          ]
+        }
+      },
+      "recall_top_5pct": {
+        "raw": 0.10836653386454183,
+        "lf": 0.09402390438247012,
+        "raw_minus_variant": {
+          "point": 0.014342629482071712,
+          "valid_draws": 2000,
+          "ci95": [
+            0.006664880461665294,
+            0.026887866091930866
+          ]
+        }
+      },
+      "positive_functions_top_10pct": {
+        "raw": 225.0,
+        "lf": 193.0,
+        "raw_minus_variant": {
+          "point": 32.0,
+          "valid_draws": 2000,
+          "ci95": [
+            19.0,
+            42.0
+          ]
+        }
+      },
+      "recall_top_10pct": {
+        "raw": 0.17928286852589642,
+        "lf": 0.15378486055776894,
+        "raw_minus_variant": {
+          "point": 0.025498007968127484,
+          "valid_draws": 2000,
+          "ci95": [
+            0.014913073379822134,
+            0.03328116693540582
+          ]
+        }
+      }
+    },
+    "posthoc_by_project": {
+      "FFmpeg": {
+        "donor": {
+          "n": 353,
+          "positives": 153,
+          "groups": 274,
+          "D": {
+            "point": 0.09243464052287587,
+            "valid_draws": 10000,
+            "ci95": [
+              0.046758830984305666,
+              0.13835780905865666
+            ]
+          }
+        },
+        "no_donor": {
+          "n": 623,
+          "positives": 359,
+          "groups": 486,
+          "D": {
+            "point": -0.0008335443572211609,
+            "valid_draws": 10000,
+            "ci95": [
+              -0.03381451289947979,
+              0.030734103351877946
+            ]
+          }
+        },
+        "D_donor_minus_no_donor": {
+          "point": 0.09326818488009703,
+          "valid_draws": 10000,
+          "ci95": [
+            0.03828179518933414,
+            0.14753466431426135
+          ]
+        }
+      },
+      "qemu": {
+        "donor": {
+          "n": 832,
+          "positives": 335,
+          "groups": 633,
+          "D": {
+            "point": 0.09828523379080462,
+            "valid_draws": 10000,
+            "ci95": [
+              0.06250553038361129,
+              0.13556547754220127
+            ]
+          }
+        },
+        "no_donor": {
+          "n": 924,
+          "positives": 408,
+          "groups": 506,
+          "D": {
+            "point": -0.014501633986928164,
+            "valid_draws": 10000,
+            "ci95": [
+              -0.045033582505112066,
+              0.01316088503782607
+            ]
+          }
+        },
+        "D_donor_minus_no_donor": {
+          "point": 0.11278686777773278,
+          "valid_draws": 10000,
+          "ci95": [
+            0.06627430710515711,
+            0.16246303843331167
+          ]
+        }
+      }
+    },
+    "original_top5_unchanged_token_count": 35
+  },
+  "bigvul": {
+    "checked_data_sha256": "75f49855171542dd57aca4bbd340388cf9644a2e25898b924b7b5b7ec30e20b6",
+    "n": 20271,
+    "positives": 864,
+    "groups": 330,
+    "posthoc_D": {
+      "donor": {
+        "n": 12127,
+        "positives": 570,
+        "groups": 246,
+        "D": {
+          "point": 0.026505998491079374,
+          "valid_draws": 10000,
+          "ci95": [
+            -0.013644712233024459,
+            0.0658655202253258
+          ]
+        }
+      },
+      "no_donor": {
+        "n": 8144,
+        "positives": 294,
+        "groups": 84,
+        "D": {
+          "point": 0.018745829542007875,
+          "valid_draws": 10000,
+          "ci95": [
+            -0.020094537522727874,
+            0.043106843606660276
+          ]
+        }
+      },
+      "D_donor_minus_no_donor": {
+        "point": 0.0077601689490715,
+        "valid_draws": 10000,
+        "ci95": [
+          -0.03910019591084781,
+          0.06313621292377417
+        ]
+      }
+    },
+    "control_arm_all": {
+      "roc_auc": {
+        "raw": 0.9526150894866113,
+        "cx": 0.700952960128934,
+        "raw_minus_variant": {
+          "point": 0.2516621293576773,
+          "valid_draws": 2000,
+          "ci95": [
+            0.20838844634847065,
+            0.29143073867740277
+          ]
+        }
+      },
+      "average_precision": {
+        "raw": 0.8338742164575705,
+        "cx": 0.11908243284016568,
+        "raw_minus_variant": {
+          "point": 0.7147917836174049,
+          "valid_draws": 2000,
+          "ci95": [
+            0.6462564295683922,
+            0.762836453816951
+          ]
+        }
+      },
+      "positive_functions_top_5pct": {
+        "raw": 682.0,
+        "cx": 143.0,
+        "raw_minus_variant": {
+          "point": 539.0,
+          "valid_draws": 2000,
+          "ci95": [
+            415.975,
+            677.0
+          ]
+        }
+      },
+      "recall_top_5pct": {
+        "raw": 0.7893518518518519,
+        "cx": 0.16550925925925927,
+        "raw_minus_variant": {
+          "point": 0.6238425925925926,
+          "valid_draws": 2000,
+          "ci95": [
+            0.5494044302859683,
+            0.6810594084329767
+          ]
+        }
+      },
+      "positive_functions_top_10pct": {
+        "raw": 750.0,
+        "cx": 252.0,
+        "raw_minus_variant": {
+          "point": 498.0,
+          "valid_draws": 2000,
+          "ci95": [
+            377.0,
+            634.0249999999999
+          ]
+        }
+      },
+      "recall_top_10pct": {
+        "raw": 0.8680555555555556,
+        "cx": 0.2916666666666667,
+        "raw_minus_variant": {
+          "point": 0.5763888888888888,
+          "valid_draws": 2000,
+          "ci95": [
+            0.5030080798534885,
+            0.6323534024651265
+          ]
+        }
+      }
+    }
+  }
+}

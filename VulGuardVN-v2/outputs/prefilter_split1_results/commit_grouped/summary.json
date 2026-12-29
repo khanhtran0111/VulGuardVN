@@ -1,0 +1,25 @@
+{
+  "train_splits": [
+    "train_dev",
+    "train_fit"
+  ],
+  "n_train": 15711,
+  "test_split": "test",
+  "n_test": 2714,
+  "n_test_covered": 0,
+  "fraction_test_covered": 0.0,
+  "n_test_groups": 1077,
+  "n_groups_any_covered": 0,
+  "fraction_test_groups_any_covered": 0.0,
+  "n_groups_all_covered": 0,
+  "n_test_groups_also_in_train": 0,
+  "n_conflicting_matches": 0,
+  "n_test_unknown_commit": 0,
+  "n_test_unseen_valid_commit": 2714,
+  "n_ignored_other_roles": 8677,
+  "match_key": "global_full_hash",
+  "fallback_rule": "negative",
+  "fallback_prediction": 0,
+  "rule": "Predict positive if any matching training function has positive label. No test labels used in predictions.",
+  "input_sha256": "672d50982d679062f1d410be2627b280fc5aac149cc9062e9b7c15b24bf07398"
+}

@@ -1,0 +1,14 @@
+(has whitespace-only line, has code line w/ trailing ws, label): n
+(False, False, 0) 19021
+(False, False, 1) 371
+(False, True, 0) 138
+(False, True, 1) 5
+(True, False, 0) 176
+(True, False, 1) 471
+(True, True, 0) 72
+(True, True, 1) 17
+AUC #whitespace-only lines 0.777
+AUC #code lines with trailing ws 0.507
+AUC frac indented non-blank body lines 0.825
+label 0 share with body indentation==0: 0.019 median 0.833
+label 1 share with body indentation==0: 0.0 median 0.969

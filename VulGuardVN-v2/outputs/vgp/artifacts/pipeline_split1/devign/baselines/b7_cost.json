@@ -1,0 +1,6 @@
+{
+  "gpu_seconds_per_function_all_folds": 0.03411209061998837,
+  "folds_timed": 5,
+  "gpu": "Tesla T4",
+  "note": "Total inference time of the K fold models on one GPU per function (batch 64, fp16)"
+}

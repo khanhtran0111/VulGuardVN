@@ -1,0 +1,129 @@
+{
+  "stages": {
+    "split": {
+      "session": "20261208T033307Z",
+      "at": "2026-12-08T03:36:41",
+      "manifest_sha256": "db30894b821c3a5641cb2b7a993a2ac35f291d5b39958a946835526a8edb9b53",
+      "functions": 27102,
+      "seconds": 2.1,
+      "version": 1
+    },
+    "features": {
+      "session": "20261208T033307Z",
+      "at": "2026-12-08T03:37:27",
+      "rows": 27102,
+      "seconds": 45.9,
+      "version": 1
+    },
+    "finetune": {
+      "session": "20261208T033307Z",
+      "at": "2026-12-08T04:05:13",
+      "b7_gpu_seconds_per_function": 0.03411209061998837,
+      "seconds": 1665.9,
+      "version": 1
+    },
+    "prefilter": {
+      "session": "20261208T033307Z",
+      "at": "2026-12-08T04:07:08",
+      "models_trained_this_session": 5,
+      "seconds": 114.9,
+      "version": 1
+    },
+    "scores": {
+      "session": "20261208T033307Z",
+      "at": "2026-12-08T04:07:09",
+      "1": 0.6216,
+      "seconds": 1.0,
+      "version": 1
+    },
+    "skip": {
+      "session": "20261208T033307Z",
+      "at": "2026-12-08T04:07:10",
+      "cal_unit": "group-min",
+      "main_dev_coverage": [
+        0.0068
+      ],
+      "seconds": 0.8,
+      "version": 1
+    },
+    "cpg_dev": {
+      "session": "20261208T033307Z",
+      "at": "2026-12-08T04:16:03",
+      "targets": 6507,
+      "from_cache": 0,
+      "with_facts": 6507,
+      "ok": 6195,
+      "parse_rate": 0.9520516366989396,
+      "backend": "joern",
+      "cpu_seconds_per_function": 0.162850993889093,
+      "seconds": 533.3,
+      "version": 1
+    },
+    "llm_dev": {
+      "session": "20261208T211557Z",
+      "at": "2026-12-09T03:03:50",
+      "functions": 6507,
+      "calls": 12435,
+      "valid_json_rate": 0.999437072778448,
+      "gpu_hours": 31.867503532897103,
+      "seconds": 20855.6,
+      "version": 1
+    },
+    "decisions_dev": {
+      "session": "20261208T211557Z",
+      "at": "2026-12-09T03:03:54",
+      "rows": 7086,
+      "seconds": 4.1,
+      "version": 1
+    },
+    "router": {
+      "session": "20261208T211557Z",
+      "at": "2026-12-09T03:03:55",
+      "routed_on_guard": 52,
+      "observed_gain_per_group": -0.005667108879635482,
+      "lcb": -0.0664633113235033,
+      "point_open": false,
+      "lcb_open": false,
+      "seconds": 0.8,
+      "version": 2
+    },
+    "lock": {
+      "session": "20261208T211557Z",
+      "at": "2026-12-09T03:03:55",
+      "lock_sha256": "6062c65c44fc8760f43833383ae3cd0aec7c72c8392ba3898fc4be66ccad85f3",
+      "files": 28,
+      "seconds": 0.0,
+      "version": 1
+    },
+    "test_plan": {
+      "session": "20261208T211557Z",
+      "at": "2026-12-09T03:03:55",
+      "test_functions": 2714,
+      "skipped": 11,
+      "routed_pipeline": 0,
+      "routed_point_guard": 0,
+      "routed_no_guard": 93,
+      "tier2_calls_needed": 93,
+      "seconds": 0.7,
+      "version": 1
+    },
+    "test_llm": {
+      "session": "20261208T211557Z",
+      "at": "2026-12-09T03:14:39",
+      "tier2_functions": 93,
+      "calls": 178,
+      "gpu_hours": 0.27478610542085435,
+      "seconds": 643.1,
+      "version": 1
+    },
+    "test_eval": {
+      "session": "20261208T211557Z",
+      "at": "2026-12-09T03:14:43",
+      "pipeline_f1": 0.65,
+      "pipeline_routed": 0,
+      "pipeline_net_gain_per_function": 0.0,
+      "seconds": 4.4,
+      "version": 1
+    }
+  }
+}

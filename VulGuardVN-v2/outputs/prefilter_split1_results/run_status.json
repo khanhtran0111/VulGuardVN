@@ -1,0 +1,32 @@
+{
+  "pipeline_source": "d:\\Code\\UET\\VulGuardVN\\VulGuardVN-v2\\outputs\\vgp",
+  "research_source": null,
+  "split": "Devign grouped split 1, Main rep 1",
+  "models_in_ranking": [
+    "pf",
+    "b7",
+    "tfidf"
+  ],
+  "absent_models": [],
+  "n": 2714,
+  "positive": 1288,
+  "groups": 1077,
+  "matches_student_report_counts": true,
+  "completed_diagnostics": [
+    "llm_dev",
+    "skip_test",
+    "commit_original",
+    "commit_grouped"
+  ],
+  "missing_diagnostics": [],
+  "native_policy_table_included": true,
+  "inventory_included": false,
+  "native_tier2_test_log": {
+    "functions": 93,
+    "calls": 178,
+    "gpu_hours": 0.27478610542085435
+  },
+  "original_commit_matches_public_reference": true,
+  "repetitions": 1000,
+  "cpu_baseline_step_requested": true
+}

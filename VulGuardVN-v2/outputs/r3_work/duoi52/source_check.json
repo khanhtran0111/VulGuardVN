@@ -1,0 +1,1191 @@
+[
+ {
+  "id": 24292,
+  "group": "52:LF0_over0",
+  "project": "qemu",
+  "commit": "a77fd4bb2988c05953fdc9f1524085870ec1c939",
+  "label": 1,
+  "tail_flag": true,
+  "missing_lf": false,
+  "close_only_lines": 0,
+  "files_changed": 2,
+  "status": "found",
+  "path": "block/io.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": true,
+   "missing": {
+    "}": 2
+   },
+   "extra": {},
+   "n_dataset": 9,
+   "n_source": 11
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "if (qemu_in_coroutine()) {": 1,
+    "bdrv_co_drain(bs);": 1,
+    "return;": 1,
+    "}": 3
+   },
+   "extra": {},
+   "n_dataset": 9,
+   "n_source": 15
+  },
+  "source_close_only_lines_pre": 2,
+  "patch_adds_close_line": 3,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": [
+   "}"
+  ]
+ },
+ {
+  "id": 12780,
+  "group": "52:LF0_over0",
+  "project": "qemu",
+  "commit": "1606e4cf8a976513ecac70ad6642a7ec45744cf5",
+  "label": 1,
+  "tail_flag": true,
+  "missing_lf": false,
+  "close_only_lines": 0,
+  "files_changed": 1,
+  "status": "found",
+  "path": "block/block-backend.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": true,
+   "missing": {
+    "}": 2
+   },
+   "extra": {},
+   "n_dataset": 13,
+   "n_source": 15
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "if (blk->public.throttle_state) {": 1,
+    "blk_io_limits_disable(blk);": 1,
+    "}": 3
+   },
+   "extra": {},
+   "n_dataset": 13,
+   "n_source": 18
+  },
+  "source_close_only_lines_pre": 2,
+  "patch_adds_close_line": 1,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": [
+   "}"
+  ]
+ },
+ {
+  "id": 10520,
+  "group": "52:LF0_over0",
+  "project": "FFmpeg",
+  "commit": "d1f3e475f9807b445ba37ff2fd23f71c4645de79",
+  "label": 1,
+  "tail_flag": true,
+  "missing_lf": false,
+  "close_only_lines": 0,
+  "files_changed": 1,
+  "status": "found",
+  "path": "libavformat/tests/fifo_muxer.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": true,
+   "missing": {
+    "}": 1
+   },
+   "extra": {},
+   "n_dataset": 9,
+   "n_source": 10
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "if (!data) {": 1,
+    "return AVERROR(ENOMEM);": 1,
+    "}": 2
+   },
+   "extra": {},
+   "n_dataset": 9,
+   "n_source": 13
+  },
+  "source_close_only_lines_pre": 1,
+  "patch_adds_close_line": 1,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": [
+   "}"
+  ]
+ },
+ {
+  "id": 4070,
+  "group": "52:LF0_over1",
+  "project": "FFmpeg",
+  "commit": "969267482de97b08503d27d2fe090ec820273e40",
+  "label": 1,
+  "tail_flag": true,
+  "missing_lf": false,
+  "close_only_lines": 0,
+  "files_changed": 1,
+  "status": "found",
+  "path": "ffmpeg.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": true,
+   "missing": {
+    "}": 8
+   },
+   "extra": {},
+   "n_dataset": 48,
+   "n_source": 56
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "}": 9,
+    "if(a == 0 && new_pkt.data != pkt->data && new_pkt.destruct) {": 1,
+    "uint8_t *t = av_malloc(new_pkt.size + FF_INPUT_BUFFER_PADDING_SIZE); //the new should be a subset of the old so cannot overflow": 1,
+    "if(t) {": 1,
+    "memcpy(t, new_pkt.data, new_pkt.size);": 1,
+    "memset(t + new_pkt.size, 0, FF_INPUT_BUFFER_PADDING_SIZE);": 1,
+    "new_pkt.data = t;": 1,
+    "a = 1;": 1,
+    "} else": 1,
+    "a = AVERROR(ENOMEM);": 1
+   },
+   "extra": {},
+   "n_dataset": 48,
+   "n_source": 66
+  },
+  "source_close_only_lines_pre": 8,
+  "patch_adds_close_line": 1,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": [
+   "}"
+  ]
+ },
+ {
+  "id": 2358,
+  "group": "52:LF0_over1",
+  "project": "FFmpeg",
+  "commit": "0ecca7a49f8e254c12a3a1de048d738bfbb614c6",
+  "label": 1,
+  "tail_flag": true,
+  "missing_lf": false,
+  "close_only_lines": 0,
+  "files_changed": 36,
+  "status": "found",
+  "path": "libavcodec/vqavideo.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "return -1;": 2,
+    "}": 4
+   },
+   "extra": {},
+   "n_dataset": 46,
+   "n_source": 52
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "return -1;": 3,
+    "}": 5,
+    "if(avcodec_check_dimensions(avctx, s->width, s->height)){": 1,
+    "s->width= s->height= 0;": 1
+   },
+   "extra": {},
+   "n_dataset": 46,
+   "n_source": 56
+  },
+  "source_close_only_lines_pre": 4,
+  "patch_adds_close_line": 1,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": [
+   "return -1;",
+   "}"
+  ]
+ },
+ {
+  "id": 971,
+  "group": "52:LF0_over1",
+  "project": "qemu",
+  "commit": "d3c8c67469ee70fcae116d5abc277a7ebc8a19fd",
+  "label": 1,
+  "tail_flag": true,
+  "missing_lf": false,
+  "close_only_lines": 0,
+  "files_changed": 11,
+  "status": "found",
+  "path": "block/commit.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": true,
+   "missing": {
+    "}": 20
+   },
+   "extra": {},
+   "n_dataset": 114,
+   "n_source": 134
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "}": 21,
+    "if (!filter_node_name) {": 1,
+    "commit_top_bs->implicit = true;": 1
+   },
+   "extra": {},
+   "n_dataset": 114,
+   "n_source": 137
+  },
+  "source_close_only_lines_pre": 20,
+  "patch_adds_close_line": 1,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": [
+   "}"
+  ]
+ },
+ {
+  "id": 24732,
+  "group": "52:LF1_over0",
+  "project": "FFmpeg",
+  "commit": "93c39db5f1544d1220488cfeb93bfe812a52f374",
+  "label": 1,
+  "tail_flag": true,
+  "missing_lf": true,
+  "close_only_lines": 0,
+  "files_changed": 1,
+  "status": "found",
+  "path": "libavformat/aiffdec.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": true,
+   "missing": {
+    "}": 2
+   },
+   "extra": {},
+   "n_dataset": 31,
+   "n_source": 33
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "if (!st->codecpar->block_align) {": 1,
+    "av_log(s, AV_LOG_ERROR, \"block_align not set\\n\");": 1,
+    "return AVERROR_INVALIDDATA;": 1,
+    "}": 3
+   },
+   "extra": {},
+   "n_dataset": 31,
+   "n_source": 37
+  },
+  "source_close_only_lines_pre": 2,
+  "patch_adds_close_line": 1,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": [
+   "}"
+  ]
+ },
+ {
+  "id": 9172,
+  "group": "52:LF1_over0",
+  "project": "qemu",
+  "commit": "0f888bfaddfc5f55b0d82cde2e1164658a672375",
+  "label": 1,
+  "tail_flag": true,
+  "missing_lf": true,
+  "close_only_lines": 0,
+  "files_changed": 1,
+  "status": "found",
+  "path": "hw/char/spapr_vty.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": true,
+   "missing": {
+    "}": 2
+   },
+   "extra": {},
+   "n_dataset": 12,
+   "n_source": 14
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "}": 3,
+    "if (!object_dynamic_cast(OBJECT(sdev), TYPE_VIO_SPAPR_VTY_DEVICE)) {": 1,
+    "return NULL;": 1
+   },
+   "extra": {},
+   "n_dataset": 12,
+   "n_source": 17
+  },
+  "source_close_only_lines_pre": 2,
+  "patch_adds_close_line": 1,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": [
+   "}"
+  ]
+ },
+ {
+  "id": 4995,
+  "group": "52:LF1_over0",
+  "project": "FFmpeg",
+  "commit": "8eb76217d0137b7adad438f6c923310fbc1fc4c1",
+  "label": 1,
+  "tail_flag": true,
+  "missing_lf": true,
+  "close_only_lines": 0,
+  "files_changed": 1,
+  "status": "found",
+  "path": "libavcodec/interplayvideo.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": true,
+   "missing": {
+    "}": 3
+   },
+   "extra": {},
+   "n_dataset": 14,
+   "n_source": 17
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "if (bytestream2_get_bytes_left(&s->stream_ptr) < 4) {": 1,
+    "av_log(s->avctx, AV_LOG_ERROR, \"too little data for opcode 0xD\\n\");": 1,
+    "return AVERROR_INVALIDDATA;": 1,
+    "}": 4
+   },
+   "extra": {},
+   "n_dataset": 14,
+   "n_source": 21
+  },
+  "source_close_only_lines_pre": 3,
+  "patch_adds_close_line": 3,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": [
+   "}"
+  ]
+ },
+ {
+  "id": 7670,
+  "group": "52:LF1_over1",
+  "project": "FFmpeg",
+  "commit": "221402c1c88b9d12130c6f5834029b535ee0e0c5",
+  "label": 1,
+  "tail_flag": true,
+  "missing_lf": true,
+  "close_only_lines": 0,
+  "files_changed": 1,
+  "status": "found",
+  "path": "libavcodec/pcx.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "return AVERROR_INVALIDDATA;": 4,
+    "}": 18
+   },
+   "extra": {},
+   "n_dataset": 118,
+   "n_source": 140
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "if (buf_size < PCX_HEADER_SIZE) {": 1,
+    "av_log(avctx, AV_LOG_ERROR, \"Packet too small\\n\");": 1,
+    "return AVERROR_INVALIDDATA;": 5,
+    "}": 19
+   },
+   "extra": {},
+   "n_dataset": 118,
+   "n_source": 144
+  },
+  "source_close_only_lines_pre": 18,
+  "patch_adds_close_line": 1,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": [
+   "return AVERROR_INVALIDDATA;",
+   "}"
+  ]
+ },
+ {
+  "id": 11712,
+  "group": "52:LF1_over1",
+  "project": "FFmpeg",
+  "commit": "e048a9cab10f1d41dca7b1ad9c8ecaceb3424d86",
+  "label": 1,
+  "tail_flag": true,
+  "missing_lf": true,
+  "close_only_lines": 0,
+  "files_changed": 2,
+  "status": "found",
+  "path": "libavcodec/pcm.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": true,
+   "missing": {
+    "}": 17
+   },
+   "extra": {},
+   "n_dataset": 185,
+   "n_source": 202
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "}": 18,
+    "if (sample_size == 0) {": 1,
+    "av_log(avctx, AV_LOG_ERROR, \"Invalid sample_size\\n\");": 1,
+    "return AVERROR(EINVAL);": 1
+   },
+   "extra": {},
+   "n_dataset": 185,
+   "n_source": 206
+  },
+  "source_close_only_lines_pre": 17,
+  "patch_adds_close_line": 1,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": [
+   "}"
+  ]
+ },
+ {
+  "id": 26388,
+  "group": "52:LF1_over1",
+  "project": "qemu",
+  "commit": "ba2ab2f2ca4150a7e314fbb19fa158bd8ddc36eb",
+  "label": 1,
+  "tail_flag": true,
+  "missing_lf": true,
+  "close_only_lines": 0,
+  "files_changed": 1,
+  "status": "found",
+  "path": "block/qcow2.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "}": 15,
+    "error_propagate(errp, local_err);": 3,
+    "goto out;": 7,
+    "bdrv_close(bs);": 1,
+    "ret = bdrv_open(bs, filename, NULL,": 1
+   },
+   "extra": {},
+   "n_dataset": 104,
+   "n_source": 131
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "}": 16,
+    "error_propagate(errp, local_err);": 4,
+    "goto out;": 8,
+    "bdrv_close(bs);": 2,
+    "ret = bdrv_open(bs, filename, NULL,": 2,
+    "/* Reopen the image without BDRV_O_NO_FLUSH to flush it before returning */": 1,
+    "BDRV_O_RDWR | BDRV_O_CACHE_WB, drv, &local_err);": 1,
+    "if (error_is_set(&local_err)) {": 1
+   },
+   "extra": {},
+   "n_dataset": 104,
+   "n_source": 139
+  },
+  "source_close_only_lines_pre": 15,
+  "patch_adds_close_line": 1,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": [
+   "bdrv_close(bs);",
+   "error_propagate(errp, local_err);",
+   "goto out;",
+   "ret = bdrv_open(bs, filename, NULL,",
+   "}"
+  ]
+ },
+ {
+  "id": 20600,
+  "group": "ctrl:tail_flag",
+  "project": "FFmpeg",
+  "commit": "6fd00e9dd94ac3aecf4fa14ca6fa23c395215ac9",
+  "label": 1,
+  "tail_flag": true,
+  "missing_lf": false,
+  "close_only_lines": 0,
+  "files_changed": 1,
+  "status": "found",
+  "path": "libavcodec/aacdec.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "av_log(avctx, AV_LOG_ERROR, overread_err);": 1,
+    "return -1;": 1,
+    "}": 2
+   },
+   "extra": {},
+   "n_dataset": 34,
+   "n_source": 38
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "if (get_bits_left(gb) < 4 * (num_front + num_side + num_back + num_lfe + num_assoc_data + num_cc)) {": 1,
+    "av_log(avctx, AV_LOG_ERROR, overread_err);": 2,
+    "return -1;": 2,
+    "}": 3
+   },
+   "extra": {},
+   "n_dataset": 34,
+   "n_source": 42
+  },
+  "source_close_only_lines_pre": 2,
+  "patch_adds_close_line": 1,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": [
+   "av_log(avctx, AV_LOG_ERROR, overread_err);",
+   "return -1;",
+   "}"
+  ]
+ },
+ {
+  "id": 6674,
+  "group": "ctrl:tail_flag",
+  "project": "qemu",
+  "commit": "2e63eb2becc228232f12a1ea30a91b2aa8c5cecd",
+  "label": 1,
+  "tail_flag": true,
+  "missing_lf": true,
+  "close_only_lines": 0,
+  "files_changed": 1,
+  "status": "found",
+  "path": "hw/xen/xen_pt.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "}": 1
+   },
+   "extra": {
+    "};": 1
+   },
+   "n_dataset": 12,
+   "n_source": 12
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "k->is_express = 1; /* We might be */": 1,
+    "}": 1
+   },
+   "extra": {
+    "};": 1
+   },
+   "n_dataset": 12,
+   "n_source": 13
+  },
+  "source_close_only_lines_pre": 1,
+  "patch_adds_close_line": 0,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": false,
+  "missing_vs_pre_kinds": [
+   "}"
+  ]
+ },
+ {
+  "id": 15388,
+  "group": "ctrl:tail_flag",
+  "project": "qemu",
+  "commit": "3c94193e0bbdd855bcbedabd27e3cbe1e6bc6242",
+  "label": 1,
+  "tail_flag": true,
+  "missing_lf": true,
+  "close_only_lines": 0,
+  "files_changed": 1,
+  "status": "found",
+  "path": "tcg/optimize.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "}": 41,
+    "switch (op) {": 6,
+    "CASE_OP_32_64(xor):": 3,
+    "break;": 23,
+    "default:": 6,
+    "gen_opc_buf[op_index] = op_to_movi(op);": 6,
+    "tcg_opt_gen_movi(gen_args, args[0], 0);": 2,
+    "args += 3;": 5,
+    "gen_args += 2;": 11,
+    "continue;": 4,
+    "CASE_OP_32_64(sub):": 2,
+    "if (temps_are_copies(args[1], args[2])) {": 1
+   },
+   "extra": {},
+   "n_dataset": 256,
+   "n_source": 366
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "}": 43,
+    "switch (op) {": 7,
+    "CASE_OP_32_64(xor):": 4,
+    "break;": 25,
+    "default:": 7,
+    "gen_opc_buf[op_index] = op_to_movi(op);": 7,
+    "tcg_opt_gen_movi(gen_args, args[0], 0);": 3,
+    "args += 3;": 6,
+    "gen_args += 2;": 12,
+    "continue;": 5,
+    "CASE_OP_32_64(sub):": 3,
+    "if (temps_are_copies(args[1], args[2])) {": 2,
+    "/* Simplify expression for \"op r, a, a => movi r, 0\" cases */": 1
+   },
+   "extra": {},
+   "n_dataset": 256,
+   "n_source": 381
+  },
+  "source_close_only_lines_pre": 41,
+  "patch_adds_close_line": 2,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": [
+   "CASE_OP_32_64(sub):",
+   "CASE_OP_32_64(xor):",
+   "args += 3;",
+   "break;",
+   "continue;",
+   "default:",
+   "gen_args += 2;",
+   "gen_opc_buf[op_index] = op_to_movi(op);",
+   "if (temps_are_copies(args[1], args[2])) {",
+   "switch (op) {",
+   "tcg_opt_gen_movi(gen_args, args[0], 0);",
+   "}"
+  ]
+ },
+ {
+  "id": 25828,
+  "group": "ctrl:missing_lf_only",
+  "project": "FFmpeg",
+  "commit": "77d98898211eeb0241e8411428b0b364a6231744",
+  "label": 1,
+  "tail_flag": false,
+  "missing_lf": true,
+  "close_only_lines": 6,
+  "files_changed": 1,
+  "status": "found",
+  "path": "libavcodec/pixlet.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "return AVERROR_INVALIDDATA;": 4
+   },
+   "extra": {},
+   "n_dataset": 65,
+   "n_source": 69
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "return AVERROR_INVALIDDATA;": 5,
+    "if (    width > INT_MAX - (1U << (NB_LEVELS + 1))": 1,
+    "|| height > INT_MAX - (1U << (NB_LEVELS + 1)))": 1
+   },
+   "extra": {},
+   "n_dataset": 65,
+   "n_source": 72
+  },
+  "source_close_only_lines_pre": 6,
+  "patch_adds_close_line": 0,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": [
+   "return AVERROR_INVALIDDATA;"
+  ]
+ },
+ {
+  "id": 16293,
+  "group": "ctrl:missing_lf_only",
+  "project": "qemu",
+  "commit": "7c4228b4771acddcb8815079bc116007cec8a1ff",
+  "label": 1,
+  "tail_flag": false,
+  "missing_lf": true,
+  "close_only_lines": 3,
+  "files_changed": 1,
+  "status": "found",
+  "path": "hw/misc/vfio.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": true,
+   "equal_after_dropping_close_lines": false,
+   "missing": {},
+   "extra": {},
+   "n_dataset": 15,
+   "n_source": 15
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "memory_region_destroy(&bar->mmap_mem);": 1,
+    "memory_region_destroy(&vdev->msix->mmap_mem);": 1
+   },
+   "extra": {},
+   "n_dataset": 15,
+   "n_source": 17
+  },
+  "source_close_only_lines_pre": 3,
+  "patch_adds_close_line": 0,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": []
+ },
+ {
+  "id": 3956,
+  "group": "ctrl:missing_lf_only",
+  "project": "FFmpeg",
+  "commit": "e8c4df40e399fc87c6167c5557c11e0d904ca720",
+  "label": 1,
+  "tail_flag": false,
+  "missing_lf": true,
+  "close_only_lines": 7,
+  "files_changed": 1,
+  "status": "found",
+  "path": "libavformat/movenc.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": true,
+   "equal_after_dropping_close_lines": false,
+   "missing": {},
+   "extra": {},
+   "n_dataset": 75,
+   "n_source": 75
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "if (!trk->vosData)": 1,
+    "return AVERROR(ENOMEM);": 1
+   },
+   "extra": {},
+   "n_dataset": 75,
+   "n_source": 77
+  },
+  "source_close_only_lines_pre": 7,
+  "patch_adds_close_line": 0,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": []
+ },
+ {
+  "id": 25669,
+  "group": "ctrl:other_pos",
+  "project": "qemu",
+  "commit": "f53f4da9c68941fe70a3ca9e3fc792c8acf69c0c",
+  "label": 1,
+  "tail_flag": false,
+  "missing_lf": false,
+  "close_only_lines": 1,
+  "files_changed": 1,
+  "status": "found",
+  "path": "block.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": true,
+   "equal_after_dropping_close_lines": false,
+   "missing": {},
+   "extra": {},
+   "n_dataset": 19,
+   "n_source": 19
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "if (is_windows_drive(path) || is_windows_drive_prefix(path)) {": 1,
+    "}": 1,
+    "return (*path == '/' || *path == '\\\\');": 1,
+    "return (*path == '/');": 1
+   },
+   "extra": {
+    "const char *p;": 1,
+    "#ifdef _WIN32": 1,
+    "if (*path == '/' || *path == '\\\\')": 1,
+    "#endif": 1,
+    "p = strchr(path, ':');": 1,
+    "if (p)": 1,
+    "p++;": 1,
+    "else": 1,
+    "p = path;": 1,
+    "return (*p == '/' || *p == '\\\\');": 1,
+    "return (*p == '/');": 1
+   },
+   "n_dataset": 19,
+   "n_source": 12
+  },
+  "source_close_only_lines_pre": 1,
+  "patch_adds_close_line": 1,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": []
+ },
+ {
+  "id": 14031,
+  "group": "ctrl:other_pos",
+  "project": "qemu",
+  "commit": "d861b05ea30e6ac177de9b679da96194ebe21afc",
+  "label": 1,
+  "tail_flag": false,
+  "missing_lf": false,
+  "close_only_lines": 2,
+  "files_changed": 5,
+  "status": "found",
+  "path": "vl.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": true,
+   "equal_after_dropping_close_lines": false,
+   "missing": {},
+   "extra": {},
+   "n_dataset": 11,
+   "n_source": 11
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "slirp_receive, NULL, NULL);": 1
+   },
+   "extra": {
+    "slirp_receive, NULL);": 1
+   },
+   "n_dataset": 11,
+   "n_source": 11
+  },
+  "source_close_only_lines_pre": 2,
+  "patch_adds_close_line": 3,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": []
+ },
+ {
+  "id": 19782,
+  "group": "ctrl:other_pos",
+  "project": "FFmpeg",
+  "commit": "6e42e6c4b410dbef8b593c2d796a5dad95f89ee4",
+  "label": 1,
+  "tail_flag": false,
+  "missing_lf": false,
+  "close_only_lines": 6,
+  "files_changed": 5,
+  "status": "found",
+  "path": "libswscale/rgb2rgb_template.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": true,
+   "equal_after_dropping_close_lines": false,
+   "missing": {},
+   "extra": {},
+   "n_dataset": 91,
+   "n_source": 91
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "for (x=0; x<srcWidth-1; x++){": 2,
+    "for (y=1; y<srcHeight; y++){": 1,
+    "\"mov           %4, %%\"REG_a\"            \\n\\t\"": 1,
+    "\"1:                                     \\n\\t\"": 1,
+    "\"movq         (%0, %%\"REG_a\"), %%mm0    \\n\\t\"": 1,
+    "\"movq         (%1, %%\"REG_a\"), %%mm1    \\n\\t\"": 1,
+    "\"movq        1(%0, %%\"REG_a\"), %%mm2    \\n\\t\"": 1,
+    "\"movq        1(%1, %%\"REG_a\"), %%mm3    \\n\\t\"": 1,
+    "\"movq       -1(%0, %%\"REG_a\"), %%mm4    \\n\\t\"": 1,
+    "\"movq       -1(%1, %%\"REG_a\"), %%mm5    \\n\\t\"": 1,
+    "PAVGB\"                  %%mm0, %%mm5    \\n\\t\"": 2,
+    "PAVGB\"                  %%mm0, %%mm3    \\n\\t\"": 2,
+    "PAVGB\"                  %%mm1, %%mm4    \\n\\t\"": 2,
+    "PAVGB\"                  %%mm1, %%mm2    \\n\\t\"": 2,
+    "\"movq                   %%mm5, %%mm7    \\n\\t\"": 1,
+    "\"movq                   %%mm4, %%mm6    \\n\\t\"": 1,
+    "\"punpcklbw              %%mm3, %%mm5    \\n\\t\"": 1,
+    "\"punpckhbw              %%mm3, %%mm7    \\n\\t\"": 1,
+    "\"punpcklbw              %%mm2, %%mm4    \\n\\t\"": 1,
+    "\"punpckhbw              %%mm2, %%mm6    \\n\\t\"": 1,
+    "MOVNTQ\"                 %%mm5,  (%2, %%\"REG_a\", 2)  \\n\\t\"": 1,
+    "MOVNTQ\"                 %%mm7, 8(%2, %%\"REG_a\", 2)  \\n\\t\"": 1,
+    "MOVNTQ\"                 %%mm4,  (%3, %%\"REG_a\", 2)  \\n\\t\"": 1,
+    "MOVNTQ\"                 %%mm6, 8(%3, %%\"REG_a\", 2)  \\n\\t\"": 1,
+    "\"movq                   %%mm5,  (%2, %%\"REG_a\", 2)  \\n\\t\"": 1,
+    "\"movq                   %%mm7, 8(%2, %%\"REG_a\", 2)  \\n\\t\"": 1,
+    "\"movq                   %%mm4,  (%3, %%\"REG_a\", 2)  \\n\\t\"": 1,
+    "\"movq                   %%mm6, 8(%3, %%\"REG_a\", 2)  \\n\\t\"": 1,
+    "\"add                       $8, %%\"REG_a\"            \\n\\t\"": 1,
+    "\" js                       1b                       \\n\\t\"": 1,
+    "for (x=mmxSize-1; x<srcWidth-1; x++){": 1,
+    "for (x=0; x<srcWidth; x++){": 1,
+    "asm volatile(   EMMS\"       \\n\\t\"": 1,
+    "SFENCE\"     \\n\\t\"": 1
+   },
+   "extra": {
+    "for(x=0; x<srcWidth-1; x++){": 2,
+    "for(y=1; y<srcHeight; y++){": 1,
+    "\"mov %4, %%\"REG_a\"\t\t\\n\\t\"": 1,
+    "\"1:\t\t\t\t\\n\\t\"": 1,
+    "\"movq (%0, %%\"REG_a\"), %%mm0\t\\n\\t\"": 1,
+    "\"movq (%1, %%\"REG_a\"), %%mm1\t\\n\\t\"": 1,
+    "\"movq 1(%0, %%\"REG_a\"), %%mm2\t\\n\\t\"": 1,
+    "\"movq 1(%1, %%\"REG_a\"), %%mm3\t\\n\\t\"": 1,
+    "\"movq -1(%0, %%\"REG_a\"), %%mm4\t\\n\\t\"": 1,
+    "\"movq -1(%1, %%\"REG_a\"), %%mm5\t\\n\\t\"": 1,
+    "PAVGB\" %%mm0, %%mm5\t\t\\n\\t\"": 2,
+    "PAVGB\" %%mm0, %%mm3\t\t\\n\\t\"": 2,
+    "PAVGB\" %%mm1, %%mm4\t\t\\n\\t\"": 2,
+    "PAVGB\" %%mm1, %%mm2\t\t\\n\\t\"": 2,
+    "\"movq %%mm5, %%mm7\t\t\\n\\t\"": 1,
+    "\"movq %%mm4, %%mm6\t\t\\n\\t\"": 1,
+    "\"punpcklbw %%mm3, %%mm5\t\t\\n\\t\"": 1,
+    "\"punpckhbw %%mm3, %%mm7\t\t\\n\\t\"": 1,
+    "\"punpcklbw %%mm2, %%mm4\t\t\\n\\t\"": 1,
+    "\"punpckhbw %%mm2, %%mm6\t\t\\n\\t\"": 1,
+    "MOVNTQ\" %%mm5, (%2, %%\"REG_a\", 2)\\n\\t\"": 1,
+    "MOVNTQ\" %%mm7, 8(%2, %%\"REG_a\", 2)\\n\\t\"": 1,
+    "MOVNTQ\" %%mm4, (%3, %%\"REG_a\", 2)\\n\\t\"": 1,
+    "MOVNTQ\" %%mm6, 8(%3, %%\"REG_a\", 2)\\n\\t\"": 1,
+    "\"movq %%mm5, (%2, %%\"REG_a\", 2)\t\\n\\t\"": 1,
+    "\"movq %%mm7, 8(%2, %%\"REG_a\", 2)\\n\\t\"": 1,
+    "\"movq %%mm4, (%3, %%\"REG_a\", 2)\t\\n\\t\"": 1,
+    "\"movq %%mm6, 8(%3, %%\"REG_a\", 2)\\n\\t\"": 1,
+    "\"add $8, %%\"REG_a\"\t\t\\n\\t\"": 1,
+    "\" js 1b\t\t\t\t\\n\\t\"": 1,
+    "for(x=mmxSize-1; x<srcWidth-1; x++){": 1,
+    "for(x=0; x<srcWidth; x++){": 1,
+    "asm volatile(   EMMS\" \\n\\t\"": 1,
+    "SFENCE\" \\n\\t\"": 1
+   },
+   "n_dataset": 91,
+   "n_source": 91
+  },
+  "source_close_only_lines_pre": 6,
+  "patch_adds_close_line": 64,
+  "patch_removes_close_line": 64,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": []
+ },
+ {
+  "id": 10190,
+  "group": "ctrl:neg",
+  "project": "qemu",
+  "commit": "6c5b5645ae0b73c052df962e18e48d87bb7385e0",
+  "label": 0,
+  "tail_flag": false,
+  "missing_lf": false,
+  "close_only_lines": 5,
+  "files_changed": 1,
+  "status": "found",
+  "path": "linux-user/syscall.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": true,
+   "equal_after_dropping_close_lines": false,
+   "missing": {},
+   "extra": {},
+   "n_dataset": 26,
+   "n_source": 26
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "}": 2,
+    "if (domain == PF_NETLINK &&": 1,
+    "protocol != NETLINK_ROUTE) {": 1,
+    "return -EPFNOSUPPORT;": 1,
+    "} else if (domain == PF_NETLINK) {": 1,
+    "switch (protocol) {": 1,
+    "case NETLINK_ROUTE:": 1,
+    "fd_trans_register(ret, &target_netlink_route_trans);": 1,
+    "break;": 1,
+    "default:": 1,
+    "g_assert_not_reached();": 1
+   },
+   "extra": {
+    "if (domain == PF_NETLINK)": 1,
+    "return -TARGET_EAFNOSUPPORT;": 1
+   },
+   "n_dataset": 26,
+   "n_source": 36
+  },
+  "source_close_only_lines_pre": 5,
+  "patch_adds_close_line": 57,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": []
+ },
+ {
+  "id": 11840,
+  "group": "ctrl:neg",
+  "project": "qemu",
+  "commit": "130257dc443574a9da91dc293665be2cfc40245a",
+  "label": 0,
+  "tail_flag": false,
+  "missing_lf": false,
+  "close_only_lines": 2,
+  "files_changed": 2,
+  "status": "found",
+  "path": "qemu-char.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "return qemu_chr_open_win_path(serial->device, errp);": 1
+   },
+   "extra": {
+    "int fd;": 1,
+    "fd = qmp_chardev_open_file_source(serial->device, O_RDWR, errp);": 1,
+    "if (fd < 0) {": 1,
+    "return NULL;": 1,
+    "}": 1,
+    "qemu_set_nonblock(fd);": 1,
+    "return qemu_chr_open_tty_fd(fd);": 1
+   },
+   "n_dataset": 14,
+   "n_source": 8
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "ChardevHostdev *serial = backend->u.serial;": 1,
+    "return qemu_chr_open_win_path(serial->device, errp);": 1
+   },
+   "extra": {
+    "ChardevHostdev *serial = backend->serial;": 1,
+    "int fd;": 1,
+    "fd = qmp_chardev_open_file_source(serial->device, O_RDWR, errp);": 1,
+    "if (fd < 0) {": 1,
+    "return NULL;": 1,
+    "}": 1,
+    "qemu_set_nonblock(fd);": 1,
+    "return qemu_chr_open_tty_fd(fd);": 1
+   },
+   "n_dataset": 14,
+   "n_source": 8
+  },
+  "source_close_only_lines_pre": 1,
+  "patch_adds_close_line": 0,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": false,
+  "missing_vs_pre_kinds": [
+   "return qemu_chr_open_win_path(serial->device, errp);"
+  ]
+ },
+ {
+  "id": 18648,
+  "group": "ctrl:neg",
+  "project": "FFmpeg",
+  "commit": "c1f2c4c3b49277d65b71ccdd3b6b2878f1b593eb",
+  "label": 0,
+  "tail_flag": false,
+  "missing_lf": false,
+  "close_only_lines": 4,
+  "files_changed": 1,
+  "status": "found",
+  "path": "libavcodec/vmdav.c",
+  "pre_rebuilt": true,
+  "vs_pre": {
+   "equal": true,
+   "equal_after_dropping_close_lines": false,
+   "missing": {},
+   "extra": {},
+   "n_dataset": 39,
+   "n_source": 39
+  },
+  "vs_post": {
+   "equal": false,
+   "equal_after_dropping_close_lines": false,
+   "missing": {
+    "int i, j, l;": 1,
+    "int ps[2];": 1,
+    "if (dest_end - pd < 2*l || bytestream2_get_bytes_left(&gb) < 2)": 1,
+    "ps[0] = bytestream2_get_byteu(&gb);": 1,
+    "ps[1] = bytestream2_get_byteu(&gb);": 1,
+    "for (j = 0; j < l; j++) {": 1,
+    "*pd++ = ps[0];": 1,
+    "*pd++ = ps[1];": 1
+   },
+   "extra": {
+    "int i, l;": 1,
+    "*pd++ = bytestream2_get_byteu(&gb);": 2,
+    "if (dest_end - pd < i || bytestream2_get_bytes_left(&gb) < 2)": 1,
+    "for (i = 0; i < l; i++) {": 1,
+    "bytestream2_skip(&gb, 2);": 1
+   },
+   "n_dataset": 39,
+   "n_source": 41
+  },
+  "source_close_only_lines_pre": 4,
+  "patch_adds_close_line": 0,
+  "patch_removes_close_line": 0,
+  "missing_vs_pre_all_in_added_lines": true,
+  "missing_vs_pre_kinds": []
+ }
+]

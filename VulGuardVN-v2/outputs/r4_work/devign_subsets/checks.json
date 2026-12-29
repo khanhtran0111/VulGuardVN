@@ -1,0 +1,31 @@
+{
+  "scope": "Post hoc. No refit. Counts and AUC only. No inference of equivalence.",
+  "n_flags": 206,
+  "n_both": 40,
+  "n_tail_only": 25,
+  "random_expected_missing_lf_top136": 9.010248901903367,
+  "sha256": {
+    "ket_qua/devign/devign_test_2732_diem_va_co.csv": "8d370331ef9b4ee9afd07d09de2319cc4951fc036a5f78f1f85f06593880e6b6",
+    "bo_sung/r2_tfidf.csv": "4edbd395b80b39d6b33306dbb73874786106120668293109d99f1e02c8035b7e",
+    "function.json": "0a3b2d561dc6280e53795886ede727d0045c016d083905ba3e9ce384a7eab246",
+    "devign.lock.json": "d09ac8bbffa98d1a3a7c7071d7eaf05b2bdaa3c801d8d5ca8bad31aeb333fa68",
+    "devign/s43/raw/scores.csv": "a2f9d7e1b66b6a0274ce9f3406df8e478f02e4a0995387c0a5dc6e04aadd40b3",
+    "devign/s43/cx_c/scores.csv": "ace5cc060228ece45b808ac788664d2cf36e769dfb0e06bd9f5659fd44aaa35f",
+    "devign/s44/raw/scores.csv": "7e5607ef42ebf10eafeaf96ddd64aed1bf0fe3327a329ef7dc0323dc656b34dc",
+    "devign/s44/cx_c/scores.csv": "1f8d96cf06534b9ea96624e2fefd67ce26bd62a725c5bcb732de0c425ef7281d"
+  },
+  "all_27318": {
+    "no_double_LF_raw": {
+      "n": 749,
+      "positive": 747,
+      "ids_sha256": "6fafa61722b04bd46c34f2b658a0bf6540702f2feec935d2e988132eead7cf20"
+    },
+    "no_double_LF_v2": {
+      "n": 749,
+      "positive": 747,
+      "ids_sha256": "6fafa61722b04bd46c34f2b658a0bf6540702f2feec935d2e988132eead7cf20"
+    },
+    "raw_only": 0,
+    "v2_only": 0
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "archived_scores_sha256": "b59ea0502ae224ea554aa0fc3e43cf75c134d700ff54004015a2c280e18b0884",
+  "checkpoint_sha256": "4fb5ecb58c436c67f23a6b18f6a71b3caf48a9a24dc5c02cc8018e9f5edbfa52",
+  "fit_environment_matches": true,
+  "fit_versions": {
+    "archived": {
+      "device": "cuda",
+      "hardware": "Tesla T4",
+      "numpy": "2.1.3",
+      "python": "3.13.16",
+      "tokenizers": "0.23.3",
+      "torch": "2.11.0+cu130",
+      "torch_cuda": "13.0",
+      "transformers": "5.20.2"
+    },
+    "replayed": {
+      "device": "cuda",
+      "hardware": "Tesla T4",
+      "numpy": "2.1.3",
+      "python": "3.13.16",
+      "tokenizers": "0.23.3",
+      "torch": "2.11.0+cu130",
+      "torch_cuda": "13.0",
+      "transformers": "5.20.2"
+    }
+  },
+  "lf_minus_raw_fixed_replayed_weights": {
+    "positive_commits_top_10pct": {
+      "ci95": [
+        -43.0,
+        -20.0
+      ],
+      "delta_lf_minus_raw": -34,
+      "lf_input": 176,
+      "raw_input": 210
+    },
+    "positive_commits_top_5pct": {
+      "ci95": [
+        -34.0,
+        -8.0
+      ],
+      "delta_lf_minus_raw": -20,
+      "lf_input": 111,
+      "raw_input": 131
+    },
+    "positive_functions_top_10pct": {
+      "ci95": [
+        -42.0,
+        -19.0
+      ],
+      "delta_lf_minus_raw": -32,
+      "lf_input": 193,
+      "raw_input": 225
+    },
+    "positive_functions_top_5pct": {
+      "ci95": [
+        -34.0,
+        -8.0
+      ],
+      "delta_lf_minus_raw": -18,
+      "lf_input": 118,
+      "raw_input": 136
+    },
+    "recall_top_10pct": {
+      "ci95": [
+        -0.03322403925636152,
+        -0.0146681419877572
+      ],
+      "delta_lf_minus_raw": -0.025498007968127484,
+      "lf_input": 0.15378486055776894,
+      "raw_input": 0.17928286852589642
+    },
+    "recall_top_5pct": {
+      "ci95": [
+        -0.02612026406429392,
+        -0.006737854535242913
+      ],
+      "delta_lf_minus_raw": -0.014342629482071712,
+      "lf_input": 0.09402390438247012,
+      "raw_input": 0.10836653386454183
+    },
+    "roc_auc": {
+      "ci95": [
+        -0.03870827775384937,
+        -0.021340624430661346
+      ],
+      "delta_lf_minus_raw": -0.029972998999263645,
+      "lf_input": 0.5959657645653,
+      "raw_input": 0.6259387635645637
+    }
+  },
+  "logit_sensitivity": {
+    "all": {
+      "max_abs_change": 11.772941991686821,
+      "mean_abs_change": 0.26226757921818455,
+      "mean_lf_minus_raw": -0.2616789904198068,
+      "median_lf_minus_raw": 0.0,
+      "n": 2732,
+      "positive": 1255
+    },
+    "all_token_ids_identical": {
+      "max_abs_change": 0.0,
+      "mean_abs_change": 0.0,
+      "mean_lf_minus_raw": 0.0,
+      "median_lf_minus_raw": 0.0,
+      "n": 2630,
+      "positive": 1153
+    },
+    "archived_control_logit_ge_3": {
+      "max_abs_change": 11.772941991686821,
+      "mean_abs_change": 4.90763716728822,
+      "mean_lf_minus_raw": -4.89662330018433,
+      "median_lf_minus_raw": -2.1255714893341064,
+      "n": 146,
+      "positive": 146
+    },
+    "archived_high_changed_tokens": {
+      "max_abs_change": 11.772941991686821,
+      "mean_abs_change": 7.024657121804707,
+      "mean_lf_minus_raw": -7.008892174773648,
+      "median_lf_minus_raw": -9.6687813103199,
+      "n": 102,
+      "positive": 102
+    },
+    "archived_high_token_ids_identical": {
+      "max_abs_change": 0.0,
+      "mean_abs_change": 0.0,
+      "mean_lf_minus_raw": 0.0,
+      "median_lf_minus_raw": 0.0,
+      "n": 44,
+      "positive": 44
+    },
+    "changed_tokens": {
+      "max_abs_change": 11.772941991686821,
+      "mean_abs_change": 7.024657121804707,
+      "mean_lf_minus_raw": -7.008892174773648,
+      "median_lf_minus_raw": -9.6687813103199,
+      "n": 102,
+      "positive": 102
+    },
+    "lf_already_present": {
+      "max_abs_change": 0.0,
+      "mean_abs_change": 0.0,
+      "mean_lf_minus_raw": 0.0,
+      "median_lf_minus_raw": 0.0,
+      "n": 2551,
+      "positive": 1074
+    },
+    "missing_lf": {
+      "max_abs_change": 11.772941991686821,
+      "mean_abs_change": 3.958646554829172,
+      "mean_lf_minus_raw": -3.949762441032664,
+      "median_lf_minus_raw": -0.1468048095703125,
+      "n": 181,
+      "positive": 181
+    },
+    "missing_lf_but_token_ids_identical": {
+      "max_abs_change": 0.0,
+      "mean_abs_change": 0.0,
+      "mean_lf_minus_raw": 0.0,
+      "median_lf_minus_raw": 0.0,
+      "n": 79,
+      "positive": 79
+    }
+  },
+  "replay_validation": {
+    "all_raw_logits_numerically_identical_to_archived_by_id": true,
+    "interpretation": "Replayed raw test logits match the archive on all locked IDs. This establishes observed prediction agreement, not checkpoint identity.",
+    "maximum_absolute_logit_difference": 0.0,
+    "mean_absolute_logit_difference": 0.0,
+    "n_exact": 2732,
+    "n_exact_rank_positions_including_locked_tie_break": 2732
+  },
+  "request_sha256": "1c96d11809d23138d14c8c76a1ba66a2f45050c84de9c2f9477360576f6e429f",
+  "role": "Optional exploratory replay of the control arm only. Conditional on this fit.",
+  "schema": 1,
+  "scores_sha256": "2852d67b640916e3c47a44de14a8def9a375f3e69c96715a584296deb8b20929",
+  "seconds_fit_inference_checkpoint": 3256.366576606,
+  "top_budgets": {
+    "10": {
+      "archived_high_in_replay_lf": 83,
+      "archived_high_in_replay_raw": 146,
+      "k": 273,
+      "positive_replay_lf": 193,
+      "positive_replay_raw": 225,
+      "replay_lf_overlap_archived": 210,
+      "replay_lf_overlap_replay_raw": 210,
+      "replay_raw_overlap_archived": 273
+    },
+    "5": {
+      "archived_high_in_replay_lf": 81,
+      "archived_high_in_replay_raw": 136,
+      "k": 136,
+      "positive_replay_lf": 118,
+      "positive_replay_raw": 136,
+      "replay_lf_overlap_archived": 72,
+      "replay_lf_overlap_replay_raw": 72,
+      "replay_raw_overlap_archived": 136
+    }
+  }
+}

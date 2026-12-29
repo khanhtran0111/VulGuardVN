@@ -1,0 +1,4 @@
+metric,count,denominator,contributing_groups,rate,ci95_low,ci95_high,interval_method
+skipped_functions_per_function,11,2714,1077,0.0040530582166543845,0.0008308496104808917,0.008948629305402921,"descriptive percentile cluster bootstrap, positive-denominator groups"
+skipped_positive_functions_per_positive_function,3,1288,669,0.002329192546583851,0.0,0.005475889226819866,"descriptive percentile cluster bootstrap, positive-denominator groups"
+positive_groups_with_any_skipped_positive_per_positive_group,2,669,669,0.0029895366218236174,0.0008202219710597902,0.01083402245442202,"Wilson 95%, independent group units"

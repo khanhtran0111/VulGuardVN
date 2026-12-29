@@ -1,0 +1,61 @@
+features:
+  token_vocab_size: 32000
+  token_seq_len: 384
+  ast_vocab_size: 2000
+  ast_seq_len: 256
+  min_freq: 2
+  unixcoder:
+    model_dir: /kaggle/working/vgp/models/unixcoder-base-nine
+    max_length: 512
+    token_budget: 16384
+    dtype: float16
+    chunk_size: 8192
+  workers: 4
+finetune:
+  folds: 5
+  epochs: 2
+  max_len: 512
+  batch_size: 16
+  grad_accum: 2
+  length_bucketing: true
+  lr: 2.0e-05
+  lr_schedule: constant
+  warmup_ratio: 0.06
+  weight_decay: 0.01
+  max_neg: 30000
+  pos_weight_cap: 20.0
+  seed: 42
+  save_models: true
+model:
+  views:
+  - token
+  - ast
+  - semantic
+  - numeric
+  - finetune
+  fusion: stacked
+  token_embedding_dim: 96
+  token_filters: 96
+  ast_embedding_dim: 64
+  ast_filters: 64
+  projection_dim: 192
+  dense_units: 192
+  dropout: 0.25
+train:
+  batch_size: 256
+  max_epochs: 12
+  patience: 3
+  lr: 0.0007
+  weight_decay: 1.0e-05
+  pos_weight_cap: 20.0
+  lambda_aux: 0.25
+  pair_mu: 0.5
+  pair_margin: 0.2
+  pairs_per_batch: 16
+  reps: 1
+  seeds_per_rep: 5
+  num_workers: 0
+calibrators:
+- beta
+- temp
+- iso

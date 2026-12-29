@@ -1,0 +1,134 @@
+7.4s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+7.4s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+7.4s 3 0.00s - to python to disable frozen modules.
+7.4s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+8.0s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+8.0s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+8.0s 7 0.00s - to python to disable frozen modules.
+8.0s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+21.7s 9 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+21.7s 10 
+21.7s 11 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+33.9s 12 KIT /kaggle/input/datasets/carlostran/vg-r3-dataset/R3
+33.9s 13 LOCK /kaggle/input/datasets/carlostran/vg-r3-dataset/locks/bigvul.lock.json
+33.9s 14 MODEL /root/.cache/huggingface/hub/models--microsoft--unixcoder-base-nine/snapshots/5f0dc256eb0904af496d427451da5d7f90261676
+33.9s 15 GPU 2 ['Tesla T4', 'Tesla T4']
+33.9s 16 KIT /kaggle/input/datasets/carlostran/vg-r3-dataset/R3
+33.9s 17 WORK /kaggle/working/R3_work
+33.9s 18 PHASE gpu_check bigvul
+33.9s 19 > /usr/bin/python3 -B -u /kaggle/input/datasets/carlostran/vg-r3-dataset/R3/check_gpu.py --model /root/.cache/huggingface/hub/models--microsoft--unixcoder-base-nine/snapshots/5f0dc256eb0904af496d427451da5d7f90261676
+36.5s 20 Synthetic smoke check, no study fit: Tesla T4
+36.7s 21 Synthetic smoke check, no study fit: Tesla T4
+58.4s 22 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 18134.28it/s]
+58.6s 23 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 18134.28it/s]
+58.6s 24 
+58.6s 25 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 18134.28it/s]
+58.9s 26 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+59.1s 27 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+59.1s 28 
+59.1s 29 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+59.8s 30 Finished epoch 1/2
+60.0s 31 Finished epoch 2/2
+60.0s 32 Finished epoch 1/2
+60.0s 33 Finished epoch 2/2
+61.9s 34 Saved fitted state: /tmp/r3-preflight-h23n7lq2/smoke_state
+62.1s 35 Saved fitted state: /tmp/r3-preflight-h23n7lq2/smoke_state
+63.1s 36 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10651.69it/s]
+63.3s 37 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10651.69it/s]
+63.3s 38 
+63.3s 39 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 10651.69it/s]
+65.1s 40 Reused verified fitted state: /tmp/r3-preflight-h23n7lq2/smoke_state
+65.3s 41 Reused verified fitted state: /tmp/r3-preflight-h23n7lq2/smoke_state
+65.8s 42 GPU_CHECK_OK. Synthetic state discarded. No study data used.
+66.0s 43 GPU_CHECK_OK. Synthetic state discarded. No study data used.
+69.1s 44 > /usr/bin/python3 -B -u /kaggle/input/datasets/carlostran/vg-r3-dataset/R3/r3.py run bigvul --data /kaggle/input/datasets/carlostran/vg-bigvul-gpu/records.csv --design /kaggle/input/datasets/carlostran/vg-r2-dataset/locks/bigvul/bv_plan/design.json --model /root/.cache/huggingface/hub/models--microsoft--unixcoder-base-nine/snapshots/5f0dc256eb0904af496d427451da5d7f90261676 --lock /kaggle/input/datasets/carlostran/vg-r3-dataset/locks/bigvul.lock.json --out /kaggle/working/R3_work/runs --stage all --gpus 2 --seeds 43 44
+70.8s 45 4 requested tasks, 2 GPU worker(s).
+71.0s 46 4 requested tasks, 2 GPU worker(s).
+76.9s 47 Seed 43: {'python': '3.13.16', 'cuda': '13.0', 'hardware': 'Tesla T4', 'torch': '2.11.0+cu130', 'numpy': '2.1.3', 'transformers': '5.20.2', 'tokenizers': '0.23.3'}
+76.9s 48 Seed 44: {'python': '3.13.16', 'cuda': '13.0', 'hardware': 'Tesla T4', 'torch': '2.11.0+cu130', 'numpy': '2.1.3', 'transformers': '5.20.2', 'tokenizers': '0.23.3'}
+77.1s 49 Seed 43: {'python': '3.13.16', 'cuda': '13.0', 'hardware': 'Tesla T4', 'torch': '2.11.0+cu130', 'numpy': '2.1.3', 'transformers': '5.20.2', 'tokenizers': '0.23.3'}
+77.1s 50 Seed 44: {'python': '3.13.16', 'cuda': '13.0', 'hardware': 'Tesla T4', 'torch': '2.11.0+cu130', 'numpy': '2.1.3', 'transformers': '5.20.2', 'tokenizers': '0.23.3'}
+78.3s 51 2026-12-13T15:26:19+00:00: bigvul s43 raw, n=12246, resume_checkpoint=False
+78.3s 52 2026-12-13T15:26:19+00:00: bigvul s44 raw, n=12246, resume_checkpoint=False
+78.5s 53 2026-12-13T15:26:19+00:00: bigvul s43 raw, n=12246, resume_checkpoint=False
+78.5s 54 2026-12-13T15:26:19+00:00: bigvul s44 raw, n=12246, resume_checkpoint=False
+89.3s 55 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11198.02it/s]
+89.5s 56 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 12977.59it/s]
+89.5s 57 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11198.02it/s]
+89.5s 58 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 12977.59it/s]
+89.5s 59 
+89.5s 60 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11198.02it/s]
+89.5s 61 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 12977.59it/s]
+89.9s 62 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+90.0s 63 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+90.1s 64 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+90.1s 65 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+90.1s 66 
+90.1s 67 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+90.1s 68 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+1555.5s 69 Finished epoch 1/2
+1555.7s 70 Finished epoch 1/2
+1595.6s 71 Finished epoch 1/2
+1596.0s 72 Finished epoch 1/2
+3027.3s 73 Finished epoch 2/2
+3027.5s 74 Finished epoch 2/2
+3029.4s 75 Saved fitted state: /kaggle/working/R3_work/runs/bigvul/s44/raw/state
+3029.6s 76 Saved fitted state: /kaggle/working/R3_work/runs/bigvul/s44/raw/state
+3120.0s 77 Finished epoch 2/2
+3120.2s 78 Finished epoch 2/2
+3122.2s 79 Saved fitted state: /kaggle/working/R3_work/runs/bigvul/s43/raw/state
+3122.5s 80 Saved fitted state: /kaggle/working/R3_work/runs/bigvul/s43/raw/state
+4985.6s 81 Finished 44/raw in 4906.7s. Scores saved, no endpoint selection.
+4985.8s 82 Finished 44/raw in 4906.7s. Scores saved, no endpoint selection.
+4986.1s 83 2026-12-13T16:48:07+00:00: bigvul s44 cx, n=12246, resume_checkpoint=False
+4986.3s 84 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9527.18it/s]
+4986.3s 85 2026-12-13T16:48:07+00:00: bigvul s44 cx, n=12246, resume_checkpoint=False
+4986.5s 86 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9527.18it/s]
+4986.5s 87 
+4986.5s 88 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9527.18it/s]
+5156.6s 89 Finished 43/raw in 5077.7s. Scores saved, no endpoint selection.
+5156.8s 90 Finished 43/raw in 5077.7s. Scores saved, no endpoint selection.
+5157.1s 91 2026-12-13T16:50:58+00:00: bigvul s43 cx, n=12246, resume_checkpoint=False
+5157.3s 92 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9989.55it/s]
+5157.3s 93 2026-12-13T16:50:58+00:00: bigvul s43 cx, n=12246, resume_checkpoint=False
+5157.5s 94 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9989.55it/s]
+5157.5s 95 
+5157.5s 96 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 9989.55it/s]
+6371.5s 97 Finished epoch 1/2
+6371.7s 98 Finished epoch 1/2
+6593.4s 99 Finished epoch 1/2
+6593.6s 100 Finished epoch 1/2
+7762.0s 101 Finished epoch 2/2
+7762.2s 102 Finished epoch 2/2
+8032.9s 103 Finished epoch 2/2
+8033.1s 104 Finished epoch 2/2
+8200.5s 105 Finished 44/cx in 3214.3s. Scores saved, no endpoint selection.
+8200.8s 106 Finished 44/cx in 3214.3s. Scores saved, no endpoint selection.
+8488.8s 107 Finished 43/cx in 3331.6s. Scores saved, no endpoint selection.
+8489.0s 108 Finished 43/cx in 3331.6s. Scores saved, no endpoint selection.
+8490.6s 109 Lưu toàn bộ /kaggle/working/R3_work/runs trước khi kết thúc phiên. Chọn summarize khi đủ tác vụ.
+8490.6s 110 43 Đã có tệp hoàn tất ['raw', 'cx'] Còn thiếu trong các thư mục đang xem []
+8490.6s 111 44 Đã có tệp hoàn tất ['raw', 'cx'] Còn thiếu trong các thư mục đang xem []
+8490.6s 112 > /usr/bin/python3 -B -u /kaggle/input/datasets/carlostran/vg-r3-dataset/R3/r3.py summarize bigvul --design /kaggle/input/datasets/carlostran/vg-r2-dataset/locks/bigvul/bv_plan/design.json --lock /kaggle/input/datasets/carlostran/vg-r3-dataset/locks/bigvul.lock.json --runs /kaggle/working/R3_work/runs --out /kaggle/working/R3_work/reports
+8499.1s 113 Report /kaggle/working/R3_work/reports/bigvul/GUI_THAY_R3_bigvul.zip  SHA256 01deaf28fd31cf0c881250351ac0473545197ed46f222866e0064a432032fa67
+8499.2s 114 Report /kaggle/working/R3_work/reports/bigvul/GUI_THAY_R3_bigvul.zip  SHA256 01deaf28fd31cf0c881250351ac0473545197ed46f222866e0064a432032fa67
+8499.2s 115 Cảnh báo []
+8499.2s 116 Gửi tệp /kaggle/working/R3_work/reports/bigvul/GUI_THAY_R3_bigvul.zip
+8499.2s 117 43 Đã có tệp hoàn tất ['raw', 'cx'] Còn thiếu trong các thư mục đang xem []
+8499.2s 118 44 Đã có tệp hoàn tất ['raw', 'cx'] Còn thiếu trong các thư mục đang xem []
+8499.2s 119 all raw_minus_cx 0.2057241868388458 0.1725092705760663 0.2376686827563053
+8499.2s 120 all raw_minus_trail -2.1857567620742202e-05 -7.18046673840636e-05 1.4194264552479238e-05
+8499.2s 121 all raw_minus_lead -0.00019916329350427864 -0.0008522158054196302 0.00040715063104776304
+8499.2s 122 all raw_minus_both -0.00022137869306421143 -0.0008768364429622755 0.0003778426669473172
+8499.2s 123 never_cut raw_minus_trail -3.268396949673846e-05 -0.00010587480634487723 9.448093628602879e-06
+8499.2s 124 never_cut raw_minus_lead -0.00044329616880417477 -0.0015424444192584485 0.00046093127400104265
+8499.2s 125 never_cut raw_minus_both -0.0004765090051211396 -0.0015651049013944748 0.00043056453598097616
+8499.2s 126 GUI_THAY_R3_bigvul.zip 01deaf28fd31cf0c881250351ac0473545197ed46f222866e0064a432032fa67
+8502.7s 127 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+8502.7s 128 cells[i][c] = re.sub('\\\\\|', '|', cell)
+8502.9s 129 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+8502.9s 130 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+8503.9s 131 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+8504.0s 132 [NbConvertApp] Writing 64043 bytes to __notebook__.ipynb
+8506.5s 133 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+8507.1s 134 [NbConvertApp] Writing 378558 bytes to __results__.html

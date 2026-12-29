@@ -1,0 +1,54 @@
+{
+  "cohorts": {
+    "all": {
+      "anchors": 18364,
+      "bootstrap_groups": 330,
+      "commits": 405,
+      "mixed_commits": 253,
+      "positive": 722
+    },
+    "incremented": {
+      "anchors": 10522,
+      "bootstrap_groups": 208,
+      "commits": 208,
+      "mixed_commits": 155,
+      "positive": 453
+    },
+    "unexposed": {
+      "anchors": 7495,
+      "bootstrap_groups": 81,
+      "commits": 156,
+      "mixed_commits": 79,
+      "positive": 235
+    }
+  },
+  "dose_histogram_commits": {
+    "0": 156,
+    "1": 41,
+    "2": 27,
+    "3": 23,
+    "4": 12,
+    "5": 16,
+    "6": 10,
+    "7": 37,
+    "8": 83
+  },
+  "duplicate_exact_groups": 0,
+  "eligible_test_rows": 20643,
+  "largest_bootstrap_group": 2370,
+  "matched_donors_multi": 1275,
+  "matched_donors_one": 249,
+  "matched_positive_donors_multi": 102,
+  "matched_positive_donors_one": 23,
+  "multi_actual_fraction_of_all_eligible_test_functions": 0.061764278447900015,
+  "n_original_test": 20643,
+  "n_original_test_commits": 405,
+  "plan_sha256": "0e246a6171e6369ff2dc2306314aa86d4d0aebaecdc194b45842ea4a4f7b52ee",
+  "preflight_notes": [],
+  "removed_exact_rows": 0,
+  "reserved": 2279,
+  "train_per_arm": 13275,
+  "train_positive_per_arm": 887,
+  "train_shared_core": 12000,
+  "unused_reserved": 1004
+}

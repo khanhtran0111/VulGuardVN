@@ -1,0 +1,21 @@
+{
+  "functions": 6507,
+  "calls": 12435,
+  "statuses": {
+    "ok": 12428,
+    "invalid_json": 7
+  },
+  "valid_json_rate": 0.999437072778448,
+  "pass1_with_hypothesis": 0.9110189027201475,
+  "gpu_seconds_per_function": 17.630707348767416,
+  "gpu_hours": 31.867503532897103,
+  "prompt_tokens_mean": 2080.908564535585,
+  "completion_tokens_mean": 167.1458785685565,
+  "server": {
+    "model_path": "/tmp/vgp_cache/gguf/Qwen3.5-35B-A3B-Q4_K_M.gguf",
+    "n_ctx_slot": 12288,
+    "total_slots": 4,
+    "build_info": "b1-6657ded",
+    "chat_template_sha256": "e60df41481b6ad20571cda7e2e1290cfee25670f1b50973f74576c9354c66336"
+  }
+}

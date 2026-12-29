@@ -1,0 +1,11 @@
+{
+  "ranked_ids_sha256": "9dc54f19e11725c12acba4f0c7a76eedbe820942adf4ce281a4c74109aaeefd9",
+  "tie_seed": 42,
+  "n_test": 2714,
+  "groups": 1077,
+  "budgets_percent": [
+    5,
+    10
+  ],
+  "membership": "top floor(n*pct/100), sorted by descending score, SHA256(seed/id), ID"
+}

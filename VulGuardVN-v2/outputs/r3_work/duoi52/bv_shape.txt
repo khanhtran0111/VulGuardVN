@@ -1,0 +1,11 @@
+label 0: n=19407
+  last non-blank line: {'last_line_starts_ws': 1491, 'last_line_col0': 17916}
+  min indentation of body lines (capped 4): {0: 18170, 1: 105, 2: 823, 3: 10, 4: 299}
+  mean share of body lines at column 0: 0.226
+  top whitespace-only line contents: [("'\\t'", 207), ("'\\t\\t'", 61), ("'    '", 44), ("'      '...", 32), ("'  '", 26)]
+label 1: n=864
+  last non-blank line: {'last_line_col0': 561, 'last_line_starts_ws': 303}
+  min indentation of body lines (capped 4): {0: 629, 1: 177, 2: 32, 3: 11, 4: 15}
+  mean share of body lines at column 0: 0.054
+  top whitespace-only line contents: [("' '", 1060), ("'\\t'", 14), ("'\\t\\t'", 3), ("'      '...", 3), ("'      '", 2)]
+AUC min body indentation: 0.599

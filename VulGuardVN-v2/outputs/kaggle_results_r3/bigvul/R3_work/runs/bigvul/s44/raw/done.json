@@ -1,0 +1,15 @@
+{
+  "checkpoint_meta_sha256": "4d7f6bb41d76101a7a5bf818ffc096722530cbb879b46c6c5f1ec6506f07da71",
+  "end_utc": "2026-12-13T16:48:06+00:00",
+  "identity": {
+    "dataset": "bigvul",
+    "job": "raw",
+    "lock_sha256": "cf9bc6d0cfc1ced18036af856b9f539cf74ebb831edfb5b05a6201c36d6e87c8",
+    "seed": 44
+  },
+  "request_sha256": "26bd7171b28bb51df1b1a1f626bc90e583148d1c1fb7d3b33532c9a4981ad3d1",
+  "resumed_checkpoint": false,
+  "scores_sha256": "c9bc0ff66416a35ff7fd4221ca994c2e11b6f8b380f52631fe7cdb745d51ecc5",
+  "seconds_this_attempt": 4906.660927771,
+  "start_utc": "2026-12-13T15:26:19+00:00"
+}

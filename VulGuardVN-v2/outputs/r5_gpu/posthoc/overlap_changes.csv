@@ -1,0 +1,8 @@
+quantity,count
+training functions in both subsets,9935
+training functions replaced,2961
+test functions exposed under both,1434
+test functions exposed only under matched,120
+test functions exposed only under six_orig,155
+shared test functions exposed under neither,68
+unshared test functions,955

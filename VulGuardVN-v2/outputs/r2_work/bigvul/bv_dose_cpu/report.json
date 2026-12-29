@@ -1,0 +1,945 @@
+{
+  "comparisons": {
+    "multi_minus_one": {
+      "all": {
+        "cluster_count": 330,
+        "commits": 405,
+        "metrics": {
+          "average_precision": {
+            "ci95_delta": [
+              -0.008593987850062117,
+              0.018492604546761066
+            ],
+            "control": 0.14009660159876788,
+            "delta": 0.00449612170128838,
+            "exposed": 0.14459272330005626,
+            "valid_draws": 1000
+          },
+          "macro_within_mixed_commit_auc": {
+            "ci95_delta": [
+              -0.010066723809171174,
+              0.012811162826192764
+            ],
+            "control": 0.7377154395632147,
+            "delta": 0.0012376717987716557,
+            "exposed": 0.7389531113619864,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_10pct": {
+            "ci95_delta": [
+              -13.0,
+              15.0
+            ],
+            "control": 157,
+            "delta": 2,
+            "exposed": 159,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_5pct": {
+            "ci95_delta": [
+              -7.0,
+              20.0
+            ],
+            "control": 109,
+            "delta": 7,
+            "exposed": 116,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_10pct": {
+            "ci95_delta": [
+              -19.0,
+              35.0
+            ],
+            "control": 246,
+            "delta": 9,
+            "exposed": 255,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_5pct": {
+            "ci95_delta": [
+              -16.0,
+              28.0
+            ],
+            "control": 157,
+            "delta": 5,
+            "exposed": 162,
+            "valid_draws": 1000
+          },
+          "recall_top_10pct": {
+            "ci95_delta": [
+              -0.028007898658718354,
+              0.04261278195488721
+            ],
+            "control": 0.3407202216066482,
+            "delta": 0.012465373961218829,
+            "exposed": 0.35318559556786705,
+            "valid_draws": 1000
+          },
+          "recall_top_5pct": {
+            "ci95_delta": [
+              -0.023888134009893657,
+              0.03502456150630886
+            ],
+            "control": 0.21745152354570638,
+            "delta": 0.006925207756232676,
+            "exposed": 0.22437673130193905,
+            "valid_draws": 1000
+          },
+          "roc_auc": {
+            "ci95_delta": [
+              -0.0323158084124097,
+              0.013070428596287447
+            ],
+            "control": 0.7256687798978828,
+            "delta": -0.006398731810044023,
+            "exposed": 0.7192700480878388,
+            "valid_draws": 1000
+          }
+        },
+        "mixed_commit_clusters": 218,
+        "mixed_commits": 253,
+        "n": 18364,
+        "positives": 722,
+        "prevalence": 0.03931605314746243
+      },
+      "incremented": {
+        "cluster_count": 208,
+        "commits": 208,
+        "metrics": {
+          "average_precision": {
+            "ci95_delta": [
+              -0.016124161783693327,
+              0.01853946734293549
+            ],
+            "control": 0.14648242176232712,
+            "delta": 0.0006112389365287019,
+            "exposed": 0.14709366069885582,
+            "valid_draws": 1000
+          },
+          "macro_within_mixed_commit_auc": {
+            "ci95_delta": [
+              -0.009471844814965215,
+              0.023503952292616117
+            ],
+            "control": 0.7329653745797211,
+            "delta": 0.006765278637380967,
+            "exposed": 0.7397306532171021,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_10pct": {
+            "ci95_delta": [
+              -5.0,
+              13.0
+            ],
+            "control": 76,
+            "delta": 5,
+            "exposed": 81,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_5pct": {
+            "ci95_delta": [
+              -6.0,
+              11.0
+            ],
+            "control": 53,
+            "delta": 4,
+            "exposed": 57,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_10pct": {
+            "ci95_delta": [
+              -12.0,
+              30.0
+            ],
+            "control": 144,
+            "delta": 12,
+            "exposed": 156,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_5pct": {
+            "ci95_delta": [
+              -14.0,
+              15.0
+            ],
+            "control": 91,
+            "delta": 4,
+            "exposed": 95,
+            "valid_draws": 1000
+          },
+          "recall_top_10pct": {
+            "ci95_delta": [
+              -0.028506758870167178,
+              0.05958549813143744
+            ],
+            "control": 0.31788079470198677,
+            "delta": 0.02649006622516553,
+            "exposed": 0.3443708609271523,
+            "valid_draws": 1000
+          },
+          "recall_top_5pct": {
+            "ci95_delta": [
+              -0.031496062992125984,
+              0.031185132500921975
+            ],
+            "control": 0.20088300220750552,
+            "delta": 0.008830022075055177,
+            "exposed": 0.2097130242825607,
+            "valid_draws": 1000
+          },
+          "roc_auc": {
+            "ci95_delta": [
+              -0.0582322546832719,
+              0.022583965477390378
+            ],
+            "control": 0.7166892810468694,
+            "delta": -0.015598331775648733,
+            "exposed": 0.7010909492712206,
+            "valid_draws": 1000
+          }
+        },
+        "mixed_commit_clusters": 155,
+        "mixed_commits": 155,
+        "n": 10522,
+        "positives": 453,
+        "prevalence": 0.043052651587150735
+      },
+      "unexposed": {
+        "cluster_count": 81,
+        "commits": 156,
+        "metrics": {
+          "average_precision": {
+            "ci95_delta": [
+              -0.00561246005975986,
+              0.03396845078218254
+            ],
+            "control": 0.1379157105872945,
+            "delta": 0.011555605575374966,
+            "exposed": 0.14947131616266945,
+            "valid_draws": 1000
+          },
+          "macro_within_mixed_commit_auc": {
+            "ci95_delta": [
+              -0.03118021696382983,
+              0.0069297691475929514
+            ],
+            "control": 0.7337942643925356,
+            "delta": -0.010568993414519334,
+            "exposed": 0.7232252709780163,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_10pct": {
+            "ci95_delta": [
+              -11.0,
+              7.0
+            ],
+            "control": 70,
+            "delta": -3,
+            "exposed": 67,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_5pct": {
+            "ci95_delta": [
+              -3.0249999999999986,
+              14.0
+            ],
+            "control": 48,
+            "delta": 4,
+            "exposed": 52,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_10pct": {
+            "ci95_delta": [
+              -11.0,
+              17.0
+            ],
+            "control": 92,
+            "delta": -3,
+            "exposed": 89,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_5pct": {
+            "ci95_delta": [
+              -3.0,
+              22.0
+            ],
+            "control": 60,
+            "delta": 4,
+            "exposed": 64,
+            "valid_draws": 1000
+          },
+          "recall_top_10pct": {
+            "ci95_delta": [
+              -0.0513833992094862,
+              0.06009467999811346
+            ],
+            "control": 0.39148936170212767,
+            "delta": -0.012765957446808529,
+            "exposed": 0.37872340425531914,
+            "valid_draws": 1000
+          },
+          "recall_top_5pct": {
+            "ci95_delta": [
+              -0.016407335370936388,
+              0.07356624319419237
+            ],
+            "control": 0.2553191489361702,
+            "delta": 0.017021276595744705,
+            "exposed": 0.2723404255319149,
+            "valid_draws": 1000
+          },
+          "roc_auc": {
+            "ci95_delta": [
+              -0.00966798316895327,
+              0.010872588530172105
+            ],
+            "control": 0.7405240021100756,
+            "delta": 0.001903170974737689,
+            "exposed": 0.7424271730848133,
+            "valid_draws": 1000
+          }
+        },
+        "mixed_commit_clusters": 44,
+        "mixed_commits": 79,
+        "n": 7495,
+        "positives": 235,
+        "prevalence": 0.03135423615743829
+      }
+    },
+    "multi_minus_zero": {
+      "all": {
+        "cluster_count": 330,
+        "commits": 405,
+        "metrics": {
+          "average_precision": {
+            "ci95_delta": [
+              -0.009224654782279443,
+              0.01900156958289089
+            ],
+            "control": 0.1398294814414329,
+            "delta": 0.004763241858623368,
+            "exposed": 0.14459272330005626,
+            "valid_draws": 1000
+          },
+          "macro_within_mixed_commit_auc": {
+            "ci95_delta": [
+              -0.013184289939611769,
+              0.0164100536425263
+            ],
+            "control": 0.7368100172181509,
+            "delta": 0.002143094143835511,
+            "exposed": 0.7389531113619864,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_10pct": {
+            "ci95_delta": [
+              -7.0,
+              17.0
+            ],
+            "control": 153,
+            "delta": 6,
+            "exposed": 159,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_5pct": {
+            "ci95_delta": [
+              -10.024999999999999,
+              14.0
+            ],
+            "control": 113,
+            "delta": 3,
+            "exposed": 116,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_10pct": {
+            "ci95_delta": [
+              -9.0,
+              39.0
+            ],
+            "control": 238,
+            "delta": 17,
+            "exposed": 255,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_5pct": {
+            "ci95_delta": [
+              -14.024999999999999,
+              21.0
+            ],
+            "control": 159,
+            "delta": 3,
+            "exposed": 162,
+            "valid_draws": 1000
+          },
+          "recall_top_10pct": {
+            "ci95_delta": [
+              -0.014292060927763679,
+              0.04824812059211039
+            ],
+            "control": 0.3296398891966759,
+            "delta": 0.023545706371191133,
+            "exposed": 0.35318559556786705,
+            "valid_draws": 1000
+          },
+          "recall_top_5pct": {
+            "ci95_delta": [
+              -0.021008490014780185,
+              0.026460898367079936
+            ],
+            "control": 0.22022160664819945,
+            "delta": 0.0041551246537396,
+            "exposed": 0.22437673130193905,
+            "valid_draws": 1000
+          },
+          "roc_auc": {
+            "ci95_delta": [
+              -0.05358072082255253,
+              0.014339788085953212
+            ],
+            "control": 0.7328974218223259,
+            "delta": -0.01362737373448708,
+            "exposed": 0.7192700480878388,
+            "valid_draws": 1000
+          }
+        },
+        "mixed_commit_clusters": 218,
+        "mixed_commits": 253,
+        "n": 18364,
+        "positives": 722,
+        "prevalence": 0.03931605314746243
+      },
+      "incremented": {
+        "cluster_count": 208,
+        "commits": 208,
+        "metrics": {
+          "average_precision": {
+            "ci95_delta": [
+              -0.016590162074912217,
+              0.02414669897073978
+            ],
+            "control": 0.14399272779809585,
+            "delta": 0.0031009329007599673,
+            "exposed": 0.14709366069885582,
+            "valid_draws": 1000
+          },
+          "macro_within_mixed_commit_auc": {
+            "ci95_delta": [
+              -0.01698958809753264,
+              0.028014355601236374
+            ],
+            "control": 0.7336515707506628,
+            "delta": 0.0060790824664392895,
+            "exposed": 0.7397306532171021,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_10pct": {
+            "ci95_delta": [
+              -3.0,
+              17.0
+            ],
+            "control": 71,
+            "delta": 10,
+            "exposed": 81,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_5pct": {
+            "ci95_delta": [
+              -9.0,
+              9.0
+            ],
+            "control": 59,
+            "delta": -2,
+            "exposed": 57,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_10pct": {
+            "ci95_delta": [
+              -4.024999999999999,
+              36.0
+            ],
+            "control": 138,
+            "delta": 18,
+            "exposed": 156,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_5pct": {
+            "ci95_delta": [
+              -13.0,
+              14.0
+            ],
+            "control": 95,
+            "delta": 0,
+            "exposed": 95,
+            "valid_draws": 1000
+          },
+          "recall_top_10pct": {
+            "ci95_delta": [
+              -0.01134158587027361,
+              0.07422602634803921
+            ],
+            "control": 0.304635761589404,
+            "delta": 0.039735099337748325,
+            "exposed": 0.3443708609271523,
+            "valid_draws": 1000
+          },
+          "recall_top_5pct": {
+            "ci95_delta": [
+              -0.030002688172043008,
+              0.028168817555609973
+            ],
+            "control": 0.2097130242825607,
+            "delta": 0.0,
+            "exposed": 0.2097130242825607,
+            "valid_draws": 1000
+          },
+          "roc_auc": {
+            "ci95_delta": [
+              -0.09112070898543206,
+              0.026272001699223706
+            ],
+            "control": 0.7295576636001874,
+            "delta": -0.028466714328966747,
+            "exposed": 0.7010909492712206,
+            "valid_draws": 1000
+          }
+        },
+        "mixed_commit_clusters": 155,
+        "mixed_commits": 155,
+        "n": 10522,
+        "positives": 453,
+        "prevalence": 0.043052651587150735
+      },
+      "unexposed": {
+        "cluster_count": 81,
+        "commits": 156,
+        "metrics": {
+          "average_precision": {
+            "ci95_delta": [
+              -0.008475966291243201,
+              0.028150556877680796
+            ],
+            "control": 0.14083468963333104,
+            "delta": 0.008636626529338415,
+            "exposed": 0.14947131616266945,
+            "valid_draws": 1000
+          },
+          "macro_within_mixed_commit_auc": {
+            "ci95_delta": [
+              -0.02641040728930736,
+              0.008227490470110304
+            ],
+            "control": 0.7303558262785925,
+            "delta": -0.007130555300576269,
+            "exposed": 0.7232252709780163,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_10pct": {
+            "ci95_delta": [
+              -8.024999999999999,
+              6.0
+            ],
+            "control": 68,
+            "delta": -1,
+            "exposed": 67,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_5pct": {
+            "ci95_delta": [
+              -4.0,
+              10.0
+            ],
+            "control": 50,
+            "delta": 2,
+            "exposed": 52,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_10pct": {
+            "ci95_delta": [
+              -9.0,
+              10.024999999999977
+            ],
+            "control": 90,
+            "delta": -1,
+            "exposed": 89,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_5pct": {
+            "ci95_delta": [
+              -5.0,
+              16.0
+            ],
+            "control": 62,
+            "delta": 2,
+            "exposed": 64,
+            "valid_draws": 1000
+          },
+          "recall_top_10pct": {
+            "ci95_delta": [
+              -0.04286226930963775,
+              0.040339106292966685
+            ],
+            "control": 0.3829787234042553,
+            "delta": -0.004255319148936176,
+            "exposed": 0.37872340425531914,
+            "valid_draws": 1000
+          },
+          "recall_top_5pct": {
+            "ci95_delta": [
+              -0.025425890695261143,
+              0.05387660387660385
+            ],
+            "control": 0.26382978723404255,
+            "delta": 0.008510638297872353,
+            "exposed": 0.2723404255319149,
+            "valid_draws": 1000
+          },
+          "roc_auc": {
+            "ci95_delta": [
+              -0.00993441909178884,
+              0.008513160406295904
+            ],
+            "control": 0.7418879315397691,
+            "delta": 0.0005392415450442556,
+            "exposed": 0.7424271730848133,
+            "valid_draws": 1000
+          }
+        },
+        "mixed_commit_clusters": 44,
+        "mixed_commits": 79,
+        "n": 7495,
+        "positives": 235,
+        "prevalence": 0.03135423615743829
+      }
+    },
+    "one_minus_zero": {
+      "all": {
+        "cluster_count": 330,
+        "commits": 405,
+        "metrics": {
+          "average_precision": {
+            "ci95_delta": [
+              -0.0037825269533336863,
+              0.004268145428292783
+            ],
+            "control": 0.1398294814414329,
+            "delta": 0.00026712015733498795,
+            "exposed": 0.14009660159876788,
+            "valid_draws": 1000
+          },
+          "macro_within_mixed_commit_auc": {
+            "ci95_delta": [
+              -0.010231364694402565,
+              0.009330447094406369
+            ],
+            "control": 0.7368100172181509,
+            "delta": 0.0009054223450638554,
+            "exposed": 0.7377154395632147,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_10pct": {
+            "ci95_delta": [
+              -3.0249999999999986,
+              13.0
+            ],
+            "control": 153,
+            "delta": 4,
+            "exposed": 157,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_5pct": {
+            "ci95_delta": [
+              -13.0,
+              5.0
+            ],
+            "control": 113,
+            "delta": -4,
+            "exposed": 109,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_10pct": {
+            "ci95_delta": [
+              -4.0,
+              19.0
+            ],
+            "control": 238,
+            "delta": 8,
+            "exposed": 246,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_5pct": {
+            "ci95_delta": [
+              -12.0,
+              7.0
+            ],
+            "control": 159,
+            "delta": -2,
+            "exposed": 157,
+            "valid_draws": 1000
+          },
+          "recall_top_10pct": {
+            "ci95_delta": [
+              -0.005450563353741852,
+              0.027366176967240762
+            ],
+            "control": 0.3296398891966759,
+            "delta": 0.011080332409972304,
+            "exposed": 0.3407202216066482,
+            "valid_draws": 1000
+          },
+          "recall_top_5pct": {
+            "ci95_delta": [
+              -0.01601258827969163,
+              0.009957562038345377
+            ],
+            "control": 0.22022160664819945,
+            "delta": -0.002770083102493076,
+            "exposed": 0.21745152354570638,
+            "valid_draws": 1000
+          },
+          "roc_auc": {
+            "ci95_delta": [
+              -0.021921729435385097,
+              0.0035198099338593775
+            ],
+            "control": 0.7328974218223259,
+            "delta": -0.007228641924443058,
+            "exposed": 0.7256687798978828,
+            "valid_draws": 1000
+          }
+        },
+        "mixed_commit_clusters": 218,
+        "mixed_commits": 253,
+        "n": 18364,
+        "positives": 722,
+        "prevalence": 0.03931605314746243
+      },
+      "incremented": {
+        "cluster_count": 208,
+        "commits": 208,
+        "metrics": {
+          "average_precision": {
+            "ci95_delta": [
+              -0.004864258390704286,
+              0.009455843052318882
+            ],
+            "control": 0.14399272779809585,
+            "delta": 0.0024896939642312654,
+            "exposed": 0.14648242176232712,
+            "valid_draws": 1000
+          },
+          "macro_within_mixed_commit_auc": {
+            "ci95_delta": [
+              -0.018830434149787377,
+              0.011637949747601057
+            ],
+            "control": 0.7336515707506628,
+            "delta": -0.0006861961709416775,
+            "exposed": 0.7329653745797211,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_10pct": {
+            "ci95_delta": [
+              -2.0249999999999986,
+              10.0
+            ],
+            "control": 71,
+            "delta": 5,
+            "exposed": 76,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_5pct": {
+            "ci95_delta": [
+              -9.0,
+              5.0
+            ],
+            "control": 59,
+            "delta": -6,
+            "exposed": 53,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_10pct": {
+            "ci95_delta": [
+              -4.0,
+              17.0
+            ],
+            "control": 138,
+            "delta": 6,
+            "exposed": 144,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_5pct": {
+            "ci95_delta": [
+              -8.0,
+              8.0
+            ],
+            "control": 95,
+            "delta": -4,
+            "exposed": 91,
+            "valid_draws": 1000
+          },
+          "recall_top_10pct": {
+            "ci95_delta": [
+              -0.008415994460144828,
+              0.03641204558320411
+            ],
+            "control": 0.304635761589404,
+            "delta": 0.013245033112582794,
+            "exposed": 0.31788079470198677,
+            "valid_draws": 1000
+          },
+          "recall_top_5pct": {
+            "ci95_delta": [
+              -0.01613194363572844,
+              0.018643892339544485
+            ],
+            "control": 0.2097130242825607,
+            "delta": -0.008830022075055177,
+            "exposed": 0.20088300220750552,
+            "valid_draws": 1000
+          },
+          "roc_auc": {
+            "ci95_delta": [
+              -0.03631237064709047,
+              0.006029143028279218
+            ],
+            "control": 0.7295576636001874,
+            "delta": -0.012868382553318014,
+            "exposed": 0.7166892810468694,
+            "valid_draws": 1000
+          }
+        },
+        "mixed_commit_clusters": 155,
+        "mixed_commits": 155,
+        "n": 10522,
+        "positives": 453,
+        "prevalence": 0.043052651587150735
+      },
+      "unexposed": {
+        "cluster_count": 81,
+        "commits": 156,
+        "metrics": {
+          "average_precision": {
+            "ci95_delta": [
+              -0.009159869737618375,
+              0.0010506172873935684
+            ],
+            "control": 0.14083468963333104,
+            "delta": -0.0029189790460365517,
+            "exposed": 0.1379157105872945,
+            "valid_draws": 1000
+          },
+          "macro_within_mixed_commit_auc": {
+            "ci95_delta": [
+              -0.004775621387367757,
+              0.012516210561761755
+            ],
+            "control": 0.7303558262785925,
+            "delta": 0.0034384381139430653,
+            "exposed": 0.7337942643925356,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_10pct": {
+            "ci95_delta": [
+              -5.0,
+              7.0
+            ],
+            "control": 68,
+            "delta": 2,
+            "exposed": 70,
+            "valid_draws": 1000
+          },
+          "positive_commits_top_5pct": {
+            "ci95_delta": [
+              -8.0,
+              2.0
+            ],
+            "control": 50,
+            "delta": -2,
+            "exposed": 48,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_10pct": {
+            "ci95_delta": [
+              -8.0,
+              5.024999999999977
+            ],
+            "control": 90,
+            "delta": 2,
+            "exposed": 92,
+            "valid_draws": 1000
+          },
+          "positive_functions_top_5pct": {
+            "ci95_delta": [
+              -9.0,
+              2.0
+            ],
+            "control": 62,
+            "delta": -2,
+            "exposed": 60,
+            "valid_draws": 1000
+          },
+          "recall_top_10pct": {
+            "ci95_delta": [
+              -0.03205275229357798,
+              0.02439273270283725
+            ],
+            "control": 0.3829787234042553,
+            "delta": 0.008510638297872353,
+            "exposed": 0.39148936170212767,
+            "valid_draws": 1000
+          },
+          "recall_top_5pct": {
+            "ci95_delta": [
+              -0.03195401826530927,
+              0.010641157629832977
+            ],
+            "control": 0.26382978723404255,
+            "delta": -0.008510638297872353,
+            "exposed": 0.2553191489361702,
+            "valid_draws": 1000
+          },
+          "roc_auc": {
+            "ci95_delta": [
+              -0.0054834871898228055,
+              0.0029050119258813845
+            ],
+            "control": 0.7418879315397691,
+            "delta": -0.0013639294296934334,
+            "exposed": 0.7405240021100756,
+            "valid_draws": 1000
+          }
+        },
+        "mixed_commit_clusters": 44,
+        "mixed_commits": 79,
+        "n": 7495,
+        "positives": 235,
+        "prevalence": 0.03135423615743829
+      }
+    }
+  },
+  "draws": 1000,
+  "metric_keys": "exposed = higher dose, control = lower dose in each named comparison",
+  "model": "TF-IDF + LR, code only",
+  "plan_sha256": "0e246a6171e6369ff2dc2306314aa86d4d0aebaecdc194b45842ea4a4f7b52ee",
+  "prespecified_secondary_contrast": "multi_minus_one / all / roc_auc",
+  "python": "3.12.16",
+  "scores_sha256": "66f8f33e4ff3ba8686398e62bd536b3b965bca0dcd74a6b6765163fe23f5dd77",
+  "seed": 42,
+  "software": {
+    "numpy": "2.3.5",
+    "scikit-learn": "1.8.0",
+    "scipy": "1.17.1"
+  },
+  "tfidf": {
+    "C": 1.0,
+    "lowercase": false,
+    "max_features": 50000,
+    "max_iter": 1000,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "solver": "liblinear",
+    "sublinear_tf": true,
+    "token_pattern": "[A-Za-z_]\\w*|\\d+|[^\\w\\s]"
+  }
+}

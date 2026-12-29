@@ -1,0 +1,58 @@
+data_root: /kaggle/working/vgp/data
+split_seed: 42
+train_dev_fraction: 0.1
+conflict_policy: drop
+max_code_chars: 60000
+datasets:
+  primevul:
+    loader: primevul
+    split: official
+    files:
+      train: primevul/primevul_train.jsonl
+      valid: primevul/primevul_valid.jsonl
+      test: primevul/primevul_test.jsonl
+    paired_files:
+      train: primevul/primevul_train_paired.jsonl
+      valid: primevul/primevul_valid_paired.jsonl
+      test: primevul/primevul_test_paired.jsonl
+    a_pool:
+      size: 3000
+      n_pos: 300
+    has_pairs: true
+  bigvul:
+    loader: bigvul
+    split: random_group
+    file: bigvul/MSR_data_cleaned.csv
+    ratios:
+      train: 0.8
+      valid: 0.1
+      test: 0.1
+    a_pool:
+      size: 3000
+      n_pos: null
+    has_pairs: true
+  devign:
+    loader: devign
+    split: random_group
+    file: devign/function.json
+    ratios:
+      train: 0.8
+      valid: 0.1
+      test: 0.1
+    a_pool:
+      fraction: 0.5
+    has_pairs: false
+  reveal:
+    loader: reveal
+    split: official
+    files:
+      train: reveal/train-00000-of-00001.parquet
+      valid: reveal/validation-00000-of-00001.parquet
+      test: reveal/test-00000-of-00001.parquet
+    a_pool:
+      fraction: 0.5
+    has_pairs: false
+dev_set:
+  dataset: primevul
+  n_pairs: 100
+  n_random: 100

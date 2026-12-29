@@ -1,0 +1,46 @@
+{
+  "rehearsal": {
+    "original_test_scored": 0,
+    "original_valid_scored": 0,
+    "partition": [
+      64,
+      64,
+      64
+    ],
+    "restored": true,
+    "status": "REHEARSAL_OK",
+    "steps": 10
+  },
+  "token": {
+    "environment": {
+      "artifacts": {
+        "config.json": "742474d6148a061fa975dadc09ce93725fa9673c55421ed316ef75532cc6b7aa",
+        "merges.txt": "1ce1664773c50f3e0cc8842619a93edc4624525b728b188a9e0be33b7726adc5",
+        "pytorch_model.bin": "28b61fd8fa069f6bc966f4cb9572a4026ab2a784fca8fb224020d91b744e32d6",
+        "special_tokens_map.json": "7638f5bbbe86ef6d604ef28ad3647dc690d6d117c81c0d63e885416be8da1150",
+        "tokenizer_config.json": "994f46754c5bf4014f1aa92d34b1374319c3a6b3f702105cd5b742beaecd18ce",
+        "vocab.json": "06b4d46c8e752d410213d9548eb27a54db70fda0319b6271fb8d59dead5e1cab"
+      },
+      "gpu": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "note": "",
+      "revision": "3b0952feddeffad0063f274080e3c23d75e7eb39",
+      "versions": {
+        "numpy": "2.1.3",
+        "python": "3.13.16",
+        "torch": "2.11.0+cu130",
+        "transformers": "5.20.2"
+      }
+    },
+    "pin": "4c5a4d22a17a68c4db6b2299cf129fe2b3b4776e71b1716db9ea700027df575e",
+    "programs": {
+      "design6.py": "bb38691d7dd49796c53e8c3dd6184086fd2b3257dad8809382cd792d9acba2d8",
+      "run6.py": "906a668a93bb4ca07acfc4c0bca9968c396d50ee502bab21bb5cc8667c05872c",
+      "stats6.py": "8750e911fd5dda2e38f709680c3a0b4c97419811ed69e75b67b9a19edefb7fa5",
+      "train6.py": "8aa78a15d89dedb56ad059188763e715e5eb844c007b74d5bc5beb09c0ca31e1"
+    }
+  },
+  "utc": "2026-12-23T01:44:45.977540+00:00"
+}

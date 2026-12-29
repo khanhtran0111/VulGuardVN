@@ -1,0 +1,80 @@
+11.3s 1 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+11.3s 2 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+11.3s 3 0.00s - to python to disable frozen modules.
+11.3s 4 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+12.0s 5 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+12.0s 6 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+12.0s 7 0.00s - to python to disable frozen modules.
+12.0s 8 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+18.0s 9 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+18.0s 10 
+18.0s 11 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+23.5s 12 KIT_DIR /kaggle/working/r2kit | VARIANTS /kaggle/input/datasets/phmhongankhnh2/vg-r2-dataset/locks/devign_variants | CHECKPOINT /root/.cache/huggingface/hub/models--microsoft--unixcoder-base-nine/snapshots/5f0dc256eb0904af496d427451da5d7f90261676
+38.8s 13 Prepared /kaggle/working/work/devign_gpu/cx/unixcoder.csv.parts/request.json
+38.8s 14 Prepared /kaggle/working/work/devign_gpu/cx_dao/unixcoder.csv.parts/request.json
+39.0s 15 Prepared /kaggle/working/work/devign_gpu/cx/unixcoder.csv.parts/request.json
+39.0s 16 Prepared /kaggle/working/work/devign_gpu/cx_dao/unixcoder.csv.parts/request.json
+43.3s 17 Lưu toàn bộ /kaggle/working/work/devign_gpu
+50.6s 18 Prepared /kaggle/working/work/devign_gpu/cx/unixcoder.csv.parts/request.json
+50.6s 19 Prepared /kaggle/working/work/devign_gpu/cx_dao/unixcoder.csv.parts/request.json
+50.6s 20 Fitting unixcoder / exposed on 11292 rows
+50.8s 21 Prepared /kaggle/working/work/devign_gpu/cx/unixcoder.csv.parts/request.json
+50.8s 22 Prepared /kaggle/working/work/devign_gpu/cx_dao/unixcoder.csv.parts/request.json
+50.8s 23 Fitting unixcoder / exposed on 11292 rows
+84.0s 24 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11756.20it/s]
+84.1s 25 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11756.20it/s]
+84.1s 26 
+84.1s 27 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11756.20it/s]
+84.4s 28 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+84.6s 29 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+84.6s 30 
+84.6s 31 [transformers] `use_cache=True` is incompatible with gradient checkpointing. Setting `use_cache=False`.
+1730.6s 32 Finished epoch 1/2
+1730.8s 33 Finished epoch 1/2
+3387.6s 34 Finished epoch 2/2
+3387.8s 35 Finished epoch 2/2
+3485.9s 36 Fitting unixcoder / control on 11292 rows
+3486.1s 37 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11576.35it/s]
+3486.2s 38 Fitting unixcoder / control on 11292 rows
+3486.3s 39 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11576.35it/s]
+3486.3s 40 
+3486.3s 41 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11576.35it/s]
+5139.8s 42 Finished epoch 1/2
+5140.0s 43 Finished epoch 1/2
+6796.8s 44 Finished epoch 2/2
+6797.1s 45 Finished epoch 2/2
+6896.5s 46 Wrote /kaggle/working/work/devign_gpu/cx/unixcoder.csv, /kaggle/working/work/devign_gpu/cx/unixcoder.csv.meta.json and /kaggle/working/work/devign_gpu/cx/unixcoder.csv.timing.json
+6896.5s 47 Fitting unixcoder / exposed on 11292 rows
+6896.6s 48 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11897.12it/s]
+6896.7s 49 Wrote /kaggle/working/work/devign_gpu/cx/unixcoder.csv, /kaggle/working/work/devign_gpu/cx/unixcoder.csv.meta.json and /kaggle/working/work/devign_gpu/cx/unixcoder.csv.timing.json
+6896.7s 50 Fitting unixcoder / exposed on 11292 rows
+6896.8s 51 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11897.12it/s]
+6896.8s 52 
+6896.8s 53 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 11897.12it/s]
+8552.3s 54 Finished epoch 1/2
+8552.5s 55 Finished epoch 1/2
+10208.7s 56 Finished epoch 2/2
+10208.9s 57 Finished epoch 2/2
+10306.7s 58 Fitting unixcoder / control on 11292 rows
+10306.8s 59 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 13319.93it/s]
+10306.9s 60 Fitting unixcoder / control on 11292 rows
+10307.0s 61 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 13319.93it/s]
+10307.0s 62 
+10307.0s 63 Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 13319.93it/s]
+11963.8s 64 Finished epoch 1/2
+11964.0s 65 Finished epoch 1/2
+13618.7s 66 Finished epoch 2/2
+13618.9s 67 Finished epoch 2/2
+13720.7s 68 Wrote /kaggle/working/work/devign_gpu/cx_dao/unixcoder.csv, /kaggle/working/work/devign_gpu/cx_dao/unixcoder.csv.meta.json and /kaggle/working/work/devign_gpu/cx_dao/unixcoder.csv.timing.json
+13720.7s 69 Report: /kaggle/working/work/devign_gpu/interaction.json
+13720.9s 70 Wrote /kaggle/working/work/devign_gpu/cx_dao/unixcoder.csv, /kaggle/working/work/devign_gpu/cx_dao/unixcoder.csv.meta.json and /kaggle/working/work/devign_gpu/cx_dao/unixcoder.csv.timing.json
+13720.9s 71 Report: /kaggle/working/work/devign_gpu/interaction.json
+13722.3s 72 Lưu toàn bộ /kaggle/working/work/devign_gpu
+13724.9s 73 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+13724.9s 74 cells[i][c] = re.sub('\\\\\|', '|', cell)
+13725.1s 75 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+13725.1s 76 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+13726.0s 77 [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+13726.1s 78 [NbConvertApp] Writing 60864 bytes to __notebook__.ipynb
+13728.6s 79 [NbConvertApp] Converting notebook __notebook__.ipynb to html
+13729.1s 80 [NbConvertApp] Writing 359381 bytes to __results__.html

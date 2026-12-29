@@ -1,0 +1,212 @@
+{
+  "created": "2026-12-09T03:03:55",
+  "session": "20261208T211557Z",
+  "run_tag": "pipeline_split1",
+  "config": {
+    "DATASET": "devign",
+    "SPLIT_MODE": "grouped",
+    "SPLIT_SEED": 1,
+    "ROLE_FRACTIONS": {
+      "train_fit": 0.5,
+      "train_dev": 0.08,
+      "cal": 0.08,
+      "fit": 0.1,
+      "guard": 0.14,
+      "test": 0.1
+    },
+    "TWIN_TAU": 0.85,
+    "TWIN_COS_SECONDARY": 0.98,
+    "TWIN_KNN": 32,
+    "TWIN_USE_COMMIT": true,
+    "MAX_GROUP_SHARE_OUTSIDE_TRAIN": 0.01,
+    "REPS": [
+      1
+    ],
+    "SEEDS_PER_REP": 5,
+    "MAIN_REP": "1",
+    "FINETUNE": {
+      "folds": 5,
+      "epochs": 2,
+      "max_len": 512,
+      "batch_size": 16,
+      "grad_accum": 2,
+      "lr": 2e-05,
+      "lr_schedule": "constant",
+      "warmup_ratio": 0.06,
+      "weight_decay": 0.01,
+      "max_neg": 30000,
+      "pos_weight_cap": 20.0,
+      "seed": 42,
+      "save_models": true,
+      "length_bucketing": true,
+      "amp": true,
+      "grad_checkpointing": false
+    },
+    "CALIBRATION_ROLE": "train_dev",
+    "CALIBRATOR": "beta",
+    "COST_RATIO_MAIN": 5.0,
+    "PRECALL_MODE_RATIO": 5.0,
+    "LAMBDA_MAIN": 2e-05,
+    "CPU_SECOND_WEIGHT": 0.1,
+    "BUDGET": 0.2,
+    "GUARD_DELTA": 0.05,
+    "GUARD_BONFERRONI_K": 1,
+    "ROUTE_BINS": 5,
+    "ROUTE_POOL": 8.0,
+    "ROUTE_BOOTSTRAP": 2000,
+    "ROUTE_SEED": 42,
+    "SKIP_MAIN": {
+      "policy": "high_confidence",
+      "alpha": 0.01
+    },
+    "SKIP_DELTA": 0.05,
+    "SKIP_BOOTSTRAP": 2000,
+    "SKIP_SEED": 2026,
+    "LLM_ALIAS": "qwen3.5-35b-a3b-q4_k_m",
+    "LLM_GGUF_REPO": "unsloth/Qwen3.5-35B-A3B-GGUF",
+    "LLM_GGUF_QUANT": "Q4_K_M",
+    "LLAMA_CPP_REF": "b10590",
+    "LLM_THINKING": false,
+    "LLM_TEMPERATURE": 0.0,
+    "LLM_SEED": 42,
+    "LLM_MAX_TOKENS": 1024,
+    "LLM_CTX_PER_SLOT": 12288,
+    "LLM_SLOTS": 4,
+    "LLM_DEV_MAX": null,
+    "EVAL_FORCED_OPEN": true,
+    "ROUTER_CHANNEL_WEIGHTING": "group",
+    "V2_COMMIT": "da7078e86cc4840e980dcb40473b05d26a561ef9"
+  },
+  "hashes": {
+    "artifacts/pipeline_split1/devign/manifest.csv": "db30894b821c3a5641cb2b7a993a2ac35f291d5b39958a946835526a8edb9b53",
+    "artifacts/pipeline_split1/devign/manifest.lock.json": "276a8bdfc527d458e7cfa38edb861517f2619deb319c87940e8665e7ec6b2087",
+    "artifacts/pipeline_split1/devign/split_card.json": "ad54ff8df9ea7c28274de608baac6fd7eda840227cc33bd14d2908bf7f4c8b4a",
+    "artifacts/pipeline_split1/devign/prefilter/prefilter_scores.parquet": "97477623fb5af517edea5e736c24851a206678d23166a0eade8e56d5f9844afd",
+    "artifacts/pipeline_split1/devign/prefilter/calibrators.json": "c75faa01c97232a33845b4f037351aff2743b255d4e729ef9e6c8d135de1e380",
+    "artifacts/pipeline_split1/devign/prefilter/operating_points.json": "172cde416f304a09bbdac3262fedfae34c3458b4234e18b0924d39008babc11d",
+    "artifacts/pipeline_split1/devign/llm/dev_order.csv": "989a3e33df52d245233bfdda85884f5e681182f5678e268139e8e755630729b9",
+    "src/v2/decision/cost_model.py": "11ee1075ba2d16fcc50d1f4ecf7a705f51b0ec9f4085160471a57b06d70d56d8",
+    "src/v2/configs/cpg.yaml": "e89253b65298f838faff7610eee0035c4502a220cec384816463c08cee9bd74c",
+    "src/v2/configs/datasets.yaml": "5c65e2ea1f21905f21b2a1d0cd8c98984fc4c0c35a0c69cce7729ab36d279575",
+    "src/v2/configs/decision.yaml": "a56ddb5f2f6053c636fa10411a6bca230c08b692e9d20803fb953410b85cefd7",
+    "src/v2/configs/experiments.yaml": "f247d9b244b4d549adb884cddabb962d1b240e29c8e2c4f3cc994f84221248ac",
+    "src/v2/configs/llm.yaml": "adfadad2e4960c9d1fed39dee75728d1dd173fe3736c8d75bff402ae307d5695",
+    "src/v2/configs/prefilter.yaml": "3059b066582c9f76adc49e6e274717b4a69d2600c301a994581a93816216176b",
+    "src/v2/llm/prompts/pass1.j2": "0b37961be22ee2a63920aaad923b2c5b8036b83abff98f6c5eec420a725b2b02",
+    "src/v2/llm/prompts/pass2_neutral.j2": "34586ed4b1d5426932ee9d674872002d727ed9b58d431752f4d05c5cb3911a9c",
+    "src/v2/llm/prompts/pass2_refute.j2": "61def97cda0a7cc144a533d06078788aa1b98264b9e45601352e7260ffc928c1",
+    "src/v2/llm/prompts/system.j2": "9ccdd9ebfd626849c55a5575229fc4c2168d5ce465bbf9729bed79210ad8a1af",
+    "src/v2/llm/prompts/zeroshot.j2": "abea84cc0aaa17a1e7443f4d36576427c2d9e4468cf2c1756a3a9cb5d3fcc27a",
+    "src/v2/llm/schemas/pass1.json": "458a14627f3dd7a330b9990b386a3b005f754236d2a06b17bec8e206939cf2ef",
+    "src/v2/llm/schemas/pass2.json": "2cf43a11511c2260040b597953b7ac7a0fb967ef49aca9fe7000db8f7d8b6362",
+    "src/v2/llm/schemas/zeroshot.json": "bfaa759dbd36156128786d70e40d28cce7195dba4913abf2aee23cd018ae0327",
+    "q1/apply_frozen.py": "8d9721ac47101576933917d6ac69f59c3cd8c2b5af835abf8b24946f2bf58023",
+    "q1/route_offline.py": "240ec997afa86daa6433792eae48c79e2ba1e270b1531bff450a59c25ca822e2",
+    "q1/skip_gate.py": "167034dcb7b1cf01a3cde33b6b53240b1a97be070a01adf9fbd4aad960a194d3",
+    "artifacts/pipeline_split1/devign/frozen/router/run.json": "4bc6ccaadf7f93ae2fd7b66295e45c2da892ffd3efcb7bb371686b0116a8afe7",
+    "artifacts/pipeline_split1/devign/frozen/skip/rep1/alpha0.01/skip_thresholds.json": "cd48f95df4a4b764ca287f5df1a222e6923f6d4c167ee3234547183006eb8972",
+    "artifacts/pipeline_split1/devign/q1_patched/route_offline_gw.py": "c6065d739a7e179dde96cfd8762dbc71d1b45d198c32e061f261cc77fa85d942"
+  },
+  "v2_source": {
+    "source": "/tmp/vgp_cache/v2src_da7078e86cc4/khanhtran0111-VulGuardVN-da7078e/VulGuardVN-v2/v2",
+    "how": "github_zip",
+    "commit": "da7078e86cc4840e980dcb40473b05d26a561ef9",
+    "tree_sha256_before_patch": "343c02e381b9949ab54d993ce0e1e7a9b347bda5e07765a40963438e35eeb30c",
+    "precall_patch": "already_applied",
+    "configs": {
+      "prefilter": {
+        "folds": 5,
+        "epochs": 2,
+        "max_len": 512,
+        "batch_size": 16,
+        "grad_accum": 2,
+        "length_bucketing": true,
+        "lr": 2e-05,
+        "lr_schedule": "constant",
+        "warmup_ratio": 0.06,
+        "weight_decay": 0.01,
+        "max_neg": 30000,
+        "pos_weight_cap": 20.0,
+        "seed": 42,
+        "save_models": true
+      },
+      "cuda": true
+    },
+    "tree_sha256_after_patch": "9a763d68f4ac4d6ab08f8ed1cf3f3e5f861dffef2c85b8420573a1f73ffad50c"
+  },
+  "q1_sha256": {
+    "skip_gate.py": "167034dcb7b1cf01a3cde33b6b53240b1a97be070a01adf9fbd4aad960a194d3",
+    "route_offline.py": "240ec997afa86daa6433792eae48c79e2ba1e270b1531bff450a59c25ca822e2",
+    "apply_frozen.py": "8d9721ac47101576933917d6ac69f59c3cd8c2b5af835abf8b24946f2bf58023"
+  },
+  "gguf": {
+    "name": "Qwen3.5-35B-A3B-Q4_K_M.gguf",
+    "size": 22016023168,
+    "path": "/tmp/vgp_cache/gguf/Qwen3.5-35B-A3B-Q4_K_M.gguf",
+    "hf_lfs_sha256": "3b46d1066bc91cc2d613e3bc22ce691dd77e6f0d33c9060690d24ce6de494375",
+    "sha256": "3b46d1066bc91cc2d613e3bc22ce691dd77e6f0d33c9060690d24ce6de494375"
+  },
+  "llama_build": {
+    "ref": "b10590",
+    "commit": "6657ded4faa3b8450221119fc6b4d002e35104a2",
+    "cuda_arch": "75",
+    "binary": "/kaggle/working/vgp/tools/llama-server-b10590-sm75",
+    "built_in_session": "20261208T033307Z",
+    "configure": "VMM + explicit libcuda",
+    "extra_flags": [
+      "-DCUDA_cuda_driver_LIBRARY=/usr/local/nvidia/lib64/libcuda.so"
+    ],
+    "cmake": "cmake version 3.31.10",
+    "build_minutes": 26.3,
+    "vmm": true,
+    "nccl": false,
+    "libcuda": "/usr/local/nvidia/lib64/libcuda.so",
+    "libcuda_how": "driver libcuda.so",
+    "earlier_failures": [],
+    "environment": {
+      "cmake": "cmake version 3.31.10",
+      "nvcc": "Build cuda_13.0.r13.0/compiler.36424714_0",
+      "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "g++": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "nvidia-smi": "Tesla T4, 580.178.04"
+    }
+  },
+  "llm_preflight": {
+    "session": "20261208T211557Z",
+    "checks": {
+      "pass1": {
+        "valid": true,
+        "error": null,
+        "latency_s": 3.99,
+        "thinking_text_present": false,
+        "tokens": 501
+      },
+      "pass2_neutral": {
+        "valid": true,
+        "error": null,
+        "latency_s": 1.89,
+        "thinking_text_present": false,
+        "tokens": 591
+      },
+      "pass2_refute": {
+        "valid": true,
+        "error": null,
+        "latency_s": 2.07,
+        "thinking_text_present": false,
+        "tokens": 632
+      }
+    },
+    "server": {
+      "model_path": "/tmp/vgp_cache/gguf/Qwen3.5-35B-A3B-Q4_K_M.gguf",
+      "n_ctx_slot": 12288,
+      "total_slots": 4,
+      "build_info": "b1-6657ded",
+      "chat_template_sha256": "e60df41481b6ad20571cda7e2e1290cfee25670f1b50973f74576c9354c66336"
+    }
+  },
+  "environment": {
+    "python": "3.13.16",
+    "numpy": "2.1.3",
+    "pandas": "2.3.3"
+  }
+}

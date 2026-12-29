@@ -1,0 +1,30 @@
+{
+  "identity": {
+    "config": {
+      "batch_size": 8,
+      "dropout": 0.1,
+      "epochs": 2,
+      "grad_accum": 4,
+      "grad_checkpointing": true,
+      "grad_clip": 1.0,
+      "lr": 2e-05,
+      "max_len": 512,
+      "pooling": "masked_mean",
+      "pos_weight_cap": 20,
+      "precision": "fp32",
+      "schedule": "constant",
+      "shuffle": "paired slot permutation",
+      "validation_selection": false,
+      "weight_decay": 0.01
+    },
+    "engine_sha256": "671470786da5f60799bbf6b6f9422f7aa225606c3800f75e10db5107193b3646",
+    "fit_sha256": "35d1ec41dfd4268544e200cebf44bcd1229ad54ff7803afe49148d5f2a15ac16",
+    "pretrained_sha256": "e28385bb916434983692dfdd57f5c78c64f92d4a26614965d1e9d150b4a37145",
+    "schema": 1,
+    "seed": 44,
+    "test_ids_sha256": "9b9d119c4705d3d2822e599b4447961221a3673537dc136ddc6fc70c819308af",
+    "train_sha256": "49ed3ab294105717265890ef4ad3d14c5111b845e4b8a13b96eef53af7544e75"
+  },
+  "num_bytes": 503788378,
+  "sha256": "847c9861e4dc4d127a7f9a18a0b99b6bfc5d9898ceb2adbcfeac4304d3c4bc49"
+}

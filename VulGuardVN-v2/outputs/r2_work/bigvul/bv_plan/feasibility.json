@@ -1,0 +1,171 @@
+{
+  "input_roles": {
+    "train": 167993,
+    "test": 20643
+  },
+  "raw_commit_label_context": {
+    "definition": "Key = (project, commit), one row per supplied pre-change function, before clone exclusions",
+    "commits": 4058,
+    "all_positive": 262,
+    "all_negative": 312,
+    "mixed_label": 3484,
+    "rows_in_commits_with_at_least_one_positive": 182630,
+    "positive_rows_in_those_commits": 10900,
+    "mean_within_commit_positive_rate_unweighted": 0.20097554499782996
+  },
+  "exact_duplicates": {
+    "groups": 0,
+    "rows": 0,
+    "conflicting_groups": 0,
+    "rows_in_conflicting_groups": 0,
+    "positive_in_conflicting_groups": 0,
+    "excluded_by_role": {}
+  },
+  "excluded_near_validation_by_role": {},
+  "excluded_training_in_test_components": 61938,
+  "raw_test_pool": {
+    "rows": 20643,
+    "positive": 920,
+    "commits": 405
+  },
+  "eligible_test_pool": {
+    "rows": 20643,
+    "positive": 920,
+    "commits": 405
+  },
+  "validation": {
+    "rows": 0,
+    "positive": 0,
+    "commits": 0
+  },
+  "fixed_anchors": {
+    "rows": 20271,
+    "positive": 864,
+    "commits": 405
+  },
+  "reserve_excluded_from_scoring": {
+    "rows": 372,
+    "positive": 56,
+    "commits": 372
+  },
+  "support_for_within_commit_auc": {
+    "all": {
+      "mixed_commits": 303,
+      "bootstrap_groups": 253
+    },
+    "exposed": {
+      "mixed_commits": 197,
+      "bootstrap_groups": 197
+    },
+    "unexposed": {
+      "mixed_commits": 106,
+      "bootstrap_groups": 56
+    }
+  },
+  "donor_commits_passing_clone_filters": 271,
+  "matched_donors": 246,
+  "exposed_anchors": {
+    "rows": 12127,
+    "positive": 570,
+    "commits": 246
+  },
+  "unexposed_anchors": {
+    "rows": 8144,
+    "positive": 294,
+    "commits": 159
+  },
+  "eligible_training_safe_rows_before_matching": 106055,
+  "common_core": {
+    "rows": 12000,
+    "positive": 741,
+    "commits": 1825
+  },
+  "train_exposed": {
+    "rows": 12246,
+    "positive": 775,
+    "commits": 2071
+  },
+  "train_control": {
+    "rows": 12246,
+    "positive": 775,
+    "commits": 2071
+  },
+  "distinct_bootstrap_groups": 330,
+  "largest_bootstrap_group_anchors": 2420,
+  "anchor_support_by_exposure_and_class": {
+    "exposed_label_0": {
+      "rows": 11557,
+      "positive": 0,
+      "commits": 238,
+      "bootstrap_groups": 238
+    },
+    "exposed_label_1": {
+      "rows": 570,
+      "positive": 570,
+      "commits": 205,
+      "bootstrap_groups": 205
+    },
+    "unexposed_label_0": {
+      "rows": 7850,
+      "positive": 0,
+      "commits": 122,
+      "bootstrap_groups": 64
+    },
+    "unexposed_label_1": {
+      "rows": 294,
+      "positive": 294,
+      "commits": 143,
+      "bootstrap_groups": 77
+    }
+  },
+  "exposed_support_by_donor_label_and_class": {
+    "donor_0_anchor_0": {
+      "rows": 11162,
+      "positive": 0,
+      "commits": 209,
+      "bootstrap_groups": 209
+    },
+    "donor_0_anchor_1": {
+      "rows": 521,
+      "positive": 521,
+      "commits": 188,
+      "bootstrap_groups": 188
+    },
+    "donor_1_anchor_0": {
+      "rows": 395,
+      "positive": 0,
+      "commits": 29,
+      "bootstrap_groups": 29
+    },
+    "donor_1_anchor_1": {
+      "rows": 49,
+      "positive": 49,
+      "commits": 17,
+      "bootstrap_groups": 17
+    }
+  },
+  "matched_donor_labels": {
+    "1": 34,
+    "0": 212
+  },
+  "exposed_anchor_count_by_donor_label_anchor_label": {
+    "0_0": 11162,
+    "0_1": 521,
+    "1_0": 395,
+    "1_1": 49
+  },
+  "exposed_anchor_file_relation": {
+    "unknown": 1080,
+    "same": 7052,
+    "different": 3995
+  },
+  "model_preflight_ok": true,
+  "model_preflight_notes": [],
+  "near_check": {
+    "status": "complete_map_supplied",
+    "sha256": "3a075da7c00ec65d99aadabfd4d2920828cd8ece4d20ced3c9176bc6638229db",
+    "method": "Devign lexical v1 (base/lexical_design.py sha256 6335858e718212fe0c13fd5c4357190c87849833e848e6acf09dcd893e7069c8 via bigvul/near_map.py): whitespace-insensitive exact or C-token 5-shingle Jaccard >= 0.85; connected components over all 188,636 before-change rows across projects; no labels or commits used"
+  },
+  "records_sha256": "aa5f4fd783eb071cbe73fb6a2dfd3d39bed8eb3472548a074dc450a0d14479b6",
+  "roles_sha256": "89dda315226df5ba6aa828eb70978ec76c7d8fa26c197d168c2eeeab02b3781f"
+}

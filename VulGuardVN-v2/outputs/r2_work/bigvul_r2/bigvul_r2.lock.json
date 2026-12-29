@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "created_utc": "2026-12-13T01:53:50.381665+00:00",
+  "study": "Big-Vul R2: whitespace-collapsed (cx) and donor-label-flipped (cx_dao) UniXcoder refits of the locked one-donor design",
+  "design_sha256": "75f49855171542dd57aca4bbd340388cf9644a2e25898b924b7b5b7ec30e20b6",
+  "records_sha256": "aa5f4fd783eb071cbe73fb6a2dfd3d39bed8eb3472548a074dc450a0d14479b6",
+  "runner_sha256": "5f4de2e9cd87ab5dd47fdd3ed384fb88f25c87f877a16f895a86219edba41d9e",
+  "raw_scores_sha256": "922682ad81469a97ce3a76f903421f1e6e4488f90de94b81f3629bae249a5943",
+  "kit_files_sha256": {
+    "base/fit.py": "35d1ec41dfd4268544e200cebf44bcd1229ad54ff7803afe49148d5f2a15ac16",
+    "base/evaluate.py": "9c0cda58df6d942ecd71bb30bc51653d90f596ab9bb7110bb1b962b1eb09548d",
+    "bigvul/score_cpu.py": "17918a6f5d500a1382f46894c4ccbebed7ac96a4b604b13c23a45c7cf572fc54",
+    "bigvul/protocol.json": "2d6583a3c5ad648a7a1a60bb0fb728b71e3b892173e42f4fdbc730ec63f94432",
+    "devign/variants_run.py": "6dec03321d72d7ff3e466763ce30e70c9e5c312cd13b267b51ff48be2aef38fb",
+    "devign/tao_bien_the_pilot.py": "8530c61e65f8c3214a3acbbf23efbb57d20e04dbe21b2f97155e3fec5e9ace17"
+  },
+  "decision_note_sha256": "29068d33b8761819525bd3a10a148d39b1f809853f0cd326c7067cc808405c6e",
+  "checkpoint": {
+    "repo": "microsoft/unixcoder-base-nine",
+    "revision": "5f0dc256eb0904af496d427451da5d7f90261676",
+    "weights_sha256": "e28385bb916434983692dfdd57f5c78c64f92d4a26614965d1e9d150b4a37145"
+  },
+  "variants": {
+    "cx": "' '.join(code.split()) for train and test; true labels",
+    "cx_dao": "cx plus flipped training labels at the 492 substituted slots (246 donors + 246 matched controls); test labels unchanged"
+  },
+  "primary": "D = [AUC(E,cx)-AUC(C,cx)] - [AUC(E,cx_dao)-AUC(C,cx_dao)], global ROC-AUC on exposed anchors (12,127), devign/variants_run.py auc_contrasts, 1000 shared cluster draws, seed 42",
+  "key_secondary": "same D on mean within-commit ROC-AUC over mixed-label exposed commits, weighted as bigvul/score_cpu.py evaluate_cohort",
+  "also_reported": "delta_raw, delta_cx, delta_cx_dao, delta_raw - delta_cx on all/exposed/unexposed; evaluate_cohort per variant",
+  "known_at_lock": {
+    "n3_raw_unixcoder": "all anchors dAUC -0.0079 [-0.0128, -0.0033]; within-commit -0.0105 [-0.0198, -0.0028]; absolute AUC ~0.95",
+    "bigvul_whitespace_probe": "whitespace-only LR AUC 0.903 vs length-only 0.744 (exploratory)",
+    "bigvul_tfidf": "one donor +0.0004 [-0.0086, 0.0075]; multi minus one -0.0064 [-0.0323, 0.0131]",
+    "devign_r2": "UniXcoder D +0.094 [0.064, 0.122]; TF-IDF D +0.159 [0.133, 0.187]"
+  },
+  "decision": "Symmetric replication of the Devign R2 interventions, chosen before any Big-Vul score; run regardless of the N3 sign."
+}

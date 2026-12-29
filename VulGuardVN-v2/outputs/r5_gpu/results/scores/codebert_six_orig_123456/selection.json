@@ -1,0 +1,14 @@
+{
+  "best_epoch": 3,
+  "lock": "4c5a4d22a17a68c4db6b2299cf129fe2b3b4776e71b1716db9ea700027df575e",
+  "run": "codebert_six_orig_123456",
+  "train_ids_sha256": "ff925d9aa8cdfbc066c8e3a53cb7325e8c04be38b9a07bc3f3f1656b5723e04f",
+  "valid_sha256": "b6dc9f5c46fe857d4cebb2d97f99937a9b81fb71bf5aa8309543d82064e41a27",
+  "validation_acc": [
+    0.5193997071742313,
+    0.5973645680819912,
+    0.6065153733528551,
+    0.5951683748169839,
+    0.5929721815519766
+  ]
+}

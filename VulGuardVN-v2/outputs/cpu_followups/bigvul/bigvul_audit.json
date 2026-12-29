@@ -1,0 +1,153 @@
+{
+  "rows": 188636,
+  "positives": 10900,
+  "projects": 310,
+  "commits": 4058,
+  "cves": 3539,
+  "functions_per_commit": {
+    "median": 20.0,
+    "mean": 46.48,
+    "p90": 110.30000000000018,
+    "max": 1520
+  },
+  "commit_label_mix": {
+    "all_negative": 312,
+    "all_positive": 262,
+    "mixed": 3484
+  },
+  "share_of_positives_in_mixed_commits": 0.9626,
+  "positive_rate_within_commits_with_a_positive": 0.0597,
+  "exact_duplicates": {
+    "rows_with_a_duplicate": 6058,
+    "distinct_codes_with_conflicting_labels": 1314
+  },
+  "formatting_cues": {
+    "no_trailing_newline": {
+      "rows": 1,
+      "positive_rate": 0.0
+    },
+    "no_blank_line": {
+      "rows": 81557,
+      "positive_rate": 0.0481
+    },
+    "has_tab": {
+      "rows": 74491,
+      "positive_rate": 0.0558
+    },
+    "has_cr": {
+      "rows": 0,
+      "positive_rate": null
+    }
+  },
+  "base_positive_rate": 0.0578,
+  "random_function_split_80_10_10": [
+    {
+      "seed": 1,
+      "test_rows": 18846,
+      "test_positives": 1049,
+      "test_with_same_commit_in_train": 0.998,
+      "test_positives_with_same_commit_in_train": 0.9771,
+      "test_positives_with_positive_sibling_in_train": 0.7645,
+      "test_negatives_with_positive_sibling_in_train": 0.8889,
+      "copy_max_label_rule": {
+        "precision": 0.0483,
+        "recall": 0.7645,
+        "f1": 0.0908
+      },
+      "copy_majority_label_rule": {
+        "precision": 0.5876,
+        "recall": 0.0991,
+        "f1": 0.1697
+      }
+    },
+    {
+      "seed": 7,
+      "test_rows": 18727,
+      "test_positives": 1047,
+      "test_with_same_commit_in_train": 0.9978,
+      "test_positives_with_same_commit_in_train": 0.9723,
+      "test_positives_with_positive_sibling_in_train": 0.7564,
+      "test_negatives_with_positive_sibling_in_train": 0.8811,
+      "copy_max_label_rule": {
+        "precision": 0.0484,
+        "recall": 0.7564,
+        "f1": 0.0909
+      },
+      "copy_majority_label_rule": {
+        "precision": 0.638,
+        "recall": 0.0993,
+        "f1": 0.1719
+      }
+    },
+    {
+      "seed": 21,
+      "test_rows": 19065,
+      "test_positives": 1127,
+      "test_with_same_commit_in_train": 0.998,
+      "test_positives_with_same_commit_in_train": 0.9752,
+      "test_positives_with_positive_sibling_in_train": 0.772,
+      "test_negatives_with_positive_sibling_in_train": 0.8859,
+      "copy_max_label_rule": {
+        "precision": 0.0519,
+        "recall": 0.772,
+        "f1": 0.0973
+      },
+      "copy_majority_label_rule": {
+        "precision": 0.5644,
+        "recall": 0.0816,
+        "f1": 0.1426
+      }
+    },
+    {
+      "seed": 42,
+      "test_rows": 19018,
+      "test_positives": 1122,
+      "test_with_same_commit_in_train": 0.9978,
+      "test_positives_with_same_commit_in_train": 0.9733,
+      "test_positives_with_positive_sibling_in_train": 0.754,
+      "test_negatives_with_positive_sibling_in_train": 0.8857,
+      "copy_max_label_rule": {
+        "precision": 0.0507,
+        "recall": 0.754,
+        "f1": 0.095
+      },
+      "copy_majority_label_rule": {
+        "precision": 0.5297,
+        "recall": 0.0873,
+        "f1": 0.15
+      }
+    },
+    {
+      "seed": 100,
+      "test_rows": 18939,
+      "test_positives": 1104,
+      "test_with_same_commit_in_train": 0.9976,
+      "test_positives_with_same_commit_in_train": 0.9746,
+      "test_positives_with_positive_sibling_in_train": 0.7781,
+      "test_negatives_with_positive_sibling_in_train": 0.8932,
+      "copy_max_label_rule": {
+        "precision": 0.0512,
+        "recall": 0.7781,
+        "f1": 0.096
+      },
+      "copy_majority_label_rule": {
+        "precision": 0.5723,
+        "recall": 0.0897,
+        "f1": 0.1551
+      }
+    }
+  ],
+  "commit_grouped_split_example": {
+    "test_commits": 405,
+    "test_rows": 20643,
+    "test_positives": 920,
+    "test_commits_with_2plus_functions": 372,
+    "test_commits_with_a_positive_and_a_negative": 336,
+    "note": "Eligible donor commits need at least two functions so one can move to train while the rest stay in test."
+  },
+  "publish_date": {
+    "min": "2006-08-16",
+    "max": "2019-10-13",
+    "missing": 14022
+  }
+}

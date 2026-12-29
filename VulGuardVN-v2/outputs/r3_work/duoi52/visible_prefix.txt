@@ -1,0 +1,6 @@
+id 4070: cx tokens 640; tokens before first deleted '}' line ~273; inside 512: True
+id 2358: cx tokens 577; tokens before first deleted '}' line ~156; inside 512: True
+id 971: cx tokens 1294; tokens before first deleted '}' line ~165; inside 512: True
+id 7670: cx tokens 1372; tokens before first deleted '}' line ~198; inside 512: True
+id 11712: cx tokens 2062; tokens before first deleted '}' line ~221; inside 512: True
+id 26388: cx tokens 1207; tokens before first deleted '}' line ~173; inside 512: True

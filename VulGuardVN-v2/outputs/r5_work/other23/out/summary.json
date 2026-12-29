@@ -1,0 +1,30 @@
+{
+  "n": 23,
+  "verdict": {
+    "post_version_minus_lines": 22,
+    "neither": 1
+  },
+  "verdict_newly_located": {
+    "post_version_minus_lines": 5
+  },
+  "verdict_without_pilot": {
+    "post_version_minus_lines": 21,
+    "neither": 1
+  },
+  "labels": {
+    "1": 23
+  },
+  "mirror_exact_among_post_minus_lines": {
+    "mirror_file_exact": 0,
+    "mirror_intersecting_hunks_exact": 0,
+    "mirror_within_span_exact": 0
+  },
+  "post_rule_exact_among_post_minus_lines": {
+    "post_rule_file_exact": 1,
+    "post_rule_intersecting_hunks_exact": 1,
+    "post_rule_within_span_exact": 1
+  },
+  "missing_all_patch_added": 22,
+  "keeps_some_patch_added": 21,
+  "note": "Exploratory, post hoc. Locked R5 classification unchanged."
+}
